@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fivenca FinCorp · Portal del Emisor y Estudio de Crédito con IA</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#7085a4",
+            "on-surface-variant": "#44474d",
+            "inverse-primary": "#b3c8ea",
+            "primary-fixed-dim": "#b3c8ea",
+            "on-primary-fixed-variant": "#334864",
+            "on-primary-fixed": "#041c36",
+            "surface-tint": "#4b607d",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002118",
+            "primary-container": "#041c36",
+            "secondary-fixed": "#b5ebff",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#009576",
+            "surface-variant": "#e0e3e6",
+            "tertiary": "#000000",
+            "primary-fixed": "#d3e3ff",
+            "outline-variant": "#c4c6ce",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f7fafd",
+            "on-secondary-container": "#00566a",
+            "surface": "#f7fafd",
+            "secondary-fixed-dim": "#44d6ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#00513f",
+            "error-container": "#ffdad6",
+            "primary": "#000000",
+            "on-background": "#181c1e",
+            "tertiary-fixed": "#47fdce",
+            "on-secondary-fixed": "#001f28",
+            "tertiary-fixed-dim": "#00e0b3",
+            "surface-container-low": "#f1f4f7",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f7fafd",
+            "inverse-on-surface": "#eef1f4",
+            "secondary": "#00677e",
+            "on-secondary-fixed-variant": "#004e60",
+            "surface-container-high": "#e5e8eb",
+            "on-surface": "#181c1e",
+            "surface-container-highest": "#e0e3e6",
+            "tertiary-container": "#002118",
+            "surface-dim": "#d7dadd",
+            "surface-container": "#ebeef1",
+            "secondary-container": "#06d2fe",
+            "inverse-surface": "#2d3133",
+            "outline": "#74777e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "gutter": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "mono-md": ["JetBrains Mono"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "mono-sm": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "mono-lg": ["JetBrains Mono"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+      html, body { overflow-x: hidden; }
+      ::-webkit-scrollbar { width: 0px; height: 0px; }
+    </style></head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Left Navigation Rail (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container border-r border-outline-variant flex flex-col justify-between p-space-md z-40">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm pt-space-xs">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/15 border border-secondary-container/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container text-xl">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-primary tracking-tight">Fivenca FinCorp</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">by Adventix</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Torre de Control</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">domain</span>
+<span>Portal Emisores</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-r-lg border-l-2 border-secondary-container bg-on-primary/5 text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl text-secondary-container" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span>Estudio Crédito IA</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">description</span>
+<span>Motor Documental</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+<span>Custodia SITRAD</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Tesorería y Cupones</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-space-xs pt-space-md border-t border-on-primary-container/20">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<span>Soporte</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- Top Header Bar (TopNavBar) -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center w-full px-space-lg py-space-sm">
+<!-- Left: Breadcrumb & Search -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs font-label-lg text-label-lg">
+<span class="text-on-surface-variant">Finanzas Corporativas</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">Estudio Crédito IA</span>
+</div>
+<div class="relative hidden xl:block w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-transparent transition-all" placeholder="Buscar emisor, RIF o ISIN..." type="text"/>
+</div>
+</div>
+<!-- Right: BCV Pill, Primary Action, Notifications, Avatar -->
+<div class="flex items-center gap-space-md">
+<!-- BCV Oficial Pill -->
+<div class="flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">BCV Oficial ·</span>
+<span class="font-mono-sm text-mono-sm font-semibold text-on-surface tabular-nums">Bs. 68,45</span>
+</div>
+<!-- Primary Action Button -->
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-on-primary-fixed-variant transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>+ Nuevo Expediente</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notificaciones" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<!-- User Avatar -->
+<div class="flex items-center gap-space-sm pl-space-xs border-l border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-[#041c36] text-white flex items-center justify-center text-[11px] font-semibold tracking-wider border border-slate-300 shrink-0">FC</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-margin max-w-[1600px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- 1. Active Issuer Header -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Alimentos del Centro, C.A. · Evaluación Financiera Papeles Comerciales 2026-II</h1>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm mt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed/25 border border-tertiary-fixed-dim/40 font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+              Corte auditado vigente · 42 días (≤ 90 días SUNAVAL)
+            </span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">RIF: J-30491822-5 · Sector Agroindustrial</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-lg text-on-surface-variant">download</span>
+<span>Exportar Modelo API</span>
+</button>
+</div>
+</section>
+<!-- 2. Two-Column Asymmetric Grid (~65% Left/Center, ~35% Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left/Center Column (8 cols ~66%): AI Financial Extraction & Projection Studio -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Live OCR Extraction Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg">
+<!-- Card Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-secondary-fixed/40 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-xl">document_scanner</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Extracción Financiera IA &amp; Proyección</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Estados Financieros en Moneda Constante (Ajuste por Inflación API)</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-mono-sm text-mono-sm text-on-surface">
+<span class="material-symbols-outlined text-sm text-error">picture_as_pdf</span>
+                  EEFF_Auditados_2023_2025_API.pdf
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed/25 font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                  Auditora inscrita en SUNAVAL verificada
+                </span>
+</div>
+</div>
+<!-- Extracted Historical Periods Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-2.5 pr-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Métrica Financiera (USD Eq.)</th>
+<th class="py-2.5 px-4 text-right font-label-sm text-label-sm text-on-surface-variant">2023 (API)</th>
+<th class="py-2.5 px-4 text-right font-label-sm text-label-sm text-on-surface-variant">2024 (API)</th>
+<th class="py-2.5 pl-4 text-right font-label-sm text-label-sm text-on-surface-variant">2025 (API)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4 font-body-md text-body-md font-medium text-on-surface">Ingresos Operativos</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface tabular-nums">$18.420.000</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface tabular-nums">$21.150.000</td>
+<td class="py-3 pl-4 text-right font-mono-md text-mono-md font-semibold text-on-surface tabular-nums">$24.680.000</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4 font-body-md text-body-md font-medium text-on-surface">EBITDA</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface tabular-nums">$3.868.200</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface tabular-nums">$4.653.000</td>
+<td class="py-3 pl-4 text-right font-mono-md text-mono-md font-semibold text-on-surface tabular-nums">$5.429.600</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4 font-body-md text-body-md font-medium text-on-surface">Flujo de Caja Operativo</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface tabular-nums">$3.120.500</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface tabular-nums">$3.740.000</td>
+<td class="py-3 pl-4 text-right font-mono-md text-mono-md font-semibold text-on-tertiary-container tabular-nums">$4.485.000</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4 font-body-md text-body-md font-medium text-on-surface">Servicio de Deuda</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">$980.000</td>
+<td class="py-3 px-4 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">$1.120.000</td>
+<td class="py-3 pl-4 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">$1.408.290</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Visual Bar Projection Chart: Flujo de Caja Operativo vs. Servicio de Deuda -->
+<div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<span class="font-label-lg text-label-lg text-on-surface">Flujo de Caja Operativo vs. Servicio de Deuda (2023 – 2027E)</span>
+<div class="flex items-center gap-space-md font-label-md text-label-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+                    Flujo de Caja Operativo
+                  </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-container"></span>
+                    Servicio de Deuda
+                  </span>
+</div>
+</div>
+<!-- Chart Bars -->
+<div class="grid grid-cols-5 gap-space-md items-end h-44 pt-4 px-2 bg-surface-container-low/50 rounded-lg border border-outline-variant/60">
+<!-- 2023 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-1.5 h-32 w-full justify-center">
+<div class="w-5 bg-primary-container rounded-t-sm h-[56%] transition-all" title="$3.12M"></div>
+<div class="w-5 bg-secondary-container rounded-t-sm h-[18%] transition-all" title="$0.98M"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant pb-2">2023</span>
+</div>
+<!-- 2024 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-1.5 h-32 w-full justify-center">
+<div class="w-5 bg-primary-container rounded-t-sm h-[68%] transition-all" title="$3.74M"></div>
+<div class="w-5 bg-secondary-container rounded-t-sm h-[21%] transition-all" title="$1.12M"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant pb-2">2024</span>
+</div>
+<!-- 2025 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-1.5 h-32 w-full justify-center">
+<div class="w-5 bg-primary-container rounded-t-sm h-[81%] transition-all" title="$4.48M"></div>
+<div class="w-5 bg-secondary-container rounded-t-sm h-[26%] transition-all" title="$1.41M"></div>
+</div>
+<span class="font-mono-sm text-mono-sm font-semibold text-on-surface pb-2">2025</span>
+</div>
+<!-- 2026E -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-1.5 h-32 w-full justify-center">
+<div class="w-5 bg-primary-container/75 rounded-t-sm h-[88%] border border-dashed border-primary-container transition-all" title="$4.89M"></div>
+<div class="w-5 bg-secondary-container/75 rounded-t-sm h-[28%] border border-dashed border-secondary transition-all" title="$1.53M"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant pb-2">2026E</span>
+</div>
+<!-- 2027E -->
+<div class="flex flex-col items-center gap-2 h-full justify-end">
+<div class="flex items-end gap-1.5 h-32 w-full justify-center">
+<div class="w-5 bg-primary-container/75 rounded-t-sm h-[95%] border border-dashed border-primary-container transition-all" title="$5.25M"></div>
+<div class="w-5 bg-secondary-container/75 rounded-t-sm h-[29%] border border-dashed border-secondary transition-all" title="$1.61M"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant pb-2">2027E</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Semáforo Regulatorio FinCorp (2 Credit Semaphore Gauge Cards Side-by-Side) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Gauge 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Semáforo Regulatorio FinCorp</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Absorción Anual de Flujo de Caja</h3>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                  Aprobado
+                </span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-display-lg text-display-lg font-mono-lg text-on-surface tabular-nums">31,4%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Umbral máximo ≤ 40% · Aprobado</span>
+</div>
+<!-- Gauge Bar -->
+<div class="flex flex-col gap-1.5">
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden border border-outline-variant/50">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 78.5%;"></div>
+</div>
+<div class="flex justify-between font-mono-sm text-mono-sm text-on-surface-variant">
+<span>0%</span>
+<span>Límite: 40%</span>
+</div>
+</div>
+</div>
+<!-- Gauge 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Semáforo Regulatorio FinCorp</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Relación Deuda / Ingresos (Debt-to-Income)</h3>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                  Aprobado
+                </span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-display-lg text-display-lg font-mono-lg text-on-surface tabular-nums">18,2%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Umbral máximo &lt; 25% · Aprobado</span>
+</div>
+<!-- Gauge Bar -->
+<div class="flex flex-col gap-1.5">
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden border border-outline-variant/50">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 72.8%;"></div>
+</div>
+<div class="flex justify-between font-mono-sm text-mono-sm text-on-surface-variant">
+<span>0%</span>
+<span>Límite: 25%</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right-hand Column (4 cols ~33%): Issuer Digital Vault -->
+<aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs pb-space-md border-b border-outline-variant">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bóveda Digital del Emisor · 44 Recaudos</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-xl">folder_managed</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Validación automática contra normativa SUNAVAL</p>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-lg border border-outline-variant/60">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">41 / 44 recaudos validados automáticamente</span>
+<span class="font-mono-md text-mono-md font-semibold text-on-tertiary-container tabular-nums">93%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 93%;"></div>
+</div>
+</div>
+<!-- Institutional Checklist -->
+<div class="flex flex-col gap-space-sm">
+<!-- Verified Item 1 -->
+<div class="flex items-start gap-space-sm p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Registro Mercantil y Estatutos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vigencia y facultades verificadas</span>
+</div>
+</div>
+<!-- Verified Item 2 -->
+<div class="flex items-start gap-space-sm p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Composición Accionaria (Cap Table 100% conciliado con RIF)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Beneficiarios finales validados</span>
+</div>
+</div>
+<!-- Verified Item 3 -->
+<div class="flex items-start gap-space-sm p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Declaración ISLR últimos 3 ejercicios</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Solvencia fiscal SENIAT confirmada</span>
+</div>
+</div>
+<!-- Highlighted Alert Card -->
+<div class="flex items-start gap-space-sm p-3.5 rounded-lg border border-error/40 bg-error-container/35">
+<span class="material-symbols-outlined text-error text-xl shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-lg text-label-lg text-on-error-container">Acta de Asamblea · Observación preventiva IA detectada</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">El quórum registrado requiere ratificación de firma del comisario mercantil.</p>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-error hover:underline mt-0.5" href="#">
+<span>Revisar observación</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+(function() {
+  function sendHeight() {
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, 760);
+    window.parent.postMessage({ type: 'stitch-height', id: 'vista-2', height: h }, '*');
+  }
+  window.addEventListener('load', function() {
+    sendHeight();
+    setTimeout(sendHeight, 350);
+    setTimeout(sendHeight, 1000);
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+})();
+</script></body></html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fivenca FinCorp · Motor Documental Automatizado y Candado Pre-SITRAD</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e0e3e6",
+            "on-tertiary-fixed-variant": "#00513f",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#009576",
+            "on-surface": "#181c1e",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#000000",
+            "on-primary-fixed-variant": "#334864",
+            "tertiary-fixed": "#47fdce",
+            "outline-variant": "#c4c6ce",
+            "primary-fixed": "#d3e3ff",
+            "surface": "#f7fafd",
+            "primary-container": "#041c36",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#041c36",
+            "error": "#ba1a1a",
+            "primary": "#000000",
+            "surface-bright": "#f7fafd",
+            "surface-container-low": "#f1f4f7",
+            "on-secondary-container": "#00566a",
+            "surface-container": "#ebeef1",
+            "on-tertiary-fixed": "#002118",
+            "on-background": "#181c1e",
+            "on-primary-container": "#7085a4",
+            "on-secondary-fixed": "#001f28",
+            "tertiary-container": "#002118",
+            "on-error": "#ffffff",
+            "surface-variant": "#e0e3e6",
+            "secondary-fixed-dim": "#44d6ff",
+            "outline": "#74777e",
+            "secondary-fixed": "#b5ebff",
+            "surface-tint": "#4b607d",
+            "on-secondary-fixed-variant": "#004e60",
+            "surface-container-high": "#e5e8eb",
+            "surface-dim": "#d7dadd",
+            "inverse-on-surface": "#eef1f4",
+            "secondary-container": "#06d2fe",
+            "tertiary-fixed-dim": "#00e0b3",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#b3c8ea",
+            "on-primary": "#ffffff",
+            "secondary": "#00677e",
+            "inverse-surface": "#2d3133",
+            "inverse-primary": "#b3c8ea",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#44474d",
+            "background": "#f7fafd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "mono-md": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "mono-sm": ["JetBrains Mono"],
+            "mono-lg": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+      html, body { overflow-x: hidden; }
+      ::-webkit-scrollbar { width: 0px; height: 0px; }
+    </style></head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- SideNavBar (Persistent Left Rail) -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-space-md z-40 bg-primary-container dark:bg-primary-container border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm pt-space-xs">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/15 border border-secondary-container/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container" data-icon="account_balance" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-primary dark:text-inverse-on-surface tracking-tight leading-tight">Fivenca FinCorp</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">by Adventix</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Navegación principal" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Resumen</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-space-sm py-2.5 rounded-r-lg border-l-2 border-secondary-container text-on-primary dark:text-inverse-on-surface font-label-lg text-label-lg bg-on-primary/5 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary-container" data-icon="account_balance" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span>Emisiones</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+<span class="font-label-lg text-label-lg">Colocaciones</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-label-lg text-label-lg">Inversionistas</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-lg text-label-lg">Cumplimiento</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Configuración</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-space-md border-t border-on-primary-container/20">
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-label-lg text-label-lg">Soporte</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-primary-container dark:text-on-primary-container hover:bg-primary dark:hover:bg-surface-dim hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-lg text-label-lg">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-space-lg py-space-sm bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<!-- Left: Breadcrumb & Search -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Finanzas Corporativas</span>
+<span class="text-outline-variant">/</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Motor Documental</span>
+</div>
+<div class="relative hidden xl:flex items-center w-72">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-transparent transition-all" placeholder="Buscar ISIN, providencia o expediente..." type="text"/>
+</div>
+</div>
+<!-- Right: BCV Pill, Primary Action, Notifications & Avatar -->
+<div class="flex items-center gap-space-md">
+<!-- BCV Oficial Rate Pill -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">BCV Oficial</span>
+<span class="font-mono-sm text-mono-sm text-on-surface font-medium tabular-nums">36,42 VES/USD</span>
+</div>
+<!-- Primary Action -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-on-primary-fixed-variant transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Nueva Emisión</span>
+</button>
+<!-- Icon Actions -->
+<div class="flex items-center gap-1">
+<button aria-label="Notificaciones" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<button aria-label="Tipo de cambio" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="currency_exchange">currency_exchange</span>
+</button>
+</div>
+<!-- User Avatar -->
+<div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-[#041c36] text-white flex items-center justify-center text-[11px] font-semibold tracking-wider border border-slate-300 shrink-0">FC</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin max-w-[1600px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- 1. Top Page Header -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-start justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">OFERTA PÚBLICA PAPELES COMERCIALES</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">EXP-2026-042-S1</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+              Estructuración Legal y Salida de Serie · Serie I (USD 400.000 · Plazo 90 días · Tasa 10,5%)
+            </h1>
+</div>
+</div>
+<!-- Regulatory Compliance Banner -->
+<div class="flex items-center justify-between gap-space-md px-space-md py-3 rounded-xl bg-tertiary-fixed/20 border border-tertiary-fixed-dim/50">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim shrink-0"></span>
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-fixed-variant" data-icon="verified">verified</span>
+<p class="font-label-lg text-label-lg text-on-tertiary-fixed">
+              Ventana normativa: 6 días hábiles antes de colocación (Cumple ≥ 5 días hábiles, sin feriados bancarios)
+            </p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-tertiary-fixed-dim/40 font-label-sm text-label-sm text-on-tertiary-fixed-variant shrink-0">
+            VALIDACIÓN SUNAVAL · SAOP
+          </span>
+</div>
+</section>
+<!-- 2 & 3. Split Workspace Grid (12 Columns) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left/Center Split Workspace (~65% -> 8 columns) -->
+<section class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Single-Source-of-Truth Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Generación 1-Clic desde Hoja de Términos Única</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Estos parámetros maestros alimentan automáticamente 15 documentos sincronizados de la serie.
+                </p>
+</div>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors duration-150" id="syncBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="sync">sync</span>
+<span>Resincronizar 15 Docs</span>
+</button>
+</div>
+<!-- 4 Master Parameters Pills/Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md">
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">MONTO AUTORIZADO</span>
+<span class="font-mono-lg text-mono-lg text-on-surface font-semibold tabular-nums">USD 400.000</span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">CÓDIGO ISIN</span>
+<span class="font-mono-md text-mono-md text-secondary font-semibold tabular-nums">VEPAP2026I09</span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">PROVIDENCIA</span>
+<span class="font-mono-md text-mono-md text-on-surface font-medium tabular-nums">SNV-042/2026</span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">CALIFICADORAS</span>
+<span class="font-mono-lg text-mono-lg text-on-surface font-semibold">A+ / A</span>
+</div>
+</div>
+<!-- Document Synchronization List -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">DOCUMENTOS SINCRONIZADOS DE LA SERIE (3 PRINCIPALES DE 15)</span>
+<span class="font-mono-sm text-mono-sm text-on-tertiary-container font-medium">15 / 15 Sincronizados</span>
+</div>
+<!-- Row 1 -->
+<div class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-primary-fixed" data-icon="description">description</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Prospecto Definitivo Oferta Pública (277 párrafos)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Generado con IA + API · Formato normativo SUNAVAL</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed/25 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                  Listo SAOP
+                </span>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-primary-fixed" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Macrotítulo Definitivo Serie I</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Código ISIN <span class="font-mono-sm text-mono-sm text-on-surface">VEPAP2026I09</span> sincronizado · Custodia CVV</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed/25 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                  Sellado
+                </span>
+</div>
+<!-- Row 3 -->
+<div class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-primary-fixed" data-icon="newspaper">newspaper</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Aviso de Prensa, Cartas BVC y Tabla de Precios Diaria</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cálculo de rendimiento y calendario de colocación</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed/25 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                  Sincronizados 100%
+                </span>
+</div>
+</div>
+</div>
+<!-- Inline AI Regulatory Diff Reviewer ("Auditor IA Pre-SUNAVAL") -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-fixed-variant" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Auditor IA Pre-SUNAVAL</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Corrección automática detectada en <strong class="font-semibold text-on-surface">Acta de Asamblea — Cláusula Cuarta</strong></span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed-variant font-label-sm text-label-sm">
+                ALINEACIÓN SAOP APLICADA
+              </span>
+</div>
+<!-- Side-by-side Diff View -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Original Text -->
+<div class="p-space-md rounded-lg bg-error-container/25 border border-error/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-error-container">TEXTO ORIGINAL (BORRADOR)</span>
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="remove_circle_outline">remove_circle_outline</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                  "...se autoriza la emisión de papeles comerciales hasta por un monto de <span class="line-through bg-error-container/60 px-1 rounded text-on-error-container font-mono-sm text-mono-sm">USD 350.000</span>, facultando al <span class="line-through bg-error-container/60 px-1 rounded text-on-error-container">Director Ejecutivo</span> para suscribir los documentos ante el registro..."
+                </p>
+</div>
+<!-- AI-Corrected Text -->
+<div class="p-space-md rounded-lg bg-tertiary-fixed/20 border border-tertiary-fixed-dim/50 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">TEXTO CORREGIDO POR IA (LISTO SAOP)</span>
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container" data-icon="check_circle">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                  "...se autoriza la emisión de papeles comerciales Serie I por un monto exacto de <span class="bg-tertiary-fixed/60 px-1 rounded text-on-tertiary-fixed font-mono-sm text-mono-sm font-medium">USD 400.000</span>, facultando al <span class="bg-tertiary-fixed/60 px-1 rounded text-on-tertiary-fixed font-medium">Representante Legal y Apoderado Especial</span> conforme a la Providencia SNV-042/2026..."
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right-hand Security Gate Panel (~35% -> 4 columns) -->
+<aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg sticky top-20">
+<!-- Header -->
+<div class="flex flex-col gap-space-sm pb-space-md border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px] text-secondary-container" data-icon="shield_lock" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Candado Criptográfico Pre-SITRAD (CVV)</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prevención de carga irreversible en SITRAD</span>
+</div>
+</div>
+</div>
+<!-- 4 Verified Lock Items -->
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container shrink-0 mt-0.5" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Firmas autógrafas del emisor y representante común</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">Verificadas criptográficamente</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container shrink-0 mt-0.5" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Sellos húmedos detectados por visión IA</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">Confianza OCR/Visión: 99,8%</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container shrink-0 mt-0.5" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Código ISIN <span class="font-mono-sm text-mono-sm">VEPAP2026I09</span> conciliado con BVC</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">Registro activo sin colisiones</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container shrink-0 mt-0.5" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cruce exacto Hoja de Términos vs. Macrotítulo</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">0 discrepancias en monto, plazo y tasa</span>
+</div>
+</div>
+</div>
+<!-- Gate Status Summary -->
+<div class="p-3 rounded-lg bg-tertiary-fixed/20 border border-tertiary-fixed-dim/50 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">ESTADO DEL CANDADO</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-tertiary-fixed font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+              4 / 4 Desbloqueado
+            </span>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-on-primary-fixed-variant transition-colors duration-150" id="transmitBtn" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary-container" data-icon="verified_user">verified_user</span>
+<span>Autorizar transmisión a CVV · SITRAD</span>
+</button>
+</aside>
+</div>
+</main>
+</div>
+<!-- Lightweight Micro-interaction Script -->
+<script>
+    const syncBtn = document.getElementById('syncBtn');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', () => {
+        const icon = syncBtn.querySelector('.material-symbols-outlined');
+        icon.classList.add('animate-spin');
+        setTimeout(() => {
+          icon.classList.remove('animate-spin');
+        }, 700);
+      });
+    }
+
+    const transmitBtn = document.getElementById('transmitBtn');
+    if (transmitBtn) {
+      transmitBtn.addEventListener('click', () => {
+        transmitBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-tertiary-fixed" data-icon="check_circle">check_circle</span><span>Transmisión autorizada a CVV · SITRAD</span>';
+        transmitBtn.classList.remove('bg-primary-container');
+        transmitBtn.classList.add('bg-on-tertiary-fixed-variant');
+      });
+    }
+  </script>
+<script>
+(function() {
+  function sendHeight() {
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, 760);
+    window.parent.postMessage({ type: 'stitch-height', id: 'vista-3', height: h }, '*');
+  }
+  window.addEventListener('load', function() {
+    sendHeight();
+    setTimeout(sendHeight, 350);
+    setTimeout(sendHeight, 1000);
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+})();
+</script></body></html>
