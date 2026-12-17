@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propuesta Digital Adventix × Fivenca Casa de Bolsa · Plataforma FinCorp</title>
+  <meta name="description" content="Propuesta integral de desarrollo de Web App e Inteligencia Artificial para el área de Finanzas Corporativas (FinCorp) de Fivenca Casa de Bolsa y Fivenca Sociedad Titularizadora." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            adventix: {
+              navy: '#001832',
+              navyLight: '#08274B',
+              cyan: '#00D1FD',
+              cyanDeep: '#00A8C8',
+              mint: '#35F2C3',
+              offwhite: '#F4F7FA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="antialiased selection:bg-[#00D1FD]/25 selection:text-[#001832]">
+
+  <!-- Barra de progreso de lectura (Scroll Effect) -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVEGACIÓN STICKY CON AMBOS LOGOTIPOS (ADVENTIX × FIVENCA)
+       ======================================================================== -->
+  <header id="main-nav" class="glass-nav sticky top-0 z-50 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Co-branding Lockup sobre superficie clara (100% contraste) -->
+      <a href="#inicio" class="flex items-center gap-3 sm:gap-4 py-2 shrink-0 group">
+        <img
+          src="./assets/adventix-logo.png"
+          alt="Adventix"
+          class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+        <span class="h-6 w-px bg-slate-300" aria-hidden="true"></span>
+        <img
+          src="./assets/fivenca-logo.png"
+          alt="Fivenca Casa de Bolsa"
+          class="h-7 sm:h-8 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Navegación de las 4 secciones exigidas -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+        <a href="#introduccion" class="nav-link" data-section="introduccion">01. Introducción</a>
+        <a href="#propuesta" class="nav-link" data-section="propuesta">02. Propuesta &amp; Prototipos</a>
+        <a href="#optimizaciones" class="nav-link" data-section="optimizaciones">03. Optimizaciones</a>
+        <a href="#conclusion" class="nav-link" data-section="conclusion">04. Conclusión</a>
+      </nav>
+
+      <!-- Acciones rápidas -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#propuesta"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#001832] bg-adventix-flow shadow-sm hover:opacity-95 transition-all"
+        >
+          <span>Ver Bocetos Web App</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button
+          onclick="window.print()"
+          title="Imprimir o guardar como PDF"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-slate-300 text-[#001832] bg-white hover:border-[#00D1FD] transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-[#00A8C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span class="hidden md:inline">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO PRINCIPAL INTERACTIVO CON OBJETOS EN MOVIMIENTO Y CURVAS DE FLUJO
+       ======================================================================== -->
+  <section id="inicio" class="relative navy-grid-bg text-white overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28">
+    <!-- Orbes ambientales animados -->
+    <div class="animate-orb absolute -top-20 right-[10%] w-80 h-80 rounded-full bg-[#00D1FD]/15 blur-3xl pointer-events-none"></div>
+    <div class="animate-orb-slow absolute bottom-0 left-[5%] w-96 h-96 rounded-full bg-[#35F2C3]/10 blur-3xl pointer-events-none"></div>
+
+    <!-- Bandas curvas continuas Adventix con pulsos de datos viajando -->
+    <svg class="absolute inset-x-0 bottom-0 w-full h-56 sm:h-72 opacity-40 pointer-events-none" viewBox="0 0 1440 320" fill="none" preserveAspectRatio="none">
+      <path d="M-60 250 C 260 120, 540 310, 880 180 C 1120 90, 1300 130, 1500 70" stroke="rgba(0, 209, 253, 0.22)" stroke-width="8" stroke-linecap="round" />
+      <path class="flow-stream" d="M-60 250 C 260 120, 540 310, 880 180 C 1120 90, 1300 130, 1500 70" stroke="#00D1FD" stroke-width="8" stroke-linecap="round" />
+      <path d="M-40 290 C 310 180, 610 330, 960 215 C 1190 140, 1340 165, 1500 115" stroke="rgba(53, 242, 195, 0.16)" stroke-width="5" stroke-linecap="round" />
+      <path class="flow-stream-fast" d="M-40 290 C 310 180, 610 330, 960 215 C 1190 140, 1340 165, 1500 115" stroke="#35F2C3" stroke-width="5" stroke-linecap="round" />
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Columna Izquierda: Mensaje Ejecutivo y Cápsula de Marca -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Cápsula Blanca de Alto Contraste con Ambos Logos -->
+          <div class="inline-flex flex-wrap items-center gap-4 bg-white rounded-2xl px-5 py-3 shadow-lg border border-white/20">
+            <img src="./assets/adventix-logo.png" alt="Adventix" class="h-7 sm:h-8 w-auto object-contain" />
+            <span class="text-xs font-bold text-slate-400 px-1">PARA</span>
+            <img src="./assets/fivenca-logo.png" alt="Fivenca Casa de Bolsa" class="h-7 sm:h-8 w-auto object-contain" />
+          </div>
+
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-[#35F2C3]">
+              <span class="w-2 h-2 rounded-full bg-[#35F2C3] pulse-dot"></span>
+              <span>Propuesta de Transformación Digital · Finanzas Corporativas (FinCorp)</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.13] text-white">
+              Integramos todo el ciclo de emisiones y colocaciones de <span class="text-adventix-flow">Fivenca</span> en una sola plataforma inteligente.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              Una Web App diseñada a la medida del <strong class="text-white">Manual de Procesos FINCORP (2026)</strong> para conectar clientes emisores, análisis crediticio, estructuración legal, trámites ante SUNAVAL/CVV/BVC y vigilancia post-emisión—eliminando el retrabajo manual con automatización e IA.
+            </p>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#propuesta"
+              class="shimmer-overlay inline-flex items-center gap-3 px-7 py-4 rounded-2xl font-bold text-sm text-[#001832] bg-adventix-flow shadow-lg shadow-[#00D1FD]/20 hover:scale-[1.02] transition-transform"
+            >
+              <span>Explorar Propuesta y Bocetos UI</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a
+              href="#introduccion"
+              class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl font-semibold text-sm text-white bg-white/10 border border-white/20 hover:bg-white/15 transition-colors"
+            >
+              <span>01. Leer Introducción</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjetas Flotantes con Movimiento Parallax (Preview Vivo) -->
+        <div id="hero-parallax" class="lg:col-span-5 relative min-h-[370px] sm:min-h-[420px] flex items-center justify-center">
+          <!-- Tarjeta Principal Flotante -->
+          <div data-depth="18" class="parallax-layer animate-float w-full max-w-md rounded-3xl bg-white text-[#001832] p-6 shadow-2xl border border-slate-200/80 relative z-20">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#001832] flex items-center justify-center text-[#00D1FD] font-bold text-sm">FC</div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#00A8C8]">Expediente Maestro Vivo</p>
+                  <p class="text-sm font-bold text-[#001832]">Emisión 2026-II · Papeles Comerciales</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#35F2C3]/20 text-emerald-900">Hito 15 / 21</span>
+            </div>
+
+            <div class="py-4 space-y-3.5">
+              <!-- Barra de progreso animada -->
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-600">Avance Integral del Ciclo</span>
+                  <span class="text-[#001832] font-bold">78% Completado</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full w-[78%] rounded-full bg-adventix-flow shimmer-overlay"></div>
+                </div>
+              </div>
+
+              <!-- Estados conectados -->
+              <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
+                <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200/70">
+                  <p class="text-slate-500 font-medium">Semáforo Crédito IA</p>
+                  <p class="font-bold text-emerald-700 mt-0.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Absorción 31% (≤40%)
+                  </p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200/70">
+                  <p class="text-slate-500 font-medium">Candado Pre-SITRAD</p>
+                  <p class="font-bold text-[#001832] mt-0.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#00D1FD]"></span>
+                    ISIN + Firmas OK
+                  </p>
+                </div>
+              </div>
+
+              <!-- Generación automática 1-clic -->
+              <div class="p-3 rounded-xl bg-[#001832] text-white flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#35F2C3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                  <span>15 documentos sincronizados sin doble tipeo</span>
+                </div>
+                <span class="text-[#35F2C3] font-bold">Auto</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badge Satélite Superior Flotante -->
+          <div data-depth="-26" class="parallax-layer animate-float-delayed hidden sm:flex items-center gap-3 absolute -top-3 -right-3 z-30 bg-[#07264A] text-white px-4 py-3 rounded-2xl border border-[#00D1FD]/40 shadow-xl text-xs">
+            <div class="w-8 h-8 rounded-lg bg-[#00D1FD]/20 flex items-center justify-center text-[#00D1FD]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+            </div>
+            <div>
+              <p class="font-bold text-[#35F2C3]">IA Financiera Activa</p>
+              <p class="text-slate-300">EEFF PDF → Plantilla API SUNAVAL</p>
+            </div>
+          </div>
+
+          <!-- Badge Satélite Inferior Flotante -->
+          <div data-depth="24" class="parallax-layer animate-float-delayed hidden sm:flex items-center gap-3 absolute -bottom-4 -left-4 z-30 bg-white text-[#001832] px-4 py-3 rounded-2xl border border-slate-200 shadow-xl text-xs">
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold">48h</div>
+            <div>
+              <p class="font-bold text-[#001832]">Alerta Cupón CVV (-2 Sem)</p>
+              <p class="text-slate-500">TDC estimado BCV calculado hoy</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Cifras Clave del Diagnóstico (Contadores Animados al Scroll) -->
+      <div class="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal">
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">
+            ~<span class="counter" data-target="137">0</span> <span class="text-lg font-semibold text-[#00D1FD]">días</span>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Duración promedio actual del ciclo completo de emisión pública regulada.</p>
+        </div>
+        <div class="reveal delay-100">
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">
+            <span class="counter" data-target="21">0</span> <span class="text-lg font-semibold text-[#35F2C3]">hitos</span>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Etapas críticas entre FinCorp, Legal, Cumplimiento, Operaciones y entes externos.</p>
+        </div>
+        <div class="reveal delay-200">
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">
+            <span class="counter" data-target="55">0</span> <span class="text-lg font-semibold text-[#00D1FD]">plantillas</span>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Formatos Word, Excel, PPT, PDF y correos modelo analizados en el expediente.</p>
+        </div>
+        <div class="reveal delay-300">
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">
+            <span class="counter" data-target="44">0</span> <span class="text-lg font-semibold text-[#35F2C3]">recaudos</span>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Requisitos legales y financieros solicitados al emisor para estructurar la salida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN 01 · INTRODUCCIÓN (RESUMEN DE LECTURA Y MAPA DE SECCIONES)
+       ======================================================================== -->
+  <section id="introduccion" class="py-20 sm:py-28 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-14">
+
+      <!-- Encabezado de Sección 01 -->
+      <div class="max-w-3xl space-y-4 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00A8C8]">
+          <span class="px-2.5 py-1 rounded-md bg-[#001832] text-[#00D1FD]">Sección 01</span>
+          <span>Introducción y Guía de Lectura</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#001832] tracking-tight">
+          ¿Qué vas a encontrar en esta propuesta y qué problema resolvemos para Fivenca?
+        </h2>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          Tras estudiar a profundidad el <strong class="text-[#001832]">Manual de Procesos FINCORP (2026)</strong>, la matriz de <strong class="text-[#001832]">Actividades y Lapsos</strong> y los <strong class="text-[#001832]">55 documentos anexos</strong>, diseñamos esta presentación interactiva para mostrar de forma clara, visual y práctica cómo digitalizar el servicio de estructuración, emisión y colocación en el mercado de valores de <strong class="text-[#001832]">Fivenca Casa de Bolsa</strong> y <strong class="text-[#001832]">Fivenca Sociedad Titularizadora</strong>.
+        </p>
+      </div>
+
+      <!-- Contexto Rápido: El Alcance Operativo de Fivenca que Cubre la Solución -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-[#001832] text-white flex flex-col justify-between reveal-left">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#35F2C3]">Punto de Partida</span>
+            <h3 class="text-2xl font-bold leading-snug">
+              Un servicio financiero de alto rigor que hoy se gestiona con herramientas fragmentadas
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Hoy el equipo de Finanzas Corporativas actúa como director de orquesta entre el cliente emisor, cuatro áreas internas y cinco actores regulatorios/bursátiles externos. Sin una aplicación central, los analistas invierten gran parte de su semana copiando los mismos datos en ~15 archivos por serie, transcribiendo balances en PDF a mano y vigilando vencimientos en hojas de Excel aisladas.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
+            <p class="font-semibold text-white">Cobertura integral de las 4 líneas del Manual FINCORP:</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#00D1FD] font-semibold">1. Oferta Pública (BVC / BPVB)</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#35F2C3] font-semibold">2. Colocaciones Privadas (FAM)</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#00D1FD] font-semibold">3. Agrícola (BOLPRIAVEN)</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#35F2C3] font-semibold">4. Garantías, Cupones y Comités</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa Descriptivo de las 4 Secciones del Documento -->
+        <div class="lg:col-span-7 space-y-4 reveal-right">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00A8C8]">Estructura de este documento</p>
+            <span class="text-xs text-slate-500">Haz clic en cualquier bloque para ir directo</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Mapa 01 -->
+            <a href="#introduccion" class="hover-lift p-5 rounded-2xl border border-slate-200 bg-[#F4F7FA] block">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#001832] text-[#00D1FD]">01 · Introducción</span>
+                <span class="text-xs font-semibold text-slate-400">Estás aquí</span>
+              </div>
+              <h4 class="font-bold text-[#001832] text-base mb-1.5">Contexto y Hoja de Ruta</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Resumen ejecutivo del diagnóstico operativo de Fivenca, las líneas de negocio abarcadas y la guía rápida de lo que leerás en cada apartado.
+              </p>
+            </a>
+
+            <!-- Mapa 02 -->
+            <a href="#propuesta" class="hover-lift p-5 rounded-2xl border border-slate-200 bg-white block">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#001832] text-[#35F2C3]">02 · La Propuesta</span>
+                <svg class="w-4 h-4 text-[#00A8C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <h4 class="font-bold text-[#001832] text-base mb-1.5">Web App, Flujo y Bocetos UI</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Arquitectura completa de la plataforma propuesta, recorrido interactivo del nuevo flujo de trabajo y <strong>5 bocetos funcionales del prototipo</strong> explicando cada módulo.
+              </p>
+            </a>
+
+            <!-- Mapa 03 -->
+            <a href="#optimizaciones" class="hover-lift p-5 rounded-2xl border border-slate-200 bg-white block">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#001832] text-[#00D1FD]">03 · Optimizaciones</span>
+                <svg class="w-4 h-4 text-[#00A8C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <h4 class="font-bold text-[#001832] text-base mb-1.5">Mejoras, Automatización e IA</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Desglose detallado de <strong>12 optimizaciones operativas</strong> y matriz comparativa <em>Hoy vs. Con Web App</em> en procesos críticos como SAOP, SITRAD, cupones y Bolpriaven.
+              </p>
+            </a>
+
+            <!-- Mapa 04 -->
+            <a href="#conclusion" class="hover-lift p-5 rounded-2xl border border-slate-200 bg-white block">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#001832] text-[#35F2C3]">04 · Conclusión</span>
+                <svg class="w-4 h-4 text-[#00A8C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <h4 class="font-bold text-[#001832] text-base mb-1.5">Síntesis Ejecutiva y Roadmap</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Resumen del impacto estratégico para Fivenca, retorno operativo esperado y plan sugerido de implementación por fases (desde MVP hasta despliegue integral).
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN 02 · LA PROPUESTA COMPLETA + FLUJO + BOCETOS DEL PROTOTIPO
+       ======================================================================== -->
+  <section id="propuesta" class="py-20 sm:py-28 bg-[#F4F7FA] border-b border-slate-200/80 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
+
+      <!-- 2A. Encabezado y Visión General de la Web App -->
+      <div class="space-y-10">
+        <div class="max-w-3xl space-y-4 reveal">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00A8C8]">
+            <span class="px-2.5 py-1 rounded-md bg-[#001832] text-[#35F2C3]">Sección 02</span>
+            <span>Propuesta de Solución · Plataforma Web FinCorp</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#001832] tracking-tight">
+            Fivenca FinCorp Web App: un centro de operaciones único para estructurar, emitir, colocar y vigilar
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Proponemos desarrollar una <strong class="text-[#001832]">aplicación web modular en la nube</strong> con accesos diferenciados por rol (<strong class="text-[#001832]">Cliente Emisor, FinCorp, Legal, Cumplimiento, Mesa/FAM y Operaciones</strong>). En lugar de trabajar sobre decenas de archivos desconectados, cada operación vive como un <strong class="text-[#001832]">Expediente Digital Inteligente</strong> que guía los pasos, automatiza cálculos y ensambla documentos listos para reguladores e inversionistas.
+          </p>
+        </div>
+
+        <!-- 4 Pilares Arquitectónicos de la App -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="hover-lift p-6 rounded-2xl bg-white border border-slate-200/90 reveal">
+            <div class="w-11 h-11 rounded-xl bg-[#EAF9FF] flex items-center justify-center text-[#001832] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9" stroke="#00A8C8"/></svg>
+            </div>
+            <h3 class="font-bold text-[#001832] text-base mb-1.5">Fuente Única de Datos</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Los datos jurídicos, financieros y términos de cada serie se capturan una sola vez y alimentan contratos, actas, papelería y reportes sin contradicciones.
+            </p>
+          </div>
+
+          <div class="hover-lift p-6 rounded-2xl bg-white border border-slate-200/90 reveal delay-100">
+            <div class="w-11 h-11 rounded-xl bg-[#E9FDF7] flex items-center justify-center text-[#001832] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="#00A8C8"/><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#00A8C8"/></svg>
+            </div>
+            <h3 class="font-bold text-[#001832] text-base mb-1.5">Colaboración Multi-Actor</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Portal externo amigable para que el cliente cargue sus 44 recaudos por etapas, conectado con bandejas de aprobación para Legal, Cumplimiento y Operaciones.
+            </p>
+          </div>
+
+          <div class="hover-lift p-6 rounded-2xl bg-white border border-slate-200/90 reveal delay-200">
+            <div class="w-11 h-11 rounded-xl bg-[#EAF9FF] flex items-center justify-center text-[#001832] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v18" stroke="#00A8C8"/><circle cx="18" cy="6" r="2" stroke="#00A8C8"/></svg>
+            </div>
+            <h3 class="font-bold text-[#001832] text-base mb-1.5">IA Financiera y Legal</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Lectura automática de EEFF auditados en PDF hacia normas API, redacción asistida del Prospecto y detección temprana de errores en actas SAOP y dictámenes.
+            </p>
+          </div>
+
+          <div class="hover-lift p-6 rounded-2xl bg-white border border-slate-200/90 reveal delay-300">
+            <div class="w-11 h-11 rounded-xl bg-[#E9FDF7] flex items-center justify-center text-[#001832] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4" stroke="#00A8C8"/></svg>
+            </div>
+            <h3 class="font-bold text-[#001832] text-base mb-1.5">Blindaje Regulatorio</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Reglas de negocio programadas: ventana de 5 días hábiles, bloqueo pre-SITRAD, alertas 4-2-1 semanas con proyección BCV y control de día 172 en Bolpriaven.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. Resumen Interactivo del Flujo de Trabajo End-to-End -->
+      <div class="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00A8C8]">Resumen del Flujo de Trabajo en la Web App</p>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#001832] mt-1">
+              Cómo opera una emisión de principio a fin dentro del sistema
+            </h3>
+          </div>
+          <button
+            id="workflow-autoplay-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border border-slate-300 text-[#001832] hover:border-[#00D1FD] transition-colors self-start md:self-auto cursor-pointer"
+          >
+            <span id="autoplay-dot" class="w-2 h-2 rounded-full bg-[#35F2C3]"></span>
+            <span id="autoplay-label">Recorrido automático: Activo</span>
+          </button>
+        </div>
+
+        <!-- Botonera de las 6 Etapas del Flujo -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="workflow-steps">
+          <button type="button" data-step="0" class="step-btn active text-left p-3.5 rounded-2xl border border-slate-200 bg-[#F4F7FA] cursor-pointer">
+            <span class="step-num inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-[#001832] mb-2">Fase 01</span>
+            <p class="text-xs sm:text-sm font-bold leading-snug">Captación y Portal Cliente</p>
+          </button>
+          <button type="button" data-step="1" class="step-btn text-left p-3.5 rounded-2xl border border-slate-200 bg-[#F4F7FA] cursor-pointer">
+            <span class="step-num inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-[#001832] mb-2">Fase 02</span>
+            <p class="text-xs sm:text-sm font-bold leading-snug">Crédito IA y Contratación</p>
+          </button>
+          <button type="button" data-step="2" class="step-btn text-left p-3.5 rounded-2xl border border-slate-200 bg-[#F4F7FA] cursor-pointer">
+            <span class="step-num inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-[#001832] mb-2">Fase 03</span>
+            <p class="text-xs sm:text-sm font-bold leading-snug">Calificadoras y Carpeta SAOP</p>
+          </button>
+          <button type="button" data-step="3" class="step-btn text-left p-3.5 rounded-2xl border border-slate-200 bg-[#F4F7FA] cursor-pointer">
+            <span class="step-num inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-[#001832] mb-2">Fase 04</span>
+            <p class="text-xs sm:text-sm font-bold leading-snug">Providencia, SITRAD e ISIN</p>
+          </button>
+          <button type="button" data-step="4" class="step-btn text-left p-3.5 rounded-2xl border border-slate-200 bg-[#F4F7FA] cursor-pointer">
+            <span class="step-num inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-[#001832] mb-2">Fase 05</span>
+            <p class="text-xs sm:text-sm font-bold leading-snug">Colocación, FAM y Agrícola</p>
+          </button>
+          <button type="button" data-step="5" class="step-btn text-left p-3.5 rounded-2xl border border-slate-200 bg-[#F4F7FA] cursor-pointer">
+            <span class="step-num inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-[#001832] mb-2">Fase 06</span>
+            <p class="text-xs sm:text-sm font-bold leading-snug">Cupones 4-2-1 y Comités</p>
+          </button>
+        </div>
+
+        <!-- Barra de Progreso del Flujo -->
+        <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div id="workflow-progress-bar" class="h-full bg-adventix-flow transition-all duration-500" style="width: 16.66%;"></div>
+        </div>
+
+        <!-- Panel Dinámico de Detalle de la Fase Seleccionada -->
+        <div id="workflow-detail" class="p-6 sm:p-8 rounded-2xl bg-[#001832] text-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center transition-opacity duration-300">
+          <!-- Populated & updated dynamically by app.js (with default initial state rendered for SEO/no-JS) -->
+          <div class="lg:col-span-5 space-y-3">
+            <span id="wf-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#00D1FD]/15 text-[#35F2C3]">Fase 01 · Hitos 1 al 3 (~29 días → Ágil)</span>
+            <h4 id="wf-title" class="text-xl sm:text-2xl font-bold text-white">Captación Preliminar, Portal del Emisor y Filtro de Cumplimiento</h4>
+            <p id="wf-desc" class="text-sm text-slate-300 leading-relaxed">
+              Tras la reunión exploratoria, la IA estructura la minuta y habilita el Portal del Cliente. El Oficial de Cumplimiento recibe automáticamente el árbol accionario (Cap Table &gt;10%) para aprobar el perfil legal antes de invertir horas de análisis financiero.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-[#00D1FD]">Entradas Digitales</p>
+              <p id="wf-in" class="text-slate-200 leading-relaxed">Transcripción de reunión, NDA firmado digitalmente, recaudos preliminares y cédulas/RIF del Cap Table.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-[#35F2C3]">Qué hace la Web App</p>
+              <p id="wf-app" class="text-slate-200 leading-relaxed">Genera Minuta y tareas, activa checklist personalizado de 44 recaudos por tipo de instrumento y notifica a Cumplimiento.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-white">Resultado / Valor</p>
+              <p id="wf-out" class="text-slate-200 leading-relaxed">Visto bueno de Cumplimiento trazable, Declaración de Beneficiarios Finales adelantada y cero correos perdidos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           2C. SECCIONES DE LA WEB APP + BOCETOS INTERACTIVOS DEL PROTOTIPO
+           ==================================================================== -->
+      <div class="space-y-6 text-center max-w-3xl mx-auto reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-[#001832] text-[#00D1FD]">
+          Bocetos Interactivos del Prototipo
+        </span>
+        <h3 class="text-2xl sm:text-4xl font-extrabold text-[#001832] tracking-tight">
+          Así se verá y funcionará cada sección de la Web App de Fivenca
+        </h3>
+        <p class="text-sm sm:text-base text-slate-600">
+          Interactúa con los botones y filtros dentro de cada boceto para experimentar cómo operará el equipo de FinCorp y el valor concreto que aporta cada módulo.
+        </p>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           MÓDULO 1 + BOCETO PROTOTIPO 1: TORRE DE CONTROL Y PIPELINE (21 HITOS)
+           -------------------------------------------------------------------- -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Explicación del Módulo 1 -->
+        <div class="lg:col-span-5 space-y-5 reveal-left">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A8C8]">
+            <span class="w-7 h-7 rounded-lg bg-[#001832] text-[#00D1FD] flex items-center justify-center font-extrabold">1</span>
+            <span>Módulo Central · Torre de Control FinCorp</span>
+          </div>
+          <h4 class="text-2xl font-extrabold text-[#001832] leading-snug">
+            Visibilidad en tiempo real de todas las emisiones, series y cuellos de botella
+          </h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Hoy, para presentar el estatus interno en el Comité de Ventas de los lunes, el equipo debe reconstruir de memoria o por correo en qué paso va cada cliente. Este módulo centraliza en un solo tablero las operaciones de <strong>Oferta Pública (BVC/BPVB), Colocaciones Privadas y Bolpriaven</strong>.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#35F2C3]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Rastreador de los 21 hitos:</strong> Muestra con exactitud qué tarea está detenida en manos del Cliente, Legal, Cumplimiento, Calificadoras o SUNAVAL.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#35F2C3]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Calendario inteligente de salida:</strong> Bloquea automáticamente propuestas de salida en cierres de mes, fines de semana o feriados bancarios, y exige los <strong>5 días hábiles previos</strong> de ley.</span>
+            </li>
+          </ul>
+          <div class="p-4 rounded-2xl bg-white border-l-4 border-[#00D1FD] shadow-sm text-xs sm:text-sm text-[#001832]">
+            <strong>Valor agregado directo:</strong> La Gerencia y Dirección de FinCorp detectan retrasos semanas antes de que afecten la ventana de colocación y llegan al comité de los lunes con el reporte listo en cero minutos.
+          </div>
+        </div>
+
+        <!-- Boceto Interactivo 1 -->
+        <div class="lg:col-span-7 reveal-right">
+          <div class="app-window">
+            <div class="app-topbar">
+              <div class="flex items-center gap-3">
+                <div class="window-dots">
+                  <span class="bg-rose-400"></span>
+                  <span class="bg-amber-300"></span>
+                  <span class="bg-emerald-400"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-300">app.fivenca.com/fincorp/pipeline</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#00D1FD]/20 text-[#35F2C3]">Prototipo Interactivo · Haz clic en los filtros</span>
+            </div>
+
+            <div class="grid grid-cols-12 min-h-[390px]">
+              <!-- Mini Sidebar Oscuro de la App -->
+              <aside class="hidden sm:flex sm:col-span-3 bg-[#001832] text-slate-300 p-4 flex-col justify-between border-r border-slate-800">
+                <div class="space-y-4">
+                  <div class="bg-white rounded-xl px-2.5 py-2 flex items-center justify-center">
+                    <img src="./assets/fivenca-logo.png" alt="Fivenca" class="h-6 w-auto object-contain" />
+                  </div>
+                  <nav class="space-y-1 text-xs font-medium">
+                    <div class="px-3 py-2 rounded-lg bg-[#00D1FD]/15 text-[#00D1FD] font-bold flex items-center justify-between">
+                      <span>Pipeline Activo</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[#00D1FD] text-[#001832] text-[10px]">4</span>
+                    </div>
+                    <div class="px-3 py-2 rounded-lg hover:bg-white/5">Portal Emisores</div>
+                    <div class="px-3 py-2 rounded-lg hover:bg-white/5">Crédito &amp; IA</div>
+                    <div class="px-3 py-2 rounded-lg hover:bg-white/5">Papelería &amp; SAOP</div>
+                    <div class="px-3 py-2 rounded-lg hover:bg-white/5">Cupones &amp; CVV</div>
+                  </nav>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 text-[11px] text-slate-400">
+                  <p class="text-[#35F2C3] font-bold">Regla 5 días hábiles</p>
+                  <p>Feriados bancarios sincronizados</p>
+                </div>
+              </aside>
+
+              <!-- Área Principal del Tablero -->
+              <div class="col-span-12 sm:col-span-9 p-5 bg-[#F8FAFC] space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h5 class="text-sm font-extrabold text-[#001832]">Torre de Control · Emisiones en Curso</h5>
+                    <p class="text-[11px] text-slate-500">Filtra por línea operativa para inspeccionar expedientes</p>
+                  </div>
+                  <!-- Filtros funcionales -->
+                  <div class="flex flex-wrap gap-1.5 text-[11px] font-bold" id="pipeline-filters">
+                    <button type="button" data-line="all" class="proto-pill active px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700">Todas (4)</button>
+                    <button type="button" data-line="bvc" class="proto-pill px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700">Oferta Pública</button>
+                    <button type="button" data-line="privado" class="proto-pill px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700">Privadas FAM</button>
+                    <button type="button" data-line="agro" class="proto-pill px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700">Bolpriaven</button>
+                  </div>
+                </div>
+
+                <!-- Lista viva de Emisiones -->
+                <div class="space-y-2.5" id="pipeline-list">
+                  <div data-item-line="bvc" class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EAF9FF] text-[#007B99]">PAPELES COMERCIALES · BVC (INDEXADA)</span>
+                        <p class="text-xs font-bold text-[#001832] mt-1">Alimentos del Centro, C.A. · Emisión 2026-I (USD 400.000)</p>
+                      </div>
+                      <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Hito 15/21 · ISIN BVC</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-adventix-flow w-[74%]"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                      <span>Responsable actual: <strong>Operaciones / SITRAD</strong></span>
+                      <span class="text-[#00A8C8] font-semibold">Salida validada: Jue 14 (No fin de mes)</span>
+                    </div>
+                  </div>
+
+                  <div data-item-line="bvc" class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EAF9FF] text-[#007B99]">TITULARIZACIÓN · BPVB (1 CALIFICADORA)</span>
+                        <p class="text-xs font-bold text-[#001832] mt-1">Fivenca Titularizadora / Originador Lácteo · Serie II (USD 150.000)</p>
+                      </div>
+                      <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Hito 7/21 · Tasa 2% SUNAVAL</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#00D1FD] w-[42%]"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                      <span>Pendiente: <strong>Comprobante Forma 002-2022 Banco del Tesoro</strong></span>
+                      <span>SAOP Pre-aprobado</span>
+                    </div>
+                  </div>
+
+                  <div data-item-line="privado" class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">PRÉSTAMO PRIVADO · FAM</span>
+                        <p class="text-xs font-bold text-[#001832] mt-1">Grupo Farmacéutico Nacional · USD 250.000 (180 días)</p>
+                      </div>
+                      <span class="text-[11px] font-bold text-[#001832] bg-[#35F2C3]/25 px-2.5 py-1 rounded-lg">Blind Teaser + NDA Listo</span>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                      <span>14 inversionistas FAM con NDA firmado · PPT 22 láminas activa</span>
+                      <span class="font-semibold text-emerald-700">DocuSign integrado</span>
+                    </div>
+                  </div>
+
+                  <div data-item-line="agro" class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">BOLPRIAVEN · BONO DE PRENDA (SINEBA)</span>
+                        <p class="text-xs font-bold text-[#001832] mt-1">Agroindustrial Portuguesa · Maíz Blanco (Garantía 1.5:1)</p>
+                      </div>
+                      <span class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">Día 114 / Pago Día 172</span>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                      <span>Póliza Todo Riesgo vigente · Redondeo 2↔8 dec. conciliado</span>
+                      <span class="text-emerald-700 font-semibold">Cobertura OK</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           MÓDULO 2 + BOCETO PROTOTIPO 2: PORTAL DEL CLIENTE EMISOR Y CUMPLIMIENTO
+           -------------------------------------------------------------------- -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Boceto Interactivo 2 (Izquierda en Desktop para ritmo visual editorial) -->
+        <div class="lg:col-span-7 order-2 lg:order-1 reveal-left">
+          <div class="app-window">
+            <div class="app-topbar">
+              <div class="flex items-center gap-3">
+                <div class="window-dots">
+                  <span class="bg-rose-400"></span>
+                  <span class="bg-amber-300"></span>
+                  <span class="bg-emerald-400"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-300">portal.fivenca.com/emisor/recaudos</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#35F2C3]/20 text-[#35F2C3]">Vista del Cliente Emisor · Prueba cargar un recaudo</span>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-white space-y-5">
+              <!-- Cabecera Portal Cliente -->
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                  <img src="./assets/fivenca-logo.png" alt="Fivenca" class="h-7 w-auto object-contain" />
+                  <div class="h-5 w-px bg-slate-200"></div>
+                  <div>
+                    <p class="text-xs font-bold text-[#001832]">Portal del Emisor · Industrias Vepica, C.A.</p>
+                    <p class="text-[11px] text-slate-500">Expediente: Papeles Comerciales 2026-I · Entrega progresiva habilitada</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span id="recaudos-counter-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#001832] text-[#35F2C3]">38 / 44 Recaudos (86%)</span>
+                </div>
+              </div>
+
+              <!-- Barra de progreso interactiva -->
+              <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div id="recaudos-bar" class="h-full bg-adventix-flow transition-all duration-500" style="width: 86%;"></div>
+              </div>
+
+              <!-- Lista de recaudos reales de Lista de Requisitos Fivenca.xlsx -->
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-bold text-[#001832]">1. EEFF Auditados 3 Períodos (N-1, N-2, N-3) en valores constantes API</p>
+                    <p class="text-[11px] text-slate-500">Firma auditora inscrita en SUNAVAL verificada automáticamente</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold shrink-0">Validado IA</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-bold text-[#001832]">2. Árbol Accionario (Cap Table &gt;10%) y Cédulas Personas Naturales</p>
+                    <p class="text-[11px] text-slate-500">Sincronizado directo con bandeja del Oficial de Cumplimiento</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold shrink-0">Aprobado Cumpl.</span>
+                </div>
+
+                <!-- Ítem interactivo para simular validación -->
+                <div id="recaudo-interactive-row" class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300 flex flex-wrap items-center justify-between gap-3 transition-all">
+                  <div>
+                    <p class="font-bold text-[#001832]">3. Corte Financiero Reciente + Plantilla EEFF Comparativos SUNAVAL</p>
+                    <p id="recaudo-interactive-sub" class="text-[11px] text-amber-800">Regla regulatoria: Vigencia máxima ≤ 3 meses a la fecha de presentación</p>
+                  </div>
+                  <button
+                    id="simulate-upload-btn"
+                    type="button"
+                    class="px-3.5 py-1.5 rounded-lg bg-[#001832] text-[#00D1FD] font-bold text-xs hover:opacity-90 transition-all cursor-pointer shrink-0"
+                  >
+                    Simular Carga y Validar Fecha
+                  </button>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-bold text-[#001832]">4. Carta de Litigios Pendientes y Ficha de Relaciones Bancarias</p>
+                    <p class="text-[11px] text-slate-500">Disponible para Comité de Distribución y Área Legal</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold shrink-0">Completado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicación del Módulo 2 -->
+        <div class="lg:col-span-5 order-1 lg:order-2 space-y-5 reveal-right">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A8C8]">
+            <span class="w-7 h-7 rounded-lg bg-[#001832] text-[#35F2C3] flex items-center justify-center font-extrabold">2</span>
+            <span>Módulo Externo · Portal del Emisor y Cumplimiento</span>
+          </div>
+          <h4 class="text-2xl font-extrabold text-[#001832] leading-snug">
+            Recolección ordenada de los 44 requisitos sin cadenas interminables de correo
+          </h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            El propio Manual FINCORP advierte que recabar los recaudos del cliente y de sus accionistas mayoritarios (&gt;10%) es uno de los mayores factores de retraso del cronograma, y que FinCorp termina fungiendo de puente manual hacia Cumplimiento.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#00D1FD]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Lista dinámica según instrumento:</strong> Si es una <em>Titularización</em>, el portal ajusta automáticamente los recaudos (sin exigir auditoría externa al originador); si es <em>Papel Comercial</em>, exige firma auditora SUNAVAL.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#00D1FD]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Validador automático de vigencia y Cap Table:</strong> Verifica que el corte financiero no supere los 3 meses y enruta directo al Oficial de Cumplimiento los documentos de Beneficiarios Finales.</span>
+            </li>
+          </ul>
+          <div class="p-4 rounded-2xl bg-white border-l-4 border-[#35F2C3] shadow-sm text-xs sm:text-sm text-[#001832]">
+            <strong>Valor agregado directo:</strong> El cliente percibe una experiencia digital moderna y transparente, mientras FinCorp ahorra horas semanales de persecución documental por WhatsApp y correo.
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           MÓDULO 3 + BOCETO PROTOTIPO 3: MOTOR IA DE CRÉDITO, SEMÁFORO Y COSTOS
+           -------------------------------------------------------------------- -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Explicación del Módulo 3 -->
+        <div class="lg:col-span-5 space-y-5 reveal-left">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A8C8]">
+            <span class="w-7 h-7 rounded-lg bg-[#001832] text-[#00D1FD] flex items-center justify-center font-extrabold">3</span>
+            <span>Módulo Analítico · Crédito con IA y Propuesta Comercial</span>
+          </div>
+          <h4 class="text-2xl font-extrabold text-[#001832] leading-snug">
+            De estados financieros en PDF al Semáforo de Crédito y Calculadora de Costos en minutos
+          </h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Actualmente el analista debe vaciar a mano los balances en <em>Análisis de crédito Refrescamiento T3.xlsx</em>, pedir otro vaciado en <em>Plantilla EEFF comparativos SUNAVAL.xlsx</em>, copiar tablas desde <em>Costo efectivo de servicios.xlsx</em> hacia PowerPoint y redactar desde cero las variaciones financieras del Prospecto.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#35F2C3]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Semáforo automático bajo la tesis Fivenca:</strong> Evalúa al instante análisis horizontal/vertical, liquidez y los dos criterios invariantes: <strong>Absorción anual ≤ 40%</strong> y <strong>Debt-to-Income &lt; 25%</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#35F2C3]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Calculadora integrada de 5 productos + Narrativa IA:</strong> Simula costos efectivos (Pagarés, PC BVC, PC BPVB, Titularización o Privado) lista para la Propuesta, y redacta la explicación de variaciones de partidas para el Prospecto.</span>
+            </li>
+          </ul>
+          <div class="p-4 rounded-2xl bg-white border-l-4 border-[#00D1FD] shadow-sm text-xs sm:text-sm text-[#001832]">
+            <strong>Valor agregado directo:</strong> Reduce de días a minutos la prefactibilidad crediticia y prepara el expediente financiero enfocado en defender la calificación <strong>A1</strong> ante las calificadoras.
+          </div>
+        </div>
+
+        <!-- Boceto Interactivo 3 -->
+        <div class="lg:col-span-7 reveal-right">
+          <div class="app-window">
+            <div class="app-topbar">
+              <div class="flex items-center gap-3">
+                <div class="window-dots">
+                  <span class="bg-rose-400"></span>
+                  <span class="bg-amber-300"></span>
+                  <span class="bg-emerald-400"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-300">app.fivenca.com/fincorp/credito-ia</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#00D1FD]/20 text-[#00D1FD]">Cambia entre las 3 pestañas del motor</span>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-[#F8FAFC] space-y-4">
+              <!-- Pestañas del Prototipo 3 -->
+              <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-xs font-bold" id="credit-tabs">
+                <button type="button" data-ctab="semaforo" class="proto-pill active px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white">1. Semáforo Crediticio IA</button>
+                <button type="button" data-ctab="costos" class="proto-pill px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white">2. Calculadora Costo Efectivo</button>
+                <button type="button" data-ctab="variaciones" class="proto-pill px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white">3. Redacción IA para Prospecto</button>
+              </div>
+
+              <!-- Vista 1: Semáforo Crediticio -->
+              <div id="ctab-semaforo" class="credit-panel space-y-4">
+                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs">
+                  <span class="font-bold text-emerald-900">Dictamen Preliminar IA: VIABLE PARA COMITÉ DE GESTIÓN</span>
+                  <span class="font-extrabold text-emerald-700">Objetivo Calificadora: A1</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="p-4 rounded-xl bg-white border border-slate-200">
+                    <p class="text-[11px] text-slate-500 font-semibold">Absorción Flujo de Caja</p>
+                    <p class="text-2xl font-extrabold text-[#001832] mt-1">31.4%</p>
+                    <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-500 w-[78%]"></div>
+                    </div>
+                    <p class="text-[11px] text-emerald-700 font-bold mt-1.5">✓ Cumple umbral ≤ 40%</p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-white border border-slate-200">
+                    <p class="text-[11px] text-slate-500 font-semibold">Relación Debt-to-Income</p>
+                    <p class="text-2xl font-extrabold text-[#001832] mt-1">18.2%</p>
+                    <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#00D1FD] w-[72%]"></div>
+                    </div>
+                    <p class="text-[11px] text-emerald-700 font-bold mt-1.5">✓ Cumple umbral &lt; 25%</p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-white border border-slate-200">
+                    <p class="text-[11px] text-slate-500 font-semibold">Razón Corriente (API)</p>
+                    <p class="text-2xl font-extrabold text-[#001832] mt-1">2.18x</p>
+                    <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#35F2C3] w-[86%]"></div>
+                    </div>
+                    <p class="text-[11px] text-emerald-700 font-bold mt-1.5">✓ Riesgo Bajo (&gt; 2.0x)</p>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 bg-white p-3 rounded-xl border border-slate-200">
+                  <strong>Nota automática para A1a Calificadores:</strong> Se extrajo adicionalmente el Costo de Ventas de los últimos 3 años tanto en valores constantes API como nominales (requerimiento específico de A1a detectado en el manual).
+                </p>
+              </div>
+
+              <!-- Vista 2: Calculadora Costo Efectivo -->
+              <div id="ctab-costos" class="credit-panel hidden space-y-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-[#001832]">Simulador: Programa Papeles Comerciales BVC · USD 400.000</p>
+                    <p class="text-[11px] text-slate-500">Plazo Emisión: 12 meses · Series de 180 días · Primera Emisión: Sí</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#001832] text-[#35F2C3] font-bold">Lista para insertar en PPT</span>
+                </div>
+                <div class="rounded-xl bg-white border border-slate-200 divide-y divide-slate-100">
+                  <div class="px-4 py-2.5 flex justify-between"><span>Comisión Estructuración y Colocación Fivenca</span><strong>Calculada según tarifa aprobada</strong></div>
+                  <div class="px-4 py-2.5 flex justify-between"><span>Tasa de Inscripción SUNAVAL (2% + Timbre Fiscal 0.02% UT)</span><strong>Incluida (Forma 002-2022)</strong></div>
+                  <div class="px-4 py-2.5 flex justify-between"><span>2 Sociedades Calificadoras (+ revisiones semestrales exigidas)</span><strong>Incluida sin cobros sorpresa</strong></div>
+                  <div class="px-4 py-2.5 flex justify-between bg-[#F4F7FA] font-bold text-[#001832]"><span>Exportación automática</span><span class="text-[#00A8C8]">→ Genera Propuesta PPT + Contrato Legal</span></div>
+                </div>
+              </div>
+
+              <!-- Vista 3: Redacción IA Variaciones Prospecto -->
+              <div id="ctab-variaciones" class="credit-panel hidden space-y-3 text-xs">
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-[#001832]">Borrador Generado por IA · Capítulo Financiero del Prospecto</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-[#EAF9FF] text-[#007B99] font-bold">API Constante</span>
+                  </div>
+                  <p class="text-slate-600 leading-relaxed">
+                    "Al corte reciente (vigencia &lt; 90 días), los ingresos operativos muestran una expansión real del <strong>14,8%</strong> respecto al cierre N-1 expresado en términos constantes API, impulsada por mayor rotación de inventario. El pasivo circulante mantiene cobertura holgada de <strong>2,18 veces</strong> y la posición neta en moneda extranjera (Resolución 016-86 SUNAVAL) permanece calzada..."
+                  </p>
+                  <p class="text-[11px] font-semibold text-emerald-700">✓ Tablas de la Plantilla EEFF SUNAVAL e hipervínculos del índice insertados automáticamente.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           MÓDULO 4 + BOCETO PROTOTIPO 4: PAPELERÍA 1-CLIC, AUDITOR SAOP Y SITRAD
+           -------------------------------------------------------------------- -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Boceto Interactivo 4 -->
+        <div class="lg:col-span-7 order-2 lg:order-1 reveal-left">
+          <div class="app-window">
+            <div class="app-topbar">
+              <div class="flex items-center gap-3">
+                <div class="window-dots">
+                  <span class="bg-rose-400"></span>
+                  <span class="bg-amber-300"></span>
+                  <span class="bg-emerald-400"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-300">app.fivenca.com/fincorp/papeleria-sitrad</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#35F2C3]/20 text-[#35F2C3]">Selecciona moneda y genera papelería</span>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-white space-y-4">
+              <!-- Selector interactivo de modalidad monetaria (Regla exacta Cap. 3.1.12 del Manual) -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-[#001832]">Modalidad de Moneda (adapta redacción legal):</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-bold" id="currency-selector">
+                  <button type="button" data-curr="indexada" class="proto-pill active px-2.5 py-1 rounded-lg border border-slate-200">Indexada BCV</button>
+                  <button type="button" data-curr="usd" class="proto-pill px-2.5 py-1 rounded-lg border border-slate-200">Moneda Extranjera (USD)</button>
+                  <button type="button" data-curr="bs" class="proto-pill px-2.5 py-1 rounded-lg border border-slate-200">Bolívares (Bs.)</button>
+                </div>
+              </div>
+
+              <!-- Cláusula autogenerada en vivo -->
+              <div class="p-3.5 rounded-xl bg-[#001832] text-white text-xs space-y-1">
+                <div class="flex justify-between text-[11px] text-[#35F2C3] font-bold">
+                  <span>Cláusula Legal Sincronizada en HT, Macrotítulo y Aviso de Prensa:</span>
+                  <span id="calificadoras-req">Requiere: 2 Calificadoras</span>
+                </div>
+                <p id="currency-clause-preview" class="text-slate-200 leading-relaxed italic">
+                  "Hasta por la cantidad de USD 100.000,00, negociables y liquidables en bolívares determinados al tipo de cambio publicado por el Banco Central de Venezuela a la fecha de su operación."
+                </p>
+              </div>
+
+              <!-- Lista de documentos ensamblados + Auditoría IA -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs" id="doc-gen-grid">
+                <div class="doc-card p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between">
+                  <span class="font-semibold text-[#001832]">Hoja de Términos + Macrotítulo</span>
+                  <span class="doc-status text-[11px] font-bold text-[#00A8C8]">Listo</span>
+                </div>
+                <div class="doc-card p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between">
+                  <span class="font-semibold text-[#001832]">Aviso de Prensa + Planilla ISIN</span>
+                  <span class="doc-status text-[11px] font-bold text-[#00A8C8]">Listo</span>
+                </div>
+                <div class="doc-card p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between">
+                  <span class="font-semibold text-[#001832]">Tabla de Precios (Interés diario)</span>
+                  <span class="doc-status text-[11px] font-bold text-[#00A8C8]">Listo</span>
+                </div>
+                <div class="doc-card p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between">
+                  <span class="font-semibold text-[#001832]">Contratos Colocación y Rep. Común</span>
+                  <span class="doc-status text-[11px] font-bold text-[#00A8C8]">Listo</span>
+                </div>
+              </div>
+
+              <!-- Auditoría IA SAOP + Candado SITRAD -->
+              <div class="p-3.5 rounded-xl bg-[#F4F7FA] border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs">
+                  <p id="sitrad-audit-msg" class="font-bold text-[#001832]">Auditor IA &amp; Candado Pre-SITRAD (CVV)</p>
+                  <p id="sitrad-audit-sub" class="text-[11px] text-slate-600">Verifica palabras pegadas del SAOP, firmas húmedas e inserción de Código ISIN.</p>
+                </div>
+                <button
+                  id="run-doc-audit-btn"
+                  type="button"
+                  class="px-4 py-2 rounded-xl bg-adventix-flow text-[#001832] font-extrabold text-xs hover:opacity-95 transition-all cursor-pointer"
+                >
+                  Simular Ensamblaje y Candado SITRAD
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicación del Módulo 4 -->
+        <div class="lg:col-span-5 order-1 lg:order-2 space-y-5 reveal-right">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A8C8]">
+            <span class="w-7 h-7 rounded-lg bg-[#001832] text-[#35F2C3] flex items-center justify-center font-extrabold">4</span>
+            <span>Módulo Documental · Generador 1-Clic y Escudo SITRAD</span>
+          </div>
+          <h4 class="text-2xl font-extrabold text-[#001832] leading-snug">
+            Cero errores de copiado en los ~15 documentos de salida y protección total antes de cargar en CVV
+          </h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            En cada serie, FinCorp y Legal redactan Actas de Asamblea y Junta Directiva, 4 Contratos, Hoja de Términos, Macrotítulo, Aviso de Prensa, Planilla ISIN, Carta de Distribución y Tabla de Precios, además de corregir errores de tipeo que arroja el portal <strong>SAOP</strong> y errores en dictámenes preliminares de calificadoras.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#00D1FD]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Adaptación automática BVC vs. BPVB y Moneda:</strong> Si una serie transa por la Bolsa Bicentenaria (BPVB), cambia automáticamente el Agente de Custodia y Pago, ajusta denominación y gestiona el Ticker en vez de CVV.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#00D1FD]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Candado Pre-SITRAD irreversible:</strong> Como SITRAD no permite borrar manualmente archivos subidos con error, la app exige validación de Hoja de Términos firmada/sellada y Código ISIN antes de habilitar el paquete final.</span>
+            </li>
+          </ul>
+          <div class="p-4 rounded-2xl bg-white border-l-4 border-[#35F2C3] shadow-sm text-xs sm:text-sm text-[#001832]">
+            <strong>Valor agregado directo:</strong> Elimina el riesgo reputacional de enviar documentos con cifras dispares a SUNAVAL, BVC, CVV o al Área de Operaciones.
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           MÓDULO 5 + BOCETO PROTOTIPO 5: POST-COLOCACIÓN, CUPONES Y BOLPRIAVEN
+           -------------------------------------------------------------------- -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Explicación del Módulo 5 -->
+        <div class="lg:col-span-5 space-y-5 reveal-left">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A8C8]">
+            <span class="w-7 h-7 rounded-lg bg-[#001832] text-[#00D1FD] flex items-center justify-center font-extrabold">5</span>
+            <span>Módulo Post-Emisión · Cupones, Garantías y Comités</span>
+          </div>
+          <h4 class="text-2xl font-extrabold text-[#001832] leading-snug">
+            Vigilancia automática de pagos 4-2-1 semanas antes, Margin Call agrícola y paneles de lunes y martes
+          </h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            El trabajo de Fivenca no termina el día de la colocación. El manual establece tiempos estrictos de cobro de cupones, prórrogas o recogidas de series a los 30 días, vigilancia quincenal de inventarios agrícolas en Bolpriaven y preparación semanal de dos comités clave.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#35F2C3]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Motor de Cupones y TDC Estimado BCV:</strong> Dispara notificaciones automáticas al emisor <strong>4, 2 y 1 semanas antes</strong> calculando el promedio de variación diaria del BCV de los últimos 7 días para asegurar fondos en la CVV <strong>48 horas antes</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#35F2C3]/25 text-[#001832] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Monitor Bolpriaven y Paneles Ejecutivos:</strong> Concilia 2 vs. 8 decimales, alerta el pago al <strong>día 172</strong>, dispara <em>Margin Call</em> si baja el inventario/precio y consolida los tableros de Renta Fija (lunes) y Macro-Micro (martes).</span>
+            </li>
+          </ul>
+          <div class="p-4 rounded-2xl bg-white border-l-4 border-[#00D1FD] shadow-sm text-xs sm:text-sm text-[#001832]">
+            <strong>Valor agregado directo:</strong> Cero atrasos en pagos a inversionistas, control patrimonial continuo de garantías físicas y horas de analista liberadas cada inicio de semana.
+          </div>
+        </div>
+
+        <!-- Boceto Interactivo 5 -->
+        <div class="lg:col-span-7 reveal-right">
+          <div class="app-window">
+            <div class="app-topbar">
+              <div class="flex items-center gap-3">
+                <div class="window-dots">
+                  <span class="bg-rose-400"></span>
+                  <span class="bg-amber-300"></span>
+                  <span class="bg-emerald-400"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-300">app.fivenca.com/fincorp/vigilancia-post</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#00D1FD]/20 text-[#35F2C3]">Simula una caída de precio para ver el Margin Call</span>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-[#F8FAFC] space-y-4 text-xs">
+              <!-- Bloque A: Cronograma Estricto de Cupones CVV -->
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-[#001832]">Calendario Automatizado de Cupones y Capital (CVV)</p>
+                    <p class="text-[11px] text-slate-500">Serie I · Cupón Trimestral USD 13.000,00 · Fondeo obligatorio 48h antes</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold">Alerta -2 Sem Enviada</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center text-[11px]">
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">-4 Sem ✓</div>
+                  <div class="p-2 rounded-lg bg-[#001832] text-[#35F2C3] font-bold ring-2 ring-[#00D1FD]">-2 Sem (Hoy)</div>
+                  <div class="p-2 rounded-lg bg-slate-100 text-slate-600 font-semibold">-1 Sem (Prog.)</div>
+                  <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold">-48h Cuenta CVV</div>
+                </div>
+                <p class="text-[11px] text-slate-600">
+                  <strong>Cálculo automático TDC BCV (variación 7d):</strong> Proyección incluida en el correo al emisor y ejecutivo para evitar déficit cambiario al liquidar transferencias.
+                </p>
+              </div>
+
+              <!-- Bloque B: Simulador Interactivo de Garantía Bolpriaven (Margin Call) -->
+              <div id="margin-call-box" class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3 transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-[#001832]">Vigilancia Quincenal Bono de Prenda · BOLPRIAVEN</p>
+                    <p class="text-[11px] text-slate-500">Almacén (2 dec): 450,00 TM ↔ SINEBA (8 dec): conciliado · Vence cliente: Día 172</p>
+                  </div>
+                  <button
+                    id="simulate-margin-btn"
+                    type="button"
+                    class="px-3 py-1.5 rounded-lg bg-[#001832] text-[#00D1FD] font-bold text-[11px] hover:opacity-90 transition-all cursor-pointer"
+                  >
+                    Simular Caída Precio Rubro (-22%)
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between text-xs pt-1">
+                  <span id="margin-ratio-label" class="font-bold text-emerald-700">Relación de Garantía Actual: 1.52 : 1 (Mínimo exigido 1.50 : 1)</span>
+                  <span id="margin-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">Cobertura Sana</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN 03 · OPTIMIZACIONES, AUTOMATIZACIÓN E IA EN DETALLE
+       ======================================================================== -->
+  <section id="optimizaciones" class="py-20 sm:py-28 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
+
+      <!-- Encabezado y Filtros de Categoría -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00A8C8]">
+            <span class="px-2.5 py-1 rounded-md bg-[#001832] text-[#00D1FD]">Sección 03</span>
+            <span>Catálogo Detallado de Optimizaciones</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#001832] tracking-tight">
+            12 puntos concretos donde mejoramos procesos, automatizamos tareas y simplificamos con IA
+          </h2>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Cada punto responde directamente a una fricción, nota de advertencia o tarea manual repetitiva identificada en el Manual FINCORP (2026) y sus anexos operativos.
+          </p>
+        </div>
+
+        <!-- Tabs de filtro -->
+        <div class="flex flex-wrap gap-2 text-xs font-bold shrink-0" id="opt-filter-tabs">
+          <button type="button" data-opt="all" class="opt-tab active px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F4F7FA] text-[#001832] transition-all cursor-pointer">Todas (12)</button>
+          <button type="button" data-opt="procesos" class="opt-tab px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F4F7FA] text-[#001832] transition-all cursor-pointer">1. Procesos (4)</button>
+          <button type="button" data-opt="auto" class="opt-tab px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F4F7FA] text-[#001832] transition-all cursor-pointer">2. Automatización (4)</button>
+          <button type="button" data-opt="ia" class="opt-tab px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F4F7FA] text-[#001832] transition-all cursor-pointer">3. Inteligencia Artificial (4)</button>
+        </div>
+      </div>
+
+      <!-- Grid de 12 Optimizaciones Detalladas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="optimizations-grid">
+
+        <!-- 01 Procesos -->
+        <article data-opt-cat="procesos" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between space-y-4 reveal">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#00D1FD]">01 · Mejora de Procesos</span>
+              <span class="text-xs font-bold text-[#00A8C8]">Onboarding Cliente</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Portal progresivo de los 44 recaudos y Beneficiarios Finales</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Sustituye el envío de archivos por correo/WhatsApp por un portal con barra de avance donde el emisor sube documentos sin esperar tenerlos todos, adaptando requisitos según sea Papel Comercial, Obligación o Titularización y enrutando el Cap Table (&gt;10%) directo a Cumplimiento.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Elimina cuellos de botella tempranos con terceros y accionistas.
+          </div>
+        </article>
+
+        <!-- 02 Procesos -->
+        <article data-opt-cat="procesos" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between space-y-4 reveal delay-100">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#00D1FD]">02 · Mejora de Procesos</span>
+              <span class="text-xs font-bold text-[#00A8C8]">Control CVV</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Candado digital obligatorio antes de cargar en SITRAD</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Como los archivos subidos a SITRAD (CVV) no pueden borrarse manualmente si llevan errores, la Web App impone una compuerta de validación que verifica Hoja de Términos firmada/sellada, Código ISIN y visto bueno de Gerencia antes de liberar el paquete final.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Cero llamadas de emergencia a Operaciones de la CVV por errores.
+          </div>
+        </article>
+
+        <!-- 03 Procesos -->
+        <article data-opt-cat="procesos" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between space-y-4 reveal delay-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#00D1FD]">03 · Mejora de Procesos</span>
+              <span class="text-xs font-bold text-[#00A8C8]">Legal ↔ FinCorp</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Flujo trazable de doble revisión contractual y Notaría</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Formaliza en pantalla la doble validación exigida por el manual (1ª revisión jurídica de Legal + 2ª validación funcional de Gerencia FinCorp) para Contratos de Estructuración, Colocación, Representante Común y Garantías, monitoreando tiempos de autenticación notarial (1-2 sem).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Control total de versiones sin confusión entre borradores y definitivos.
+          </div>
+        </article>
+
+        <!-- 04 Procesos -->
+        <article data-opt-cat="procesos" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] flex flex-col justify-between space-y-4 reveal">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#00D1FD]">04 · Mejora de Procesos</span>
+              <span class="text-xs font-bold text-[#00A8C8]">Privados FAM</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Sala digital para Colocaciones Privadas y DocuSign</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Organiza el flujo paralelo para clientes FAM: distribución de <em>Blind Teaser</em> anónimo de 1 página, habilitación automática de la Presentación de Inversionistas (22 láminas) solo tras registrar el NDA firmado, y emisión ordenada de Certificados de Acreencia para firma vía DocuSign.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Confidencialidad blindada y trazabilidad por cada inversionista privado.
+          </div>
+        </article>
+
+        <!-- 05 Automatización -->
+        <article data-opt-cat="auto" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between space-y-4 reveal delay-100">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#35F2C3]">05 · Automatización</span>
+              <span class="text-xs font-bold text-emerald-700">Cero Doble Tipeo</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Ensamblaje 1-Clic de los ~15 documentos de la emisión</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Inyecta automáticamente razón social, RIF, actas, montos, tasas, Providencia e ISIN en Actas Corporativas, 4 Contratos, Hoja de Identificación, Hoja de Términos, Macrotítulo, Aviso de Prensa, Planilla ISIN y Carta de Distribución—adaptando textos a Bs., Indexada o USD y BVC vs. BPVB.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Ahorra hasta 85% del tiempo de armado documental por cada serie.
+          </div>
+        </article>
+
+        <!-- 06 Automatización -->
+        <article data-opt-cat="auto" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between space-y-4 reveal delay-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#35F2C3]">06 · Automatización</span>
+              <span class="text-xs font-bold text-emerald-700">Cálculos Exactos</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Tabla de Precios diaria, Costo Efectivo y Tasas SUNAVAL</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Genera automáticamente la Tabla de Precios con intereses caídos día por día para que Operaciones emita confirmaciones sin usar borradores viejos, calcula el costo efectivo de los 5 productos y pre-llena los datos de autoliquidación SUNAVAL (2% + timbre fiscal 0.02% UT).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Precisión matemática entre FinCorp, Mesa de Distribución y Operaciones.
+          </div>
+        </article>
+
+        <!-- 07 Automatización -->
+        <article data-opt-cat="auto" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between space-y-4 reveal">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#35F2C3]">07 · Automatización</span>
+              <span class="text-xs font-bold text-emerald-700">Timing Estricto</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Alertas de cupones (4, 2 y 1 sem), TDC BCV y Prórrogas/Recogidas</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Envía automáticamente los avisos de pago al emisor calculando la estimación cambiaria BCV (variación diaria últimos 7 días) para fondear en CVV 48h antes. Además, avisa antes de cumplirse los 30 días de colocación para generar la solicitud de Prórroga o papelería de Recogida de Serie.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Blindaje total en repagos a inversionistas y oportunidades de rollover.
+          </div>
+        </article>
+
+        <!-- 08 Automatización -->
+        <article data-opt-cat="auto" class="opt-card hover-lift p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between space-y-4 reveal delay-100">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#001832] text-[#35F2C3]">08 · Automatización</span>
+              <span class="text-xs font-bold text-emerald-700">Mercado Agrícola</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Conciliación Bolpriaven (2↔8 decimales), Día 172 y Margin Call</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Resuelve automáticamente la diferencia de redondeo entre el Almacén General de Depósito (2 decimales) y SINEBA/Bolpriaven (8 decimales), controla vigencia de póliza Todo Riesgo, fija vencimiento al cliente en el día 172 y dispara alertas de <em>Margin Call</em> cada 15 días.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs font-bold text-[#001832]">
+            Impacto: Operaciones de reporto agrícola sin rechazos operativos en SINEBA.
+          </div>
+        </article>
+
+        <!-- 09 Inteligencia Artificial -->
+        <article data-opt-cat="ia" class="opt-card hover-lift p-6 rounded-2xl border border-[#00D1FD]/40 bg-[#F4FAFD] flex flex-col justify-between space-y-4 reveal delay-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-adventix-flow text-[#001832]">09 · Simplificación con IA</span>
+              <span class="text-xs font-bold text-[#007B99]">Visión Contable</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Vaciado inteligente de EEFF PDF a plantillas API y Semáforo</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Lee los estados financieros auditados en PDF, estructura las partidas en valores constantes API para análisis interno y formato comparativo SUNAVAL, extrae Costo de Ventas nominal/API para A1a y calcula al instante Absorción (≤40%) y Debt-to-Income (&lt;25%).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[#00D1FD]/25 text-xs font-bold text-[#001832]">
+            Impacto: Convierte días de transcripción numérica en una revisión rápida.
+          </div>
+        </article>
+
+        <!-- 10 Inteligencia Artificial -->
+        <article data-opt-cat="ia" class="opt-card hover-lift p-6 rounded-2xl border border-[#00D1FD]/40 bg-[#F4FAFD] flex flex-col justify-between space-y-4 reveal">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-adventix-flow text-[#001832]">10 · Simplificación con IA</span>
+              <span class="text-xs font-bold text-[#007B99]">Redacción Asistida</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Generación asistida del Prospecto (+270 párrafos) y Blind Teaser</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              A partir del cuestionario funcional y los balances validados, redacta el borrador explicativo de variaciones significativas entre períodos, el contexto sectorial, la estructura del Prospecto con índice hipervinculado y el <em>Blind Teaser</em> anónimo de 1 página para préstamos privados.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[#00D1FD]/25 text-xs font-bold text-[#001832]">
+            Impacto: Acelera drásticamente el hito más largo de la estructuración (~50 días).
+          </div>
+        </article>
+
+        <!-- 11 Inteligencia Artificial -->
+        <article data-opt-cat="ia" class="opt-card hover-lift p-6 rounded-2xl border border-[#00D1FD]/40 bg-[#F4FAFD] flex flex-col justify-between space-y-4 reveal delay-100">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-adventix-flow text-[#001832]">11 · Simplificación con IA</span>
+              <span class="text-xs font-bold text-[#007B99]">Control de Calidad</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Auditoría IA de Actas SAOP y Dictámenes de Calificadoras</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Corrige automáticamente errores de palabras pegadas o campos omitidos en el Acta emitida por el portal SAOP y cruza los dictámenes preliminares recibidos de las calificadoras contra el expediente maestro para detectar cifras o cargos erróneos antes de enviar a SUNAVAL.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[#00D1FD]/25 text-xs font-bold text-[#001832]">
+            Impacto: Evita devoluciones y observaciones regulatorias en Oferta Pública.
+          </div>
+        </article>
+
+        <!-- 12 Inteligencia Artificial -->
+        <article data-opt-cat="ia" class="opt-card hover-lift p-6 rounded-2xl border border-[#00D1FD]/40 bg-[#F4FAFD] flex flex-col justify-between space-y-4 reveal delay-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-adventix-flow text-[#001832]">12 · Simplificación con IA</span>
+              <span class="text-xs font-bold text-[#007B99]">Inteligencia Mercado</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#001832]">Asistente de Comités (Lunes Renta Fija / Martes Macro-Micro)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Consolida automáticamente emisiones transadas en BVC, estatus del pipeline interno y boletines de Entrega Anticipada Bolpriaven para el Comité de Ventas del lunes (9:00 am), además de estructurar resúmenes e indicadores para el panel económico directivo de los martes.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[#00D1FD]/25 text-xs font-bold text-[#001832]">
+            Impacto: Libera 3 a 5 horas semanales de copiado manual hacia Excels y PPTs.
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Matriz Comparativa Ejecutiva Detallada (Antes vs. Con Web App Adventix) -->
+      <div class="rounded-3xl border border-slate-200 overflow-hidden shadow-sm reveal">
+        <div class="bg-[#001832] text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#35F2C3]">Comparativa Operativa Directa</p>
+            <h3 class="text-lg sm:text-xl font-bold mt-0.5">Cómo se transforma el trabajo diario del equipo FinCorp</h3>
+          </div>
+          <span class="text-xs font-semibold text-[#00D1FD]">Proceso Actual vs. Plataforma Propuesta</span>
+        </div>
+
+        <div class="overflow-x-auto bg-white">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#F4F7FA] text-[#001832] border-b border-slate-200">
+                <th class="py-3.5 px-5 font-extrabold">Actividad Crítica</th>
+                <th class="py-3.5 px-5 font-extrabold">Operación Manual Hoy</th>
+                <th class="py-3.5 px-5 font-extrabold">Con Web App + IA (Adventix)</th>
+                <th class="py-3.5 px-5 font-extrabold">Beneficio Clave</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-[#001832]">Evaluación Crediticia</td>
+                <td class="py-3.5 px-5">Transcripción manual de PDFs a múltiples hojas Excel API.</td>
+                <td class="py-3.5 px-5">Extracción IA + Semáforo inmediato (Absorción ≤40%, DTI &lt;25%).</td>
+                <td class="py-3.5 px-5 font-bold text-emerald-700">De días a minutos</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-[#001832]">Recaudos del Emisor (44)</td>
+                <td class="py-3.5 px-5">Correos sueltos, Excels adjuntos y reenvío manual a Cumplimiento.</td>
+                <td class="py-3.5 px-5">Portal del cliente con avance en vivo, validación &lt;90d y Cap Table directo.</td>
+                <td class="py-3.5 px-5 font-bold text-emerald-700">Trazabilidad 100%</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-[#001832]">Papelería y Contratos (~15)</td>
+                <td class="py-3.5 px-5">Copiar y pegar ~25 campos en cada Word/Excel por serie.</td>
+                <td class="py-3.5 px-5">Generación 1-clic desde ficha maestra adaptada a moneda y bolsa.</td>
+                <td class="py-3.5 px-5 font-bold text-emerald-700">-85% tiempo armado</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-[#001832]">SAOP, Calificadoras y SITRAD</td>
+                <td class="py-3.5 px-5">Revisión a ojo de errores; riesgo de carga imborrable en SITRAD.</td>
+                <td class="py-3.5 px-5">Auditor IA de consistencia + Candado obligatorio Pre-SITRAD.</td>
+                <td class="py-3.5 px-5 font-bold text-emerald-700">Riesgo operativo cero</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-[#001832]">Cupones, Bolpriaven y Comités</td>
+                <td class="py-3.5 px-5">Cálculo manual TDC BCV, decimales 2 vs. 8 y scraping lunes/martes.</td>
+                <td class="py-3.5 px-5">Alertas automáticas 4-2-1 sem, monitor Margin Call y paneles listos.</td>
+                <td class="py-3.5 px-5 font-bold text-emerald-700">Control proactivo 24/7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN 04 · CONCLUSIÓN EJECUTIVA Y HOJA DE RUTA
+       ======================================================================== -->
+  <section id="conclusion" class="py-20 sm:py-28 navy-grid-bg text-white relative overflow-hidden">
+    <!-- Curva luminosa superior de cierre -->
+    <svg class="absolute top-0 right-0 w-96 opacity-20 pointer-events-none" viewBox="0 0 420 180" fill="none">
+      <path d="M20 140C110 70 210 155 310 90C360 58 390 36 412 28" stroke="#00D1FD" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="412" cy="28" r="8" fill="#35F2C3"/>
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
+
+      <!-- Encabezado y Resumen Ejecutivo de Todo lo Leído -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-5 reveal-left">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#35F2C3]">
+            <span class="px-2.5 py-1 rounded-md bg-white/10 text-[#00D1FD]">Sección 04</span>
+            <span>Conclusión · Resumen Ejecutivo</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+            De una gestión manual en archivos dispersos a una ventaja competitiva propia para Fivenca
+          </h2>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            En síntesis, lo recorrido en este documento demuestra que el proceso de <strong class="text-white">Emisiones y Colocaciones de Fivenca</strong> ya cuenta con una metodología financiera y jurídica sólida en su Manual FINCORP 2026; el verdadero salto está en <strong class="text-white">convertir ese conocimiento en software vivo</strong>:
+          </p>
+
+          <div class="space-y-3.5 pt-2 text-sm text-slate-200">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#00D1FD]/20 text-[#00D1FD] font-extrabold text-xs shrink-0">1</span>
+              <p><strong>Unifica la operación (Sección 02):</strong> Conecta en una sola Web App al cliente emisor con FinCorp, Legal, Cumplimiento, Mesa/FAM y Operaciones a lo largo de los 21 hitos de Oferta Pública, Préstamos Privados y Bolpriaven.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#35F2C3]/20 text-[#35F2C3] font-extrabold text-xs shrink-0">2</span>
+              <p><strong>Elimina el trabajo mecánico y el error humano (Sección 03):</strong> Automatiza la generación de los ~15 documentos por serie, blinda las cargas irreversibles en SITRAD y vigila sin fallos las alertas 4-2-1 semanas con proyección BCV y garantías agrícolas.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#00D1FD]/20 text-[#00D1FD] font-extrabold text-xs shrink-0">3</span>
+              <p><strong>Multiplica la capacidad del equipo con IA:</strong> Acelera la lectura de EEFF auditados en API, la redacción del Prospecto y la preparación de los comités semanales para que Fivenca pueda estructurar más emisiones simultáneas con el mismo equipo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hoja de Ruta Modular Sugerida (3 Fases) -->
+        <div class="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-white text-[#001832] shadow-2xl space-y-6 reveal-right">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00A8C8]">Implementación Progresiva</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-1">Hoja de ruta sugerida en 3 fases</h3>
+            <p class="text-xs text-slate-500 mt-1">Entregas incrementales para capturar valor rápido sin detener las emisiones actuales.</p>
+          </div>
+
+          <div class="space-y-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-[#001832]">Fase 1 · MVP Core y Motor Documental</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#001832] text-[#00D1FD]">Prioridad 1</span>
+              </div>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                Torre de Control de 21 hitos, Portal del Emisor (44 recaudos + Cap Table), generación 1-clic de Papelería/Contratos/Tabla de Precios y Candado Pre-SITRAD.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-[#001832]">Fase 2 · IA Financiera y Post-Emisión</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#001832] text-[#35F2C3]">Prioridad 2</span>
+              </div>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                Extractor IA de EEFF PDF → API/Semáforo, redacción asistida de Prospecto, auditor SAOP/Calificadoras y alertas automáticas de cupones 4-2-1 sem con TDC BCV.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-[#001832]">Fase 3 · FAM, Bolpriaven y Comités</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-[#001832]">Escalamiento</span>
+              </div>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                Sala privada FAM (Blind Teaser + DocuSign), módulo agrícola Bolpriaven (2↔8 dec., día 172 y Margin Call) y tableros automatizados de lunes y martes.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a
+              href="#propuesta"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider text-[#001832] bg-adventix-flow shadow-md hover:opacity-95 transition-opacity"
+            >
+              <span>Siguiente Paso: Definir Alcance Fase 1 con FinCorp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Co-Brandeado Adventix × Fivenca -->
+      <footer class="pt-10 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="inline-flex flex-wrap items-center gap-4 bg-white rounded-2xl px-5 py-3 shadow-md">
+          <img src="./assets/adventix-logo.png" alt="Adventix" class="h-7 w-auto object-contain" />
+          <span class="h-5 w-px bg-slate-300"></span>
+          <img src="./assets/fivenca-logo.png" alt="Fivenca Casa de Bolsa" class="h-7 w-auto object-contain" />
+        </div>
+        <div class="text-center sm:text-right text-xs text-slate-400 space-y-1">
+          <p class="text-white font-semibold">Adventix · Tecnología que se siente fluida, inteligente y preparada para escalar.</p>
+          <p>Propuesta conceptual desarrollada para Fivenca Casa de Bolsa, C.A. · Edición 2026</p>
+        </div>
+      </footer>
+
+    </div>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>

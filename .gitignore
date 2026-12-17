@@ -1,0 +1,17 @@
+# Confidential client source documents & local workspace references (DO NOT COMMIT)
+OneDrive_1_12-10-2026/
+Actividades y lapsos.xlsx
+*.xlsx
+*.xls
+*.docx
+*.pptx
+*.eml
+*.msg
+Logo.png
+fivenca-menu-final.png
+
+# Local agent customizations & OS files
+.agents/
+AGENTS.md
+.DS_Store
+.vercel/

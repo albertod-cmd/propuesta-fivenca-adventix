@@ -1,0 +1,363 @@
+/* ==========================================================================
+   ADVENTIX BRAND SYSTEM (EDICIÓN 2026) — PROPUESTA INTERACTIVA FIVENCA
+   Palette: Deep Navy #001832 | Adventix Cyan #00D1FD | Adventix Mint #35F2C3
+            Pure White #FFFFFF | Off-White Editorial #F4F7FA
+   ========================================================================== */
+
+:root {
+  --adv-navy: #001832;
+  --adv-navy-light: #072547;
+  --adv-navy-card: #0A2B52;
+  --adv-cyan: #00D1FD;
+  --adv-cyan-deep: #00A8C8;
+  --adv-mint: #35F2C3;
+  --adv-white: #FFFFFF;
+  --adv-offwhite: #F4F7FA;
+  --adv-border: #DCE6F1;
+  --adv-text-muted: #4E637A;
+  --adv-flow: linear-gradient(90deg, #00D1FD 0%, #35F2C3 100%);
+  --adv-depth: linear-gradient(90deg, #00A8C8 0%, #00D1FD 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background-color: var(--adv-offwhite);
+  color: var(--adv-navy);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Brand Gradients */
+.bg-adventix-flow {
+  background: var(--adv-flow);
+}
+
+.bg-adventix-depth {
+  background: var(--adv-depth);
+}
+
+.text-adventix-flow {
+  background: var(--adv-flow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scroll Progress Ribbon */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: var(--adv-flow);
+  z-index: 100;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 12px rgba(0, 209, 253, 0.55);
+}
+
+/* Glass Sticky Navbar */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(220, 230, 241, 0.85);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.glass-nav.scrolled {
+  box-shadow: 0 10px 30px -10px rgba(0, 24, 50, 0.1);
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.nav-link {
+  position: relative;
+  color: #38506B;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--adv-navy);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--adv-flow);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.delay-100 { transition-delay: 90ms; }
+.delay-200 { transition-delay: 180ms; }
+.delay-300 { transition-delay: 270ms; }
+.delay-400 { transition-delay: 360ms; }
+
+/* ==========================================================================
+   MOVING OBJECTS, CONTINUOUS FLOW RIBBONS & AMBIENT MOTION
+   ========================================================================== */
+@keyframes floatPrimary {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.6deg); }
+}
+
+@keyframes floatSecondary {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(10px) translateX(-6px); }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(18px, -14px) scale(1.06); }
+  66% { transform: translate(-12px, 12px) scale(0.96); }
+}
+
+@keyframes flowDash {
+  0% { stroke-dashoffset: 320; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes flowDashReverse {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -360; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(53, 242, 195, 0.6); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(53, 242, 195, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(53, 242, 195, 0); }
+}
+
+@keyframes shimmerBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.animate-float {
+  animation: floatPrimary 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSecondary 7.2s ease-in-out infinite 1.2s;
+}
+
+.animate-orb {
+  animation: floatOrb 11s ease-in-out infinite;
+}
+
+.animate-orb-slow {
+  animation: floatOrb 15s ease-in-out infinite reverse;
+}
+
+.flow-stream {
+  stroke-dasharray: 28 132;
+  animation: flowDash 4.5s linear infinite;
+}
+
+.flow-stream-fast {
+  stroke-dasharray: 18 162;
+  animation: flowDashReverse 3.6s linear infinite;
+}
+
+.pulse-dot {
+  animation: pulseRing 2.2s infinite;
+}
+
+.shimmer-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmerBar 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   INTERACTIVE CARDS & PROTOTYPE WINDOW MOCKUPS
+   ========================================================================== */
+.hover-lift {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px -14px rgba(0, 24, 50, 0.13);
+  border-color: rgba(0, 209, 253, 0.55);
+}
+
+/* Browser / App Prototype Frame */
+.app-window {
+  background: #FFFFFF;
+  border: 1px solid #D5E2EE;
+  border-radius: 20px;
+  box-shadow:
+    0 24px 60px -18px rgba(0, 24, 50, 0.16),
+    0 4px 16px -4px rgba(0, 24, 50, 0.06);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.app-window:hover {
+  box-shadow:
+    0 30px 70px -18px rgba(0, 24, 50, 0.22),
+    0 0 0 1px rgba(0, 209, 253, 0.35);
+}
+
+.app-topbar {
+  background: #001832;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+/* Workflow Stepper Active States */
+.step-btn {
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-btn.active {
+  background: #001832;
+  color: #FFFFFF;
+  border-color: #00D1FD;
+  box-shadow: 0 12px 26px -10px rgba(0, 24, 50, 0.35);
+  transform: translateY(-2px);
+}
+
+.step-btn.active .step-num {
+  background: var(--adv-flow);
+  color: #001832;
+}
+
+/* Prototype Interactive Filter Pills */
+.proto-pill {
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+
+.proto-pill.active {
+  background: #001832;
+  color: #35F2C3;
+  border-color: #001832;
+}
+
+/* Optimization Filter Tabs */
+.opt-tab.active {
+  background: #001832;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(0, 24, 50, 0.25);
+}
+
+/* Subtle Grid Background Pattern for Hero / Dark Sections */
+.navy-grid-bg {
+  background-color: #001832;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(0, 209, 253, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 14% 85%, rgba(53, 242, 195, 0.13) 0%, transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-float, .animate-float-delayed, .animate-orb, .animate-orb-slow, .flow-stream, .flow-stream-fast {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print, #scroll-progress { display: none !important; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
