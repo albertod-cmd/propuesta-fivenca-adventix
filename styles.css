@@ -165,43 +165,26 @@ footer.closing > .wrap {
 }
 
 /* ==========================================================================
-   2. HERO / LANDING: PURE FLUID ANIMATED CANVAS (NO BUTTONS, NO KPI CHIPS)
-   Combines live WebGL silk-folds + flowing Adventix Cyan/Mint light streams
+   2. HERO / LANDING CON SPLINE 3D ("LOGO DE FIVENCA")
+   Fondo hielo luminoso (#E2ECF7) sincronizado con Spline para máximo contraste
+   del isotipo 3D en vidrio azul/cyan de Fivenca. Sin botones ni cifras sueltas.
    ========================================================================== */
-main > .hero.hero--ambient {
+main > .hero.hero--spline {
   position: relative;
   height: auto !important;
   min-height: 92svh;
-  padding: 136px 0 96px;
+  padding: 112px 0 64px;
   display: flex;
   align-items: center;
   overflow: clip;
-  background: #001832;
-  color: #F4F7FA;
+  background: #E2ECF7;
+  color: #001832;
 }
 
-.hero-bg-fx {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.92;
-}
-
-/* Soft radial depth vignette so headline typography reads with effortless contrast */
-.hero-bg-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(80% 75% at 24% 48%, rgba(0, 24, 50, 0.68) 0%, rgba(0, 24, 50, 0.22) 65%, rgba(0, 24, 50, 0.45) 100%),
-    linear-gradient(180deg, rgba(0, 24, 50, 0.45) 0%, rgba(0, 24, 50, 0.08) 50%, rgba(0, 24, 50, 0.58) 100%);
-  pointer-events: none;
-}
-
-/* Ambient floating orbs & Adventix flowing light ribbons */
+/* Ambient floating orbs & Adventix flowing light ribbons tuned for crisp #E2ECF7 ground */
 @keyframes orbDrift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-26px, 18px, 0) scale(1.08); }
+  50% { transform: translate3d(-24px, 16px, 0) scale(1.06); }
 }
 
 @keyframes streamPulse {
@@ -212,26 +195,26 @@ main > .hero.hero--ambient {
 .hero-orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(72px);
+  filter: blur(80px);
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   animation: orbDrift 14s ease-in-out infinite;
 }
 
 .hero-orb--cyan {
-  top: 10%;
-  right: 8%;
+  top: 6%;
+  left: -4%;
   width: 380px;
   height: 380px;
-  background: rgba(0, 209, 253, 0.2);
+  background: rgba(0, 209, 253, 0.16);
 }
 
 .hero-orb--mint {
-  bottom: -6%;
-  left: 6%;
+  bottom: -8%;
+  left: 18%;
   width: 420px;
   height: 420px;
-  background: rgba(53, 242, 195, 0.14);
+  background: rgba(53, 242, 195, 0.16);
   animation-duration: 19s;
 }
 
@@ -241,9 +224,9 @@ main > .hero.hero--ambient {
   right: 0;
   bottom: 0;
   width: 100%;
-  height: clamp(180px, 24vw, 310px);
+  height: clamp(150px, 20vw, 260px);
   z-index: 1;
-  opacity: 0.55;
+  opacity: 0.65;
   pointer-events: none;
 }
 
@@ -257,54 +240,93 @@ main > .hero.hero--ambient {
   animation: streamPulse 15s linear infinite;
 }
 
-.hero--ambient > .wrap {
+.hero--spline > .wrap {
   position: relative;
   z-index: 2;
   width: min(100% - 2 * var(--gut), var(--container));
 }
 
+.hero-spline-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
+}
+
 .hero-editorial {
-  max-width: 880px;
+  grid-column: 1 / span 6;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
+  position: relative;
+  z-index: 3;
 }
 
 .hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font: 500 14px/1.4 var(--font-mono);
-  color: #8CE8FF;
+  font: 500 13px/1.4 var(--font-mono);
+  color: #006B88;
   letter-spacing: 0.02em;
 }
 
 .hero-kicker__line {
   width: 32px;
-  height: 1.5px;
-  background: linear-gradient(90deg, #00D1FD, #35F2C3);
+  height: 2px;
+  background: linear-gradient(90deg, #00A8C8, #00D1FD);
 }
 
 .hero-editorial h1 {
-  font-size: clamp(40px, 5.3vw, 76px);
-  line-height: 1.04;
+  font-size: clamp(36px, 4.35vw, 62px);
+  line-height: 1.05;
   letter-spacing: -0.042em;
   font-weight: 500;
-  color: #FFFFFF;
+  color: #001832;
   text-wrap: balance;
 }
 
 .hero-editorial .t-lead {
-  font-size: clamp(18px, 1.45vw, 22px);
-  line-height: 1.58;
-  color: #C4D6E8;
-  max-width: 62ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.6;
+  color: #2D4865;
+  max-width: 58ch;
 }
 
-.hero--ambient .loop-pause {
-  background: rgba(0, 24, 50, 0.65);
-  color: #E2EEF8;
-  border-color: rgba(255, 255, 255, 0.18);
+/* Seamless 3D Spline Stage on the right half (matching #E2ECF7 ground with zero box border) */
+.hero-spline-stage {
+  grid-column: 7 / -1;
+  position: relative;
+  height: clamp(440px, 58svh, 640px);
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.hero-spline-frame {
+  position: absolute;
+  inset: -8px 0 -56px 0;
+  width: 100%;
+  height: calc(100% + 64px);
+  border: 0;
+  background: #E2ECF7;
+}
+
+@media (max-width: 1023px) {
+  main > .hero.hero--spline {
+    padding: 104px 0 56px;
+  }
+  .hero-editorial,
+  .hero-spline-stage {
+    grid-column: 1 / -1;
+  }
+  .hero-spline-stage {
+    height: 380px;
+    min-height: 340px;
+  }
 }
 
 /* ==========================================================================
