@@ -1,6 +1,5 @@
 /* ==========================================================================
-   ADVENTIX × FIVENCA — FLUID EDITORIAL ARCHITECTURE (styles.css)
-   Built on kit/system.css + Google Stitch Prototype Workspaces
+   ADVENTIX × FIVENCA — FLUID COMMERCIAL PROPOSAL ARCHITECTURE (styles.css)
    Palette: Deep Navy #001832 | Cyan #00D1FD | Mint #35F2C3 | Off-White #F6F8FA
    ========================================================================== */
 
@@ -8,7 +7,7 @@
   --p-bg: #F6F8FA;
   --p-surface: #EDF2F7;
   --p-ink: #001832;
-  --p-muted: #51657A;
+  --p-muted: #4E6378;
   --p-accent: #0095B6;
   --p-accent-ink: #FFFFFF;
   --p-action: #001832;
@@ -36,12 +35,12 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Override rigid 100svh screen locking so editorial prose and prototypes breathe fluidly */
+/* Fluid editorial vertical rhythm across all sections */
 main > :is(section, .section):not(.hero),
 footer.closing {
   height: auto !important;
   min-height: 0 !important;
-  padding-block: clamp(92px, 10.5vw, 152px);
+  padding-block: clamp(84px, 9.5vw, 138px);
 }
 
 main > :is(section, .section):not(.hero) > :is(.wrap, .container),
@@ -50,8 +49,7 @@ footer.closing > .wrap {
 }
 
 /* ==========================================================================
-   1. SMART AUTO-HIDE NAVBAR (LOGOS + SECTION NAMES ONLY)
-   Disappears smoothly on scroll down; reappears immediately on scroll up.
+   1. SMART AUTO-HIDE NAVBAR (LOGO ADVENTIX + SECTION TEXTS ONLY)
    ========================================================================== */
 .nav {
   position: fixed;
@@ -83,7 +81,7 @@ footer.closing > .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 28px;
 }
 
 .brand-lockup {
@@ -98,23 +96,11 @@ footer.closing > .wrap {
   object-fit: contain;
 }
 
-.brand-lockup__sep {
-  width: 1px;
-  height: 20px;
-  background: rgba(0, 24, 50, 0.18);
-}
-
-.brand-lockup__fiv {
-  height: 25px;
-  width: auto;
-  object-fit: contain;
-}
-
 .nav__links {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 6px;
   flex: 0 1 auto;
   margin-left: auto;
 }
@@ -123,7 +109,7 @@ footer.closing > .wrap {
   font-size: 15px;
   font-weight: 500;
   color: #273E57;
-  padding: 0 14px;
+  padding: 0 13px;
   height: 38px;
 }
 
@@ -135,18 +121,16 @@ footer.closing > .wrap {
 .nav__link.is-current::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 13px;
+  right: 13px;
   bottom: -2px;
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, #00D1FD 0%, #35F2C3 100%);
 }
 
-@media (max-width: 767px) {
-  .brand-lockup { gap: 10px; }
-  .brand-lockup__adv { height: 22px; }
-  .brand-lockup__fiv { height: 20px; }
+@media (max-width: 820px) {
+  .brand-lockup__adv { height: 23px; }
   .nav__links { display: none; }
   .nav.is-open .nav__links {
     display: flex;
@@ -165,14 +149,12 @@ footer.closing > .wrap {
 }
 
 /* ==========================================================================
-   2. HERO / LANDING CON SPLINE 3D ("LOGO DE FIVENCA")
-   Fondo hielo luminoso (#E2ECF7) sincronizado con Spline para máximo contraste
-   del isotipo 3D en vidrio azul/cyan de Fivenca. Sin botones ni cifras sueltas.
+   2. HERO / LANDING CON SPLINE 3D (ÚNICO LOGO DE FIVENCA EN LA PÁGINA)
    ========================================================================== */
 main > .hero.hero--spline {
   position: relative;
   height: auto !important;
-  min-height: 92svh;
+  min-height: 90svh;
   padding: 112px 0 64px;
   display: flex;
   align-items: center;
@@ -181,7 +163,6 @@ main > .hero.hero--spline {
   color: #001832;
 }
 
-/* Ambient floating orbs & Adventix flowing light ribbons tuned for crisp #E2ECF7 ground */
 @keyframes orbDrift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(-24px, 16px, 0) scale(1.06); }
@@ -249,7 +230,7 @@ main > .hero.hero--spline {
 .hero-spline-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
   align-items: center;
 }
 
@@ -288,12 +269,11 @@ main > .hero.hero--spline {
 
 .hero-editorial .t-lead {
   font-size: clamp(17px, 1.35vw, 21px);
-  line-height: 1.6;
-  color: #2D4865;
+  line-height: 1.62;
+  color: #28435F;
   max-width: 58ch;
 }
 
-/* Seamless 3D Spline Stage on the right half (matching #E2ECF7 ground with zero box border) */
 .hero-spline-stage {
   grid-column: 7 / -1;
   position: relative;
@@ -330,14 +310,91 @@ main > .hero.hero--spline {
 }
 
 /* ==========================================================================
-   3. LARGE SECTION DISPLAY HEADINGS (NO "SECCIÓN" WORD)
+   3. RECORRIDO DEL DOCUMENTO (JUSTO DESPUÉS DEL LANDING)
+   ========================================================================== */
+main > section.recorrido-band {
+  padding-block: clamp(52px, 6vw, 84px) !important;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(0, 24, 50, 0.08);
+}
+
+.doc-flow-guide__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12.5px/1.4 var(--font-mono);
+  color: #007A96;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+
+.doc-flow-guide__label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00D1FD, #35F2C3);
+}
+
+.doc-flow-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.doc-flow-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.doc-flow-row:hover {
+  padding-left: 10px;
+  border-bottom-color: #00A8C8;
+}
+
+.doc-flow-row__name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.doc-flow-row__desc {
+  font-size: 16px;
+  line-height: 1.58;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+.doc-flow-row__go {
+  font: 500 13.5px/1 var(--font-mono);
+  color: #0082A0;
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .doc-flow-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .doc-flow-row__go { display: none; }
+}
+
+/* ==========================================================================
+   4. LARGE SECTION DISPLAY HEADINGS (NO "SECCIÓN" WORD)
    ========================================================================== */
 .editorial-head {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  max-width: 860px;
-  margin-bottom: clamp(56px, 6.5vw, 88px);
+  gap: 20px;
+  max-width: 880px;
+  margin-bottom: clamp(48px, 5.5vw, 76px);
 }
 
 .sec-title-xl {
@@ -357,151 +414,141 @@ main > .hero.hero--spline {
 }
 
 .editorial-lead {
-  font-size: clamp(18px, 1.4vw, 22px);
-  line-height: 1.58;
-  color: var(--muted);
-  max-width: 64ch;
-}
-
-.ground-inverse .editorial-lead {
-  color: var(--p-inv-muted);
+  font-size: clamp(18px, 1.38vw, 21.5px);
+  line-height: 1.62;
+  color: #2C445D;
+  max-width: 66ch;
 }
 
 /* ==========================================================================
-   4. INTRODUCCIÓN — FLUID PROSE, OPEN DIAGRAM & CONTINUOUS READING STREAM
+   5. INTRODUCCIÓN — UN SOLO PÁRRAFO EJECUTIVO + DIAGRAMA ANIMADO AL LADO
    ========================================================================== */
-.intro-prose {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  font-size: 17px;
-  line-height: 1.68;
-  color: var(--ink);
+.intro-single-grid {
+  align-items: center;
 }
 
-.intro-prose p {
-  color: #233B54;
+.intro-single-paragraph {
+  font-size: clamp(18px, 1.38vw, 21px);
+  line-height: 1.72;
+  color: #1B334C;
+  max-width: 56ch;
 }
 
-.intro-streams {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-
-.intro-stream-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
-}
-
-.intro-stream-row strong {
-  font-weight: 500;
-  font-size: 17px;
-  color: var(--ink);
-  display: block;
-  margin-bottom: 4px;
-}
-
-.intro-stream-row span.sub {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.intro-stream-row span.tag {
-  font: 500 13px/1 var(--font-mono);
-  color: #007A96;
-  white-space: nowrap;
+.intro-single-paragraph strong {
+  color: #001832;
+  font-weight: 600;
 }
 
 .diagram-open {
   position: relative;
-  min-height: 400px;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 0;
+  padding: 8px 0;
 }
 
 .diagram-open .dg {
   width: 100%;
-  height: 400px;
-}
-
-/* Open editorial guide of the document's 4 parts (zero boxes!) */
-.doc-flow-guide {
-  margin-top: clamp(64px, 7vw, 96px);
-  padding-top: clamp(40px, 4.5vw, 56px);
-  border-top: 1px solid var(--line-strong);
-}
-
-.doc-flow-guide__label {
-  font: 500 13px/1.4 var(--font-mono);
-  color: var(--muted);
-  margin-bottom: 28px;
-}
-
-.doc-flow-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.doc-flow-row {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) auto;
-  gap: 32px;
-  align-items: baseline;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-  transition: padding-left 220ms var(--ease), border-color 220ms var(--ease);
-}
-
-.doc-flow-row:hover {
-  padding-left: 10px;
-  border-bottom-color: #00A8C8;
-}
-
-.doc-flow-row__name {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-
-.doc-flow-row__desc {
-  font-size: 16px;
-  line-height: 1.58;
-  color: var(--muted);
-  max-width: 64ch;
-}
-
-.doc-flow-row__go {
-  font: 500 14px/1 var(--font-mono);
-  color: #0082A0;
-}
-
-@media (max-width: 899px) {
-  .doc-flow-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  .doc-flow-row__go { display: none; }
+  height: 380px;
 }
 
 /* ==========================================================================
-   5. PROPUESTA — CONTINUOUS WORKFLOW THREAD (ALL VISIBLE, ZERO CLICKS)
+   6. LIVE ANIMATED SVG VISUALS FOR LEFT TITLES (PROPUESTA & OPTIMIZACIONES)
+   ========================================================================== */
+@keyframes pulseDash {
+  0% { stroke-dashoffset: 320; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes nodeBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+@keyframes ringExpand {
+  0% { r: 8px; opacity: 0.7; }
+  100% { r: 24px; opacity: 0; }
+}
+
+@keyframes scanGlide {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(176px); }
+}
+
+@keyframes barWave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes radarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.left-motion-box {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(0, 24, 50, 0.03) 0%, rgba(0, 209, 253, 0.06) 100%);
+  border: 1px solid rgba(0, 24, 50, 0.08);
+  max-width: 360px;
+}
+
+.left-motion-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.svg-flow-line {
+  stroke-dasharray: 44 276;
+  animation: pulseDash 3.4s linear infinite;
+}
+
+.svg-flow-line--delay {
+  stroke-dasharray: 36 284;
+  animation: pulseDash 3.8s linear infinite 1.1s;
+}
+
+.svg-flow-line--delay2 {
+  stroke-dasharray: 36 284;
+  animation: pulseDash 4.2s linear infinite 2.1s;
+}
+
+.svg-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeBreathe 2.8s ease-in-out infinite;
+}
+
+.svg-ring-ripple {
+  animation: ringExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.svg-scan-beam {
+  animation: scanGlide 4.2s ease-in-out infinite;
+}
+
+.svg-bar-1 { transform-box: fill-box; transform-origin: bottom; animation: barWave 2.2s ease-in-out infinite 0.1s; }
+.svg-bar-2 { transform-box: fill-box; transform-origin: bottom; animation: barWave 2.5s ease-in-out infinite 0.5s; }
+.svg-bar-3 { transform-box: fill-box; transform-origin: bottom; animation: barWave 2.1s ease-in-out infinite 0.9s; }
+.svg-bar-4 { transform-box: fill-box; transform-origin: bottom; animation: barWave 2.7s ease-in-out infinite 0.3s; }
+
+.svg-radar-hand {
+  transform-origin: 64px 56px;
+  animation: radarSweep 6s linear infinite;
+}
+
+/* ==========================================================================
+   7. PROPUESTA CONTINUA + CONCEPTO DEL PROTOTIPO (FLUJO NARRATIVO UNIFICADO)
    ========================================================================== */
 .workflow-narrative {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 32px;
-  margin-bottom: clamp(72px, 8vw, 116px);
+  margin-bottom: clamp(56px, 6.5vw, 88px);
 }
 
 .workflow-narrative__intro {
@@ -509,22 +556,22 @@ main > .hero.hero--spline {
 }
 
 .workflow-narrative__intro h3 {
-  font-size: clamp(26px, 2.6vw, 36px);
+  font-size: clamp(26px, 2.5vw, 34px);
   line-height: 1.14;
   letter-spacing: -0.03em;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .workflow-narrative__intro p {
   font-size: 16px;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--muted);
 }
 
 @media (min-width: 1024px) {
   .workflow-sticky {
     position: sticky;
-    top: 104px;
+    top: 100px;
   }
 }
 
@@ -534,7 +581,7 @@ main > .hero.hero--spline {
   padding-left: 36px;
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 44px;
 }
 
 .workflow-timeline::before {
@@ -578,8 +625,9 @@ main > .hero.hero--spline {
 }
 
 .wf-step__phase {
-  font: 500 13px/1 var(--font-mono);
+  font: 500 12.5px/1 var(--font-mono);
   color: #007D99;
+  letter-spacing: 0.03em;
 }
 
 .wf-step h4 {
@@ -591,24 +639,10 @@ main > .hero.hero--spline {
 }
 
 .wf-step p {
-  font-size: 16px;
-  line-height: 1.64;
-  color: #2B435C;
-  max-width: 62ch;
-}
-
-.wf-step__outcomes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 4px;
-  font: 500 13px/1.5 var(--font-mono);
-  color: var(--muted);
-}
-
-.wf-step__outcomes span::before {
-  content: "→ ";
-  color: #00A8C8;
+  font-size: 16.5px;
+  line-height: 1.66;
+  color: #274059;
+  max-width: 63ch;
 }
 
 @media (max-width: 1023px) {
@@ -618,148 +652,156 @@ main > .hero.hero--spline {
   }
 }
 
-/* ==========================================================================
-   6. "CONCEPTO DEL PROTOTIPO" — FULL-WIDTH LIVE GOOGLE STITCH SHOWCASES
-   Every screen is visible directly while scrolling — zero tabs, zero clicks!
-   ========================================================================== */
-.proto-band {
-  background: #001832;
-  color: #F4F7FA;
-  padding-block: clamp(96px, 11vw, 160px);
+/* Seamless Prototype Continuation inside Propuesta */
+.proto-continuation {
+  padding-top: clamp(44px, 5vw, 68px);
+  border-top: 1px solid rgba(0, 24, 50, 0.12);
 }
 
-.proto-band .sec-title-xl {
-  color: #FFFFFF;
-  font-size: clamp(40px, 5vw, 72px);
-}
-
-.proto-band .editorial-lead {
-  color: #B4C8DD;
-}
-
-.stitch-stream {
+.proto-head {
   display: flex;
   flex-direction: column;
-  gap: clamp(96px, 10vw, 148px);
+  gap: 16px;
+  max-width: 820px;
+  margin-bottom: clamp(48px, 5.5vw, 72px);
 }
 
-.stitch-entry {
+.proto-head h3.proto-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.proto-head p {
+  font-size: clamp(17px, 1.32vw, 20px);
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.proto-stream {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: clamp(80px, 8.5vw, 124px);
 }
 
-.stitch-entry__text {
+.proto-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.proto-entry__text {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 28px;
   align-items: end;
 }
 
-.stitch-entry__main {
+.proto-entry__main {
   grid-column: 1 / span 7;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.stitch-entry__kicker {
-  font: 500 13px/1.4 var(--font-mono);
-  color: #35F2C3;
-  letter-spacing: 0.02em;
+.proto-entry__kicker {
+  font: 500 12.5px/1.4 var(--font-mono);
+  color: #007D99;
+  letter-spacing: 0.04em;
 }
 
-.stitch-entry__main h3 {
+.proto-entry__main h4 {
   font-family: var(--font-display);
-  font-size: clamp(28px, 3vw, 42px);
-  line-height: 1.1;
-  letter-spacing: -0.034em;
+  font-size: clamp(26px, 2.7vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--ink);
 }
 
-.stitch-entry__main p {
-  font-size: 17px;
+.proto-entry__main p {
+  font-size: 16.5px;
   line-height: 1.62;
-  color: #BFD2E6;
+  color: #314A63;
   max-width: 62ch;
 }
 
-.stitch-entry__value {
+.proto-entry__value {
   grid-column: 9 / -1;
-  padding-left: 20px;
-  border-left: 2px solid rgba(0, 209, 253, 0.45);
+  padding-left: 18px;
+  border-left: 2px solid #00A8C8;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
-.stitch-entry__value strong {
+.proto-entry__value strong {
   font: 500 12px/1.4 var(--font-mono);
-  color: #7CE5FF;
+  color: #007A96;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.stitch-entry__value p {
+.proto-entry__value p {
   font-size: 15px;
-  line-height: 1.55;
-  color: #DCE8F5;
+  line-height: 1.56;
+  color: #273F58;
 }
 
 @media (max-width: 1023px) {
-  .stitch-entry__main,
-  .stitch-entry__value {
+  .proto-entry__main,
+  .proto-entry__value {
     grid-column: 1 / -1;
   }
 }
 
-/* Crisp Architectural Browser/App Frame scaling 1440px Stitch Desktop UI smoothly */
-.stitch-window {
+.proto-window {
   border-radius: 16px;
   overflow: hidden;
   background: #F7FAFD;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 36px 90px -24px rgba(0, 6, 16, 0.65);
+  border: 1px solid rgba(0, 24, 50, 0.12);
+  box-shadow: 0 28px 70px -24px rgba(0, 24, 50, 0.22);
 }
 
-.stitch-window__chrome {
+.proto-window__chrome {
   height: 40px;
   padding: 0 16px;
-  background: #072241;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #001832;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.stitch-window__dots {
+.proto-window__dots {
   display: flex;
   align-items: center;
   gap: 7px;
 }
 
-.stitch-window__dots i {
+.proto-window__dots i {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.24);
   display: block;
 }
 
-.stitch-window__dots i:first-child { background: rgba(0, 209, 253, 0.65); }
-.stitch-window__dots i:nth-child(2) { background: rgba(53, 242, 195, 0.65); }
+.proto-window__dots i:first-child { background: #00D1FD; }
+.proto-window__dots i:nth-child(2) { background: #35F2C3; }
 
-.stitch-window__url {
+.proto-window__url {
   font: 400 12px/1 var(--font-mono);
-  color: #9EB6CE;
+  color: #B4C8DD;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.stitch-window__badge {
+.proto-window__badge {
   font: 500 11px/1 var(--font-mono);
   color: #35F2C3;
   white-space: nowrap;
@@ -770,7 +812,6 @@ main > .hero.hero--spline {
   width: 100%;
   overflow: hidden;
   background: #F7FAFD;
-  /* JS dynamically syncs exact scaled height from 1440px desktop canvas */
   height: var(--scaled-h, 760px);
 }
 
@@ -788,16 +829,16 @@ main > .hero.hero--spline {
 }
 
 @media (max-width: 639px) {
-  .stitch-window__badge { display: none; }
+  .proto-window__badge { display: none; }
 }
 
 /* ==========================================================================
-   7. OPTIMIZACIONES — FLUID EDITORIAL CHAPTERS (NO CARD CLUSTERS, NO TABS)
+   8. OPTIMIZACIONES — CAPÍTULOS FLUIDOS CON ANIMACIÓN DEBAJO DE CADA TÍTULO
    ========================================================================== */
 .opt-chapters {
   display: flex;
   flex-direction: column;
-  gap: clamp(64px, 7.5vw, 108px);
+  gap: clamp(64px, 7.5vw, 104px);
 }
 
 .opt-chapter {
@@ -818,18 +859,19 @@ main > .hero.hero--spline {
 @media (min-width: 1024px) {
   .opt-chapter__sticky {
     position: sticky;
-    top: 104px;
+    top: 100px;
   }
 }
 
 .opt-chapter__tag {
-  font: 500 13px/1.4 var(--font-mono);
+  font: 500 12.5px/1.4 var(--font-mono);
   color: #007C99;
+  letter-spacing: 0.04em;
 }
 
 .opt-chapter__head h3 {
   font-family: var(--font-display);
-  font-size: clamp(26px, 2.5vw, 34px);
+  font-size: clamp(26px, 2.4vw, 34px);
   line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 500;
@@ -883,8 +925,8 @@ main > .hero.hero--spline {
 
 .opt-line p {
   font-size: 16px;
-  line-height: 1.62;
-  color: #334B63;
+  line-height: 1.64;
+  color: #2E465F;
   max-width: 64ch;
 }
 
@@ -895,121 +937,236 @@ main > .hero.hero--spline {
   }
 }
 
-/* Open Editorial Transformation Table (Zero heavy box borders) */
-.transform-comparison {
-  margin-top: clamp(72px, 8vw, 112px);
-  padding-top: clamp(44px, 5vw, 64px);
-  border-top: 1px solid var(--line-strong);
-}
-
-.transform-comparison h3 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 2.6vw, 36px);
-  letter-spacing: -0.03em;
-  margin-bottom: 28px;
-}
-
-.compare-clean {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.compare-clean th {
-  text-align: left;
-  padding: 14px 16px 14px 0;
-  font: 500 13px/1.4 var(--font-mono);
-  color: var(--muted);
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.compare-clean td {
-  padding: 20px 20px 20px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 16px;
-  line-height: 1.55;
-  vertical-align: top;
-}
-
-.compare-clean td:first-child {
-  font-weight: 500;
-  color: var(--ink);
-  width: 24%;
-}
-
-.compare-clean td:nth-child(2) {
-  color: var(--muted);
-  width: 38%;
-}
-
-.compare-clean td:nth-child(3) {
-  color: #004E63;
-  font-weight: 500;
-  width: 38%;
-}
-
-@media (max-width: 767px) {
-  .compare-clean thead { display: none; }
-  .compare-clean, .compare-clean tbody, .compare-clean tr, .compare-clean td {
-    display: block;
-    width: 100% !important;
-  }
-  .compare-clean tr {
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .compare-clean td {
-    border: 0;
-    padding: 4px 0;
-  }
-}
-
 /* ==========================================================================
-   8. CONCLUSIÓN — EXECUTIVE SYNTHESIS & FLUID 3-PHASE HORIZON
+   9. COTIZACIÓN ($7.500 USD — DIAGNÓSTICO, PROTOTIPO, DESARROLLO, IMPLEMENTACIÓN)
    ========================================================================== */
-.conclusion-phases {
-  margin-top: clamp(64px, 7vw, 96px);
-  padding-top: clamp(40px, 4.5vw, 56px);
-  border-top: 1px solid var(--line-strong);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px;
+.quote-band {
+  background: #001832;
+  color: #F4F7FA;
 }
 
-.phase-column {
+.quote-band .sec-title-xl {
+  color: #FFFFFF;
+}
+
+.quote-band .editorial-lead {
+  color: #BFD3E6;
+}
+
+.quote-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.quote-total-label {
+  font: 500 13px/1.4 var(--font-mono);
+  color: #35F2C3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.quote-total-amount {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.5vw, 74px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-total-amount small {
+  font-size: 0.36em;
+  font-family: var(--font-mono);
+  color: #8CE8FF;
+  letter-spacing: 0.02em;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.quote-total-note {
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: #A8C0D8;
+  max-width: 44ch;
+}
+
+/* Proportional visual bar of the 4 stages */
+.quote-bar-wrap {
+  margin: 28px 0 44px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.phase-column__step {
-  font: 500 13px/1 var(--font-mono);
+.quote-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.quote-bar__seg--1 { flex: 12; background: #5CD8FF; border-radius: 999px; }
+.quote-bar__seg--2 { flex: 18; background: #00D1FD; border-radius: 999px; }
+.quote-bar__seg--3 { flex: 52; background: linear-gradient(90deg, #00A8C8 0%, #35F2C3 100%); border-radius: 999px; }
+.quote-bar__seg--4 { flex: 18; background: #7BF7D8; border-radius: 999px; }
+
+.quote-stages {
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 170px;
+  gap: 32px;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  align-items: baseline;
+}
+
+.quote-row__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-row__num {
+  font: 500 12px/1 var(--font-mono);
+  color: #35F2C3;
+  letter-spacing: 0.05em;
+}
+
+.quote-row__stage h3 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.quote-row__desc {
+  font-size: 16.5px;
+  line-height: 1.64;
+  color: #C4D6E8;
+  max-width: 62ch;
+}
+
+.quote-row__price {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quote-row__usd {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 500;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.quote-row__pct {
+  font: 400 12.5px/1 var(--font-mono);
+  color: #8BA8C6;
+}
+
+@media (max-width: 899px) {
+  .quote-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .quote-row__price {
+    text-align: left;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   10. CONCLUSIÓN AMIGABLE Y COMPLETA
+   ========================================================================== */
+.conclusion-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+.conclusion-highlight {
+  grid-column: 1 / span 7;
+}
+
+.conclusion-narrative {
+  grid-column: 8 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #253E57;
+}
+
+.conclusion-pillars {
+  margin-top: clamp(56px, 6vw, 84px);
+  padding-top: clamp(36px, 4vw, 52px);
+  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.conclusion-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conclusion-pillar__tag {
+  font: 500 12.5px/1 var(--font-mono);
   color: #0082A0;
 }
 
-.phase-column h3 {
+.conclusion-pillar h3 {
   font-family: var(--font-display);
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: 22px;
   font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.phase-column p {
+.conclusion-pillar p {
   font-size: 16px;
   line-height: 1.62;
   color: var(--muted);
 }
 
-@media (max-width: 899px) {
-  .conclusion-phases {
+@media (max-width: 960px) {
+  .conclusion-highlight,
+  .conclusion-narrative {
+    grid-column: 1 / -1;
+  }
+  .conclusion-pillars {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
 }
 
 /* ==========================================================================
-   9. DARK EDITORIAL FOOTER & SMOOTH SCROLL REVEALS
+   11. DARK EDITORIAL FOOTER & SMOOTH SCROLL REVEALS
    ========================================================================== */
 .brand-plate {
   display: inline-flex;
