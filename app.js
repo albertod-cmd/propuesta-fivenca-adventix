@@ -1,455 +1,283 @@
 /* ==========================================================================
-   ADVENTIX × FIVENCA — INTERACTIVE PRESENTATION ENGINE (app.js)
-   Handles: Scroll Progress, Sticky Nav Highlight, IntersectionObserver Reveals,
-            Animated Counters, Hero Mouse Parallax, 6-Stage Workflow Stepper,
-            5 Live UI Prototype Interactions, and Optimization Filters.
+   ADVENTIX × FIVENCA — WORKSPACE & CATALOG CONTROLLER (app.js)
+   Pure click-state controller for the 5-screen FinCorp OS app-frame and the
+   12-item optimization catalog. All page motion, shaders, hero entrance,
+   scroll moments and diagram pulses are driven natively by kit/*.js.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
-     1. SCROLL PROGRESS BAR & STICKY NAVBAR STATE + ACTIVE SECTION SPY
+     1. FINCORP OS APP-FRAME: 5-MODULE SWITCHER + VALUE INSPECTOR RAIL
      ------------------------------------------------------------------------ */
-  const progressBar = document.getElementById('scroll-progress');
-  const mainNav = document.getElementById('main-nav');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const trackedSections = ['introduccion', 'propuesta', 'optimizaciones', 'conclusion']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  const onScroll = () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-
-    if (progressBar) {
-      progressBar.style.width = `${pct}%`;
-    }
-
-    if (mainNav) {
-      mainNav.classList.toggle('scrolled', scrollTop > 24);
-    }
-
-    // Active section highlight
-    let currentId = '';
-    const triggerPoint = scrollTop + 180;
-    for (const sec of trackedSections) {
-      if (sec.offsetTop <= triggerPoint) {
-        currentId = sec.id;
-      }
-    }
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.dataset.section === currentId);
-    });
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ------------------------------------------------------------------------
-     2. SCROLL REVEAL ANIMATIONS (IntersectionObserver)
-     ------------------------------------------------------------------------ */
-  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* ------------------------------------------------------------------------
-     3. ANIMATED KPI COUNTERS ON SCROLL
-     ------------------------------------------------------------------------ */
-  const counters = document.querySelectorAll('.counter');
-  const animateCounter = (el) => {
-    const target = parseInt(el.dataset.target || '0', 10);
-    const duration = 1400;
-    const start = performance.now();
-
-    const step = (now) => {
-      const elapsed = now - start;
-      const progress = Math.min(1, elapsed / duration);
-      // easeOutQuart
-      const eased = 1 - Math.pow(1 - progress, 4);
-      el.textContent = Math.round(eased * target).toString();
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = target.toString();
-      }
-    };
-    requestAnimationFrame(step);
-  };
-
-  if ('IntersectionObserver' in window) {
-    const counterObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    counters.forEach((c) => counterObserver.observe(c));
-  } else {
-    counters.forEach((c) => {
-      c.textContent = c.dataset.target || '0';
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. HERO MOUSE PARALLAX FOR FLOATING OBJECTS
-     ------------------------------------------------------------------------ */
-  const heroSection = document.getElementById('inicio');
-  const parallaxLayers = document.querySelectorAll('.parallax-layer');
-
-  if (heroSection && parallaxLayers.length > 0 && window.matchMedia('(pointer: fine)').matches) {
-    heroSection.addEventListener('mousemove', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width - 0.5;
-      const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-      parallaxLayers.forEach((layer) => {
-        const depth = parseFloat(layer.dataset.depth || '15');
-        const moveX = relX * depth;
-        const moveY = relY * depth;
-        layer.style.translate = `${moveX}px ${moveY}px`;
-      });
-    });
-
-    heroSection.addEventListener('mouseleave', () => {
-      parallaxLayers.forEach((layer) => {
-        layer.style.translate = '0px 0px';
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. INTERACTIVE 6-STAGE WORKFLOW EXPLORER (+ AUTOPLAY)
-     ------------------------------------------------------------------------ */
-  const workflowData = [
+  const valueMeta = [
     {
-      badge: 'Fase 01 · Hitos 1 al 3 (~29 días → Ágil)',
-      title: 'Captación Preliminar, Portal del Emisor y Filtro de Cumplimiento',
-      desc: 'Tras la reunión exploratoria, la IA estructura la minuta y habilita el Portal del Cliente. El Oficial de Cumplimiento recibe automáticamente el árbol accionario (Cap Table >10%) para aprobar el perfil legal antes de invertir horas de análisis financiero.',
-      input: 'Transcripción de reunión, NDA firmado digitalmente, recaudos preliminares y cédulas/RIF del Cap Table.',
-      app: 'Genera Minuta y tareas, activa checklist personalizado de 44 recaudos por tipo de instrumento y notifica a Cumplimiento.',
-      output: 'Visto bueno de Cumplimiento trazable, Declaración de Beneficiarios Finales adelantada y cero correos perdidos.'
+      kicker: 'VALOR AGREGADO · MÓDULO 01',
+      title: 'Control ejecutivo inmediato sin reconstruir estatus por correo',
+      desc: 'Unifica en una sola vista las emisiones públicas, colocaciones privadas FAM y reportos agrícolas, identificando de inmediato quién detiene el siguiente hito y alimentando el Comité de Ventas de los lunes.',
+      actors: 'FinCorp, Legal, Cumplimiento, Operaciones y Mesa',
+      impact: 'Elimina retrasos por feriados, cierres de mes y pasos bloqueados'
     },
     {
-      badge: 'Fase 02 · Análisis Crediticio y Propuesta Comercial',
-      title: 'Extracción IA de EEFF en API, Semáforo de Crédito y Contratación',
-      desc: 'El analista carga los EEFF auditados en PDF y el flujo de caja proyectado. El motor financiero calcula automáticamente los indicadores bajo normas constantes API y ensambla la Propuesta Comercial y el Contrato de Estructuración.',
-      input: 'EEFF auditados (3 períodos + corte ≤3 meses), Cuestionario Funcional, Declaración de Deuda y Ficha Bancaria.',
-      app: 'Valida Absorción ≤ 40% y Debt-to-Income < 25%, calcula Costo Efectivo (5 productos) y abre doble revisión Legal + FinCorp.',
-      output: 'Informe de crédito con Semáforo, Propuesta PPT lista para Comité de Gestión y Contrato firmado sin retrabajo.'
+      kicker: 'VALOR AGREGADO · MÓDULO 02',
+      title: 'Recolección progresiva de 44 recaudos sin fricción con el cliente',
+      desc: 'El emisor entrega recaudos a medida que los completa. El portal adapta requisitos según instrumento (sin auditoría externa al originador en Titularizaciones) y envía el Cap Table directo a Cumplimiento.',
+      actors: 'Cliente Emisor, Accionistas (>10%), Cumplimiento y FinCorp',
+      impact: 'Acelera Beneficiarios Finales y valida vigencia < 90 días'
     },
     {
-      badge: 'Fase 03 · Hitos 4 y 5 (~64 días en paralelo → Comprimido)',
-      title: 'Calificadoras de Riesgo y Armado Inteligente de Carpeta SAOP (SUNAVAL)',
-      desc: 'Confirmado el anticipo de honorarios, se gestionan 2 calificadoras (Bs/BVC) o 1 sola (USD/Titularización) filtrando la data hacia nota A1, mientras la IA redacta borradores del Prospecto y ensambla los 29 recaudos del portal SAOP.',
-      input: 'Plantilla EEFF comparativos SUNAVAL, borradores de Actas de Asamblea/Junta Directiva y dictámenes preliminares.',
-      app: 'Redacta variaciones financieras del Prospecto (+270 párrafos) y audita errores en el Acta emitida por SAOP y calificadoras.',
-      output: 'Expediente de 29 recaudos consistente al 100%, Prospecto hipervinculado y dictámenes finales sin errores.'
+      kicker: 'VALOR AGREGADO · MÓDULO 03',
+      title: 'De estados financieros en PDF al Semáforo y Propuesta en minutos',
+      desc: 'Extrae balances auditados en términos constantes API, valida absorción ≤ 40% y deuda/ingreso < 25%, simula costos de los 5 productos y redacta variaciones financieras para el Prospecto.',
+      actors: 'Analistas FinCorp, Comité de Gestión y Calificadoras (meta A1)',
+      impact: 'Ahorra días de vaciado contable y previene cobros sorpresa'
     },
     {
-      badge: 'Fase 04 · Hitos 6 al 19 (~42 días → Blindado)',
-      title: 'Providencia SUNAVAL, Sondeo de Mesa, Candado SITRAD y Código ISIN',
-      desc: 'En paralelo al pago de autoliquidación SUNAVAL (2% + timbre fiscal), el Comité de Distribución fija condiciones con fideicomisos. Cinco días hábiles antes de salir, la app genera toda la papelería definitiva y valida custodia y bolsa.',
-      input: 'Gestión de Cobro SUNAVAL (Forma 002-2022), apetito de mercado, N° de Providencia y contratos notariados.',
-      app: 'Genera HT, Macrotítulo, Aviso de Prensa, Planilla ISIN y Tabla de Precios; bloquea carga a SITRAD si falta firma o ISIN.',
-      output: 'Emisión creada sin errores irreversibles en SITRAD (CVV) o BPVB, Aviso de Prensa publicado y Operaciones lista.'
+      kicker: 'VALOR AGREGADO · MÓDULO 04',
+      title: 'Cero doble tipeo en ~15 archivos y protección total ante SITRAD',
+      desc: 'Adapta cláusulas según moneda (Bs., indexada BCV o USD) y bolsa (BVC o BPVB), audita errores del portal SAOP y bloquea el envío a SITRAD hasta verificar sellos húmedos y Código ISIN.',
+      actors: 'FinCorp, Legal, Notaría, SUNAVAL, CVV y BVC / BPVB',
+      impact: 'Evita errores irreversibles en custodia y observaciones en SAOP'
     },
     {
-      badge: 'Fase 05 · Hitos 20 y 21 + Líneas Privada y Agrícola',
-      title: 'Día de Colocación (30 días), Préstamos Privados FAM y Bolpriaven',
-      desc: 'Monitorea en vivo la colocación total y cobro de comisiones (habilitando el aviso post-3:00 pm tras cierre BVC), gestiona prórrogas o recogidas de serie, y opera los flujos dedicados de Préstamos Privados y Bonos de Prenda Agrícolas.',
-      input: 'Confirmaciones de compra de Operaciones, NDAs de inversionistas FAM o Bonos de Prenda del Almacén General.',
-      app: 'Emite Certificados de Acreencia vía DocuSign (FAM) y concilia 2 vs. 8 decimales y póliza Todo Riesgo en SINEBA/Bolpriaven.',
-      output: 'Serie colocada con trazabilidad completa o remanente recogido con Hoja de Términos y Macrotítulo actualizados.'
-    },
-    {
-      badge: 'Fase 06 · Seguimiento Continuo Post-Emisión',
-      title: 'Alertas de Cupones (4-2-1 Semanas), Margin Call y Comités Lunes/Martes',
-      desc: 'Vigila automáticamente cada vencimiento de intereses y capital, la cobertura de inventarios físicos en garantía cada 15 días y alimenta los paneles ejecutivos semanales de Renta Fija y Macroeconomía.',
-      input: 'Variación diaria del TDC BCV (últimos 7 días), reportes quincenales de Almacén y boletines BVC / Bolpriaven.',
-      app: 'Envía avisos 4, 2 y 1 semanas antes exigiendo fondos 48h previas en CVV; alerta pago día 172 y Margin Call agrícola.',
-      output: 'Repago puntual a inversionistas, garantías resguardadas y presentaciones de lunes y martes listas al instante.'
+      kicker: 'VALOR AGREGADO · MÓDULO 05',
+      title: 'Vigilancia automática de cupones CVV, garantías y comités',
+      desc: 'Dispara avisos 4, 2 y 1 semanas antes con proyección cambiaria BCV para fondear en CVV 48h antes; concilia 2 vs. 8 decimales y día 172 en Bolpriaven; y prepara paneles de lunes y martes.',
+      actors: 'Emisor, CVV, Almacén General, Bolpriaven y Directiva Fivenca',
+      impact: 'Repago puntual a inversionistas y cobertura patrimonial activa'
     }
   ];
 
-  const stepBtns = document.querySelectorAll('#workflow-steps .step-btn');
-  const wfProgressBar = document.getElementById('workflow-progress-bar');
-  const wfDetail = document.getElementById('workflow-detail');
-  const wfBadge = document.getElementById('wf-badge');
-  const wfTitle = document.getElementById('wf-title');
-  const wfDesc = document.getElementById('wf-desc');
-  const wfIn = document.getElementById('wf-in');
-  const wfApp = document.getElementById('wf-app');
-  const wfOut = document.getElementById('wf-out');
-  const autoplayBtn = document.getElementById('workflow-autoplay-btn');
-  const autoplayDot = document.getElementById('autoplay-dot');
-  const autoplayLabel = document.getElementById('autoplay-label');
+  const modBtns = document.querySelectorAll('.os-mod-btn');
+  const panes = document.querySelectorAll('.os-pane');
+  const sideLinks = document.querySelectorAll('.os-side-link');
+  const valKicker = document.getElementById('os-val-kicker');
+  const valTitle = document.getElementById('os-val-title');
+  const valDesc = document.getElementById('os-val-desc');
+  const valActors = document.getElementById('os-val-actors');
+  const valImpact = document.getElementById('os-val-impact');
 
-  let currentStep = 0;
-  let autoplayActive = true;
-  let autoplayTimer = null;
-
-  const setWorkflowStep = (idx) => {
-    currentStep = idx;
-    const item = workflowData[idx];
-    if (!item) return;
-
-    stepBtns.forEach((btn, i) => {
-      btn.classList.toggle('active', i === idx);
+  const selectModule = (idx) => {
+    modBtns.forEach((b, i) => {
+      const on = i === idx;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-
-    if (wfProgressBar) {
-      wfProgressBar.style.width = `${((idx + 1) / workflowData.length) * 100}%`;
-    }
-
-    if (wfDetail) {
-      wfDetail.style.opacity = '0.45';
-      setTimeout(() => {
-        if (wfBadge) wfBadge.textContent = item.badge;
-        if (wfTitle) wfTitle.textContent = item.title;
-        if (wfDesc) wfDesc.textContent = item.desc;
-        if (wfIn) wfIn.textContent = item.input;
-        if (wfApp) wfApp.textContent = item.app;
-        if (wfOut) wfOut.textContent = item.output;
-        wfDetail.style.opacity = '1';
-      }, 130);
-    }
-  };
-
-  const startAutoplay = () => {
-    clearInterval(autoplayTimer);
-    autoplayTimer = setInterval(() => {
-      if (autoplayActive) {
-        setWorkflowStep((currentStep + 1) % workflowData.length);
+    panes.forEach((p, i) => {
+      p.hidden = i !== idx;
+    });
+    sideLinks.forEach((sl, i) => {
+      if (i === idx) {
+        sl.style.background = '#001832';
+        sl.style.color = '#FFFFFF';
+        sl.style.fontWeight = '500';
+      } else {
+        sl.style.background = 'transparent';
+        sl.style.color = '#42586E';
+        sl.style.fontWeight = '400';
       }
-    }, 5200);
+    });
+    const m = valueMeta[idx];
+    if (m) {
+      if (valKicker) valKicker.textContent = m.kicker;
+      if (valTitle) valTitle.textContent = m.title;
+      if (valDesc) valDesc.textContent = m.desc;
+      if (valActors) valActors.textContent = m.actors;
+      if (valImpact) valImpact.textContent = m.impact;
+    }
   };
 
-  stepBtns.forEach((btn) => {
+  modBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.step || '0', 10);
-      autoplayActive = false;
-      if (autoplayDot) autoplayDot.className = 'w-2 h-2 rounded-full bg-slate-400';
-      if (autoplayLabel) autoplayLabel.textContent = 'Recorrido automático: Pausado';
-      setWorkflowStep(idx);
+      selectModule(parseInt(btn.dataset.osMod || '0', 10));
     });
   });
 
-  if (autoplayBtn) {
-    autoplayBtn.addEventListener('click', () => {
-      autoplayActive = !autoplayActive;
-      if (autoplayDot) {
-        autoplayDot.className = autoplayActive
-          ? 'w-2 h-2 rounded-full bg-[#35F2C3]'
-          : 'w-2 h-2 rounded-full bg-slate-400';
-      }
-      if (autoplayLabel) {
-        autoplayLabel.textContent = autoplayActive
-          ? 'Recorrido automático: Activo'
-          : 'Recorrido automático: Pausado';
-      }
-    });
-  }
-
-  startAutoplay();
+  sideLinks.forEach((sl, idx) => {
+    sl.style.cursor = 'pointer';
+    sl.addEventListener('click', () => selectModule(idx));
+  });
 
   /* ------------------------------------------------------------------------
-     6. PROTOTYPE 1 INTERACTION: PIPELINE FILTER BY OPERATIONAL LINE
+     2. MODULE 01: PIPELINE FILTER BY BUSINESS LINE
      ------------------------------------------------------------------------ */
-  const pipelineBtns = document.querySelectorAll('#pipeline-filters button');
-  const pipelineItems = document.querySelectorAll('#pipeline-list [data-item-line]');
+  const pipeBtns = document.querySelectorAll('#os-pipeline-filter button');
+  const pipeRows = document.querySelectorAll('#os-pipeline-rows tbody tr');
 
-  pipelineBtns.forEach((btn) => {
+  pipeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const line = btn.dataset.line || 'all';
-      pipelineBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      pipelineItems.forEach((item) => {
-        const match = line === 'all' || item.dataset.itemLine === line;
-        item.style.display = match ? 'block' : 'none';
+      pipeBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      pipeRows.forEach((row) => {
+        row.hidden = !(line === 'all' || row.dataset.rowLine === line);
       });
     });
   });
 
   /* ------------------------------------------------------------------------
-     7. PROTOTYPE 2 INTERACTION: SIMULATE CLIENT RECAUDO UPLOAD (<90 DAYS)
+     3. MODULE 02: CLIENT PORTAL (<90-DAY CUT VALIDATION DEMO)
      ------------------------------------------------------------------------ */
-  const uploadBtn = document.getElementById('simulate-upload-btn');
-  const recaudoRow = document.getElementById('recaudo-interactive-row');
-  const recaudoSub = document.getElementById('recaudo-interactive-sub');
-  const recaudoBadge = document.getElementById('recaudos-counter-badge');
-  const recaudoBar = document.getElementById('recaudos-bar');
-  let uploadedSimulated = false;
+  const recBtn = document.getElementById('os-rec-btn');
+  const recBox = document.getElementById('os-rec-interactive');
+  const recNote = document.getElementById('os-rec-note');
+  const recBadge = document.getElementById('os-rec-badge');
+  const recBar = document.getElementById('os-rec-bar');
+  let recDone = false;
 
-  if (uploadBtn) {
-    uploadBtn.addEventListener('click', () => {
-      uploadedSimulated = !uploadedSimulated;
-      if (uploadedSimulated) {
-        recaudoRow.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-3 transition-all';
-        recaudoSub.className = 'text-[11px] text-emerald-800 font-semibold';
-        recaudoSub.textContent = '✓ Vigencia verificada (42 días < 90 días máx.) · Partidas API sincronizadas con Prospecto';
-        uploadBtn.textContent = 'Validado ✓ (Revertir demo)';
-        uploadBtn.className = 'px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-xs cursor-pointer shrink-0';
-        if (recaudoBadge) recaudoBadge.textContent = '39 / 44 Recaudos (89%)';
-        if (recaudoBar) recaudoBar.style.width = '89%';
+  if (recBtn) {
+    recBtn.addEventListener('click', () => {
+      recDone = !recDone;
+      if (recDone) {
+        recBox.style.background = '#EEF9F5';
+        recBox.style.borderColor = '#A8DFCE';
+        recNote.style.color = '#005A43';
+        recNote.textContent = 'Vigencia confirmada (41 días ≤ 90 días máx.) · Partidas sincronizadas con Prospecto';
+        recBtn.textContent = 'Validado ✓ (Revertir)';
+        if (recBadge) recBadge.textContent = '39 / 44 validados (89%)';
+        if (recBar) recBar.style.width = '89%';
       } else {
-        recaudoRow.className = 'p-3.5 rounded-xl bg-amber-50/70 border border-amber-300 flex flex-wrap items-center justify-between gap-3 transition-all';
-        recaudoSub.className = 'text-[11px] text-amber-800';
-        recaudoSub.textContent = 'Regla regulatoria: Vigencia máxima ≤ 3 meses a la fecha de presentación';
-        uploadBtn.textContent = 'Simular Carga y Validar Fecha';
-        uploadBtn.className = 'px-3.5 py-1.5 rounded-lg bg-[#001832] text-[#00D1FD] font-bold text-xs hover:opacity-90 transition-all cursor-pointer shrink-0';
-        if (recaudoBadge) recaudoBadge.textContent = '38 / 44 Recaudos (86%)';
-        if (recaudoBar) recaudoBar.style.width = '86%';
+        recBox.style.background = '#FBF7EE';
+        recBox.style.borderColor = '#E5D4AD';
+        recNote.style.color = '#7A5600';
+        recNote.textContent = 'Regla regulatoria: antigüedad máxima ≤ 3 meses respecto a la presentación';
+        recBtn.textContent = 'Validar vigencia de corte';
+        if (recBadge) recBadge.textContent = '38 / 44 validados (86%)';
+        if (recBar) recBar.style.width = '86%';
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. PROTOTYPE 3 INTERACTION: CREDIT AI TABS (SEMÁFORO / COSTOS / PROSPECTO)
+     4. MODULE 03: CREDIT AI SUB-TABS
      ------------------------------------------------------------------------ */
-  const creditTabBtns = document.querySelectorAll('#credit-tabs button');
-  const creditPanels = {
-    semaforo: document.getElementById('ctab-semaforo'),
-    costos: document.getElementById('ctab-costos'),
-    variaciones: document.getElementById('ctab-variaciones')
-  };
+  const cSubBtns = document.querySelectorAll('#os-credit-subtabs button');
+  const cPanes = document.querySelectorAll('[data-cpane]');
 
-  creditTabBtns.forEach((btn) => {
+  cSubBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.ctab || 'semaforo';
-      creditTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      Object.entries(creditPanels).forEach(([key, panel]) => {
-        if (panel) panel.classList.toggle('hidden', key !== target);
+      const target = btn.dataset.cview || 'semaforo';
+      cSubBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      cPanes.forEach((p) => {
+        p.hidden = p.dataset.cpane !== target;
       });
     });
   });
 
   /* ------------------------------------------------------------------------
-     9. PROTOTYPE 4 INTERACTION: CURRENCY CLAUSE & PRE-SITRAD LOCK SIMULATION
+     5. MODULE 04: CURRENCY CLAUSE & PRE-SITRAD AUDIT
      ------------------------------------------------------------------------ */
-  const currClauses = {
+  const clauses = {
     indexada: {
-      req: 'Requiere: 2 Calificadoras',
-      clause: '"Hasta por la cantidad de USD 100.000,00, negociables y liquidables en bolívares determinados al tipo de cambio publicado por el Banco Central de Venezuela a la fecha de su operación."'
+      calif: 'Exige: 2 calificadoras',
+      text: '«Hasta por la cantidad de USD 100.000,00, negociables y liquidables en bolívares determinados al tipo de cambio publicado por el Banco Central de Venezuela a la fecha de su operación.»'
     },
     usd: {
-      req: 'Requiere: 1 Sola Calificadora',
-      clause: '"Hasta por el monto de Cien Mil Dólares de los Estados Unidos de América (USD 100.000,00) determinados y liquidables directamente en dicha moneda extranjera."'
+      calif: 'Exige: 1 sola calificadora',
+      text: '«Hasta por el monto de Cien Mil Dólares de los Estados Unidos de América (USD 100.000,00) determinados y liquidables directamente en moneda extranjera.»'
     },
     bs: {
-      req: 'Requiere: 2 Calificadoras',
-      clause: '"El equivalente en Bolívares a la cantidad de US$ 100.000,00 determinado al tipo de cambio de referencia publicado por el BCV a la fecha más cercana al Aviso de Prensa aprobado por SUNAVAL."'
+      calif: 'Exige: 2 calificadoras',
+      text: '«El equivalente en Bolívares a la cantidad de US$ 100.000,00 determinado al tipo de cambio de referencia publicado por el BCV a la fecha más cercana al Aviso de Prensa aprobado por SUNAVAL.»'
     }
   };
 
-  const currBtns = document.querySelectorAll('#currency-selector button');
-  const clausePreview = document.getElementById('currency-clause-preview');
-  const califReq = document.getElementById('calificadoras-req');
+  const currBtns = document.querySelectorAll('#os-curr-tabs button');
+  const currText = document.getElementById('os-curr-text');
+  const currCalif = document.getElementById('os-curr-calif');
 
   currBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.curr || 'indexada';
-      currBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      if (currClauses[key]) {
-        if (clausePreview) clausePreview.textContent = currClauses[key].clause;
-        if (califReq) califReq.textContent = currClauses[key].req;
+      const k = btn.dataset.curr || 'indexada';
+      currBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (clauses[k]) {
+        if (currText) currText.textContent = clauses[k].text;
+        if (currCalif) currCalif.textContent = clauses[k].calif;
       }
     });
   });
 
-  const auditBtn = document.getElementById('run-doc-audit-btn');
-  const docStatuses = document.querySelectorAll('#doc-gen-grid .doc-status');
-  const sitradMsg = document.getElementById('sitrad-audit-msg');
-  const sitradSub = document.getElementById('sitrad-audit-sub');
+  const sitradBtn = document.getElementById('os-sitrad-btn');
+  const sitradTitle = document.getElementById('os-sitrad-title');
+  const sitradSub = document.getElementById('os-sitrad-sub');
+  const docSts = document.querySelectorAll('.os-doc-st');
+  let sitradChecked = false;
 
-  if (auditBtn) {
-    auditBtn.addEventListener('click', () => {
-      auditBtn.disabled = true;
-      auditBtn.textContent = 'Auditando documentos...';
-
-      docStatuses.forEach((st, idx) => {
-        st.textContent = 'Generando...';
-        st.className = 'doc-status text-[11px] font-bold text-amber-600';
-        setTimeout(() => {
-          st.textContent = '✓ Firmado + ISIN OK';
-          st.className = 'doc-status text-[11px] font-bold text-emerald-700';
-        }, 260 * (idx + 1));
-      });
-
-      setTimeout(() => {
-        if (sitradMsg) {
-          sitradMsg.textContent = '✓ Candado Pre-SITRAD Aprobado · Paquete Liberado sin Errores';
-          sitradMsg.className = 'font-bold text-emerald-800';
+  if (sitradBtn) {
+    sitradBtn.addEventListener('click', () => {
+      sitradChecked = !sitradChecked;
+      if (sitradChecked) {
+        docSts.forEach((el) => {
+          el.textContent = 'Firma + ISIN OK';
+          el.style.color = '#006950';
+        });
+        if (sitradTitle) {
+          sitradTitle.textContent = 'Candado Pre-SITRAD superado · Paquete habilitado para CVV';
+          sitradTitle.style.color = '#005A43';
         }
         if (sitradSub) {
-          sitradSub.textContent = 'IA corrigió 2 palabras pegadas en Acta SAOP y validó Código ISIN en Macrotítulo.';
+          sitradSub.textContent = 'Sellos húmedos verificados, Código ISIN insertado en Macrotítulo y Acta SAOP sin errores.';
         }
-        auditBtn.textContent = 'Ensamblaje Verificado ✓';
-        auditBtn.disabled = false;
-      }, 1250);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     10. PROTOTYPE 5 INTERACTION: BOLPRIAVEN MARGIN CALL SIMULATOR
-     ------------------------------------------------------------------------ */
-  const marginBtn = document.getElementById('simulate-margin-btn');
-  const marginBox = document.getElementById('margin-call-box');
-  const marginRatio = document.getElementById('margin-ratio-label');
-  const marginPill = document.getElementById('margin-status-pill');
-  let marginAlertActive = false;
-
-  if (marginBtn) {
-    marginBtn.addEventListener('click', () => {
-      marginAlertActive = !marginAlertActive;
-      if (marginAlertActive) {
-        marginBox.className = 'p-4 rounded-2xl bg-rose-50 border border-rose-300 space-y-3 transition-colors';
-        marginRatio.className = 'font-bold text-rose-800';
-        marginRatio.textContent = '⚠ Cobertura cayó a 1.18 : 1 (< 1.50 : 1) → Notificación Margin Call enviada al cliente';
-        marginPill.className = 'px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900 font-bold text-[11px]';
-        marginPill.textContent = 'Margin Call Activo';
-        marginBtn.textContent = 'Restaurar Precio Normal';
+        sitradBtn.textContent = 'Verificado ✓ (Reiniciar)';
       } else {
-        marginBox.className = 'p-4 rounded-2xl bg-white border border-slate-200 space-y-3 transition-colors';
-        marginRatio.className = 'font-bold text-emerald-700';
-        marginRatio.textContent = 'Relación de Garantía Actual: 1.52 : 1 (Mínimo exigido 1.50 : 1)';
-        marginPill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]';
-        marginPill.textContent = 'Cobertura Sana';
-        marginBtn.textContent = 'Simular Caída Precio Rubro (-22%)';
+        docSts.forEach((el) => {
+          el.textContent = 'Sincronizado';
+          el.style.color = '#52657A';
+        });
+        if (sitradTitle) {
+          sitradTitle.textContent = 'Verificación obligatoria antes de subir a SITRAD (CVV)';
+          sitradTitle.style.color = '#001832';
+        }
+        if (sitradSub) {
+          sitradSub.textContent = 'Comprueba sellos húmedos, Código ISIN y ausencia de errores del Acta SAOP.';
+        }
+        sitradBtn.textContent = 'Ejecutar auditoría Pre-SITRAD';
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     11. SECTION 03 OPTIMIZATION CATEGORY FILTER
+     6. MODULE 05: BOLPRIAVEN MARGIN CALL SIMULATOR
      ------------------------------------------------------------------------ */
-  const optTabs = document.querySelectorAll('#opt-filter-tabs button');
-  const optCards = document.querySelectorAll('#optimizations-grid .opt-card');
+  const marginBtn = document.getElementById('os-margin-btn');
+  const agroCard = document.getElementById('os-agro-card');
+  const marginText = document.getElementById('os-margin-text');
+  const marginChip = document.getElementById('os-margin-chip');
+  let marginDropped = false;
 
-  optTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.opt || 'all';
-      optTabs.forEach((t) => t.classList.toggle('active', t === tab));
-      optCards.forEach((card) => {
-        const show = cat === 'all' || card.dataset.optCat === cat;
-        card.style.display = show ? 'flex' : 'none';
+  if (marginBtn) {
+    marginBtn.addEventListener('click', () => {
+      marginDropped = !marginDropped;
+      if (marginDropped) {
+        agroCard.style.background = '#FDF4F2';
+        agroCard.style.borderColor = '#E7B9AE';
+        marginText.style.color = '#8E2A17';
+        marginText.textContent = 'Cobertura cayó a 1,18 : 1 (< 1,50 : 1) · Requerimiento de inventario enviado al cliente';
+        marginChip.className = 'os-chip os-chip--warn';
+        marginChip.textContent = 'Margin Call activo';
+        marginBtn.textContent = 'Restaurar precio base';
+      } else {
+        agroCard.style.background = '#FFFFFF';
+        agroCard.style.borderColor = 'rgba(0, 24, 50, 0.12)';
+        marginText.style.color = '#006950';
+        marginText.textContent = 'Cobertura actual: 1,52 : 1 (Mínimo contractual 1,50 : 1)';
+        marginChip.className = 'os-chip os-chip--mint';
+        marginChip.textContent = 'Garantía conforme';
+        marginBtn.textContent = 'Simular caída de precio (-22%)';
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. SECCIÓN 03: 12-ITEM OPTIMIZATION CATALOG FILTER
+     ------------------------------------------------------------------------ */
+  const optBtns = document.querySelectorAll('#opt-filters .opt-filter-btn');
+  const optItems = document.querySelectorAll('#opt-grid .opt-item');
+
+  optBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.opt || 'all';
+      optBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      optItems.forEach((item) => {
+        item.hidden = !(cat === 'all' || item.dataset.optCat === cat);
       });
     });
   });
