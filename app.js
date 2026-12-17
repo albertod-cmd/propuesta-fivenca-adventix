@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ADVENTIX × FIVENCA — FLUID SCROLL, SMART AUTO-HIDE NAV, SPLINE 3D & STITCH
+   ADVENTIX × FIVENCA — FLUID SCROLL, SMART AUTO-HIDE NAV, SPLINE F & STITCH
    ========================================================================== */
 (function () {
   'use strict';
@@ -44,24 +44,19 @@
   );
   updateHeader();
 
-  /* 2. Interactive Pointer & Scroll Bridge for 3D Spline Fivenca Hero */
-  const heroSection = document.getElementById('inicio');
+  /* 2. Gentle Pointer Bridge for 3D Spline Fivenca "F" (NO scroll transformations!) */
   const splineFrame = document.getElementById('spline-fivenca-hero');
   let heroPointerX = 0.5;
   let heroPointerY = 0.5;
 
-  function pushSplineState() {
-    if (!splineFrame || !splineFrame.contentWindow || !heroSection) return;
-    const rect = heroSection.getBoundingClientRect();
-    const h = Math.max(rect.height, 1);
-    const scrollProgress = Math.max(0, Math.min(1, -rect.top / (h * 0.85)));
+  function pushSplinePointer() {
+    if (!splineFrame || !splineFrame.contentWindow) return;
     try {
       splineFrame.contentWindow.postMessage(
         {
           type: 'fivenca-spline',
           pointerX: heroPointerX,
           pointerY: heroPointerY,
-          scroll: scrollProgress,
         },
         '*'
       );
@@ -75,20 +70,23 @@
     function (e) {
       heroPointerX = Math.max(0, Math.min(1, e.clientX / Math.max(window.innerWidth, 1)));
       heroPointerY = Math.max(0, Math.min(1, e.clientY / Math.max(window.innerHeight, 1)));
-      pushSplineState();
+      pushSplinePointer();
     },
     { passive: true }
   );
 
-  window.addEventListener('scroll', pushSplineState, { passive: true });
-  if (splineFrame) {
-    splineFrame.addEventListener('load', function () {
-      pushSplineState();
-      setTimeout(pushSplineState, 500);
+  /* 3. Remove any auto-injected pause button so animations always run continuously */
+  function removePauseButtons() {
+    document.querySelectorAll('.loop-pause').forEach(function (btn) {
+      btn.remove();
     });
   }
+  window.addEventListener('load', function () {
+    removePauseButtons();
+    setTimeout(removePauseButtons, 800);
+  });
 
-  /* 3. Active Section Highlight in Menu while scrolling */
+  /* 4. Active Section Highlight in Menu while scrolling */
   const navLinks = Array.from(document.querySelectorAll('.nav__links .nav__link[href^="#"]'));
   const trackedSections = navLinks
     .map(function (a) {
@@ -113,7 +111,7 @@
   window.addEventListener('scroll', syncActiveNav, { passive: true });
   syncActiveNav();
 
-  /* 4. Scroll-driven Workflow Progress Line */
+  /* 5. Scroll-driven Workflow Progress Line */
   const wfTimeline = document.querySelector('.workflow-timeline');
   function syncWorkflowLine() {
     if (!wfTimeline) return;
@@ -126,7 +124,7 @@
   window.addEventListener('scroll', syncWorkflowLine, { passive: true });
   syncWorkflowLine();
 
-  /* 5. Gentle Editorial Scroll Reveals */
+  /* 6. Gentle Editorial Scroll Reveals */
   const revealEls = document.querySelectorAll('.flow-reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
     const io = new IntersectionObserver(
@@ -149,12 +147,13 @@
     });
   }
 
-  /* 6. Responsive 1440px Desktop Viewport Scaler for Google Stitch Prototypes */
+  /* 7. Responsive 1440px Desktop Viewport Scaler for All 5 Prototype Views */
   const rawHeights = {
-    'vista-1': 840,
-    'vista-2': 880,
-    'vista-3': 880,
-    'vista-4': 920,
+    'vista-1': 720,
+    'vista-2': 700,
+    'vista-3': 720,
+    'vista-4': 700,
+    'vista-5': 720,
   };
 
   function layoutStitchViewports() {
@@ -162,7 +161,7 @@
       const vid = vp.getAttribute('data-stitch-id');
       const w = vp.clientWidth || 1200;
       const scale = Math.min(1, w / 1440);
-      const rawH = rawHeights[vid] || 860;
+      const rawH = rawHeights[vid] || 720;
       vp.style.setProperty('--scale-factor', scale.toFixed(5));
       vp.style.setProperty('--raw-h', rawH + 'px');
       vp.style.setProperty('--scaled-h', Math.round(rawH * scale) + 'px');
@@ -172,7 +171,7 @@
   window.addEventListener('message', function (ev) {
     const d = ev.data;
     if (d && d.type === 'stitch-height' && d.id && typeof d.height === 'number') {
-      rawHeights[d.id] = Math.max(720, Math.min(1350, Math.ceil(d.height)));
+      rawHeights[d.id] = Math.max(540, Math.min(1250, Math.ceil(d.height)));
       layoutStitchViewports();
     }
   });
