@@ -3,10 +3,10 @@
 <html lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Torre de Control — Fivenca FinCorp</title>
+<title>Fivenca FinCorp — Dashboards</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -16,53 +16,53 @@
       theme: {
         extend: {
           "colors": {
-            "tertiary-container": "#002118",
-            "background": "#f7fafd",
-            "primary-fixed": "#d3e3ff",
-            "on-primary": "#ffffff",
-            "on-tertiary-container": "#009576",
-            "on-error-container": "#93000a",
-            "on-primary-fixed-variant": "#334864",
-            "tertiary-fixed": "#47fdce",
-            "surface-tint": "#4b607d",
-            "inverse-on-surface": "#eef1f4",
-            "on-surface": "#181c1e",
-            "on-error": "#ffffff",
-            "surface-bright": "#f7fafd",
-            "primary-fixed-dim": "#b3c8ea",
-            "on-primary-container": "#7085a4",
-            "secondary": "#00677e",
-            "on-tertiary-fixed": "#002118",
-            "surface-container-high": "#e5e8eb",
-            "surface-container-highest": "#e0e3e6",
-            "error": "#ba1a1a",
-            "on-secondary-container": "#00566a",
-            "error-container": "#ffdad6",
-            "inverse-primary": "#b3c8ea",
-            "tertiary-fixed-dim": "#00e0b3",
-            "outline-variant": "#c4c6ce",
-            "surface-container": "#ebeef1",
-            "outline": "#74777e",
-            "on-secondary": "#ffffff",
-            "surface": "#f7fafd",
-            "tertiary": "#000000",
-            "secondary-fixed": "#b5ebff",
-            "surface-container-lowest": "#ffffff",
-            "secondary-fixed-dim": "#44d6ff",
-            "on-secondary-fixed-variant": "#004e60",
-            "on-tertiary-fixed-variant": "#00513f",
-            "primary-container": "#041c36",
-            "primary": "#000000",
-            "surface-container-low": "#f1f4f7",
             "on-background": "#181c1e",
-            "on-primary-fixed": "#041c36",
-            "on-surface-variant": "#44474d",
-            "inverse-surface": "#2d3133",
-            "on-secondary-fixed": "#001f28",
-            "surface-variant": "#e0e3e6",
+            "secondary": "#00677e",
+            "surface-container-highest": "#e0e3e6",
+            "secondary-fixed": "#b5ebff",
+            "on-primary-container": "#7085a4",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#00e0b3",
+            "outline": "#74777e",
+            "primary-fixed": "#d3e3ff",
+            "surface-container-low": "#f1f4f7",
+            "tertiary": "#000000",
             "secondary-container": "#06d2fe",
+            "primary": "#000000",
+            "on-surface-variant": "#44474d",
+            "error": "#ba1a1a",
+            "surface-container": "#ebeef1",
+            "on-primary-fixed": "#041c36",
+            "surface-container-high": "#e5e8eb",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#00566a",
+            "surface": "#f7fafd",
             "on-tertiary": "#ffffff",
-            "surface-dim": "#d7dadd"
+            "surface-tint": "#4b607d",
+            "outline-variant": "#c4c6ce",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d7dadd",
+            "on-tertiary-fixed": "#002118",
+            "error-container": "#ffdad6",
+            "on-surface": "#181c1e",
+            "primary-fixed-dim": "#b3c8ea",
+            "on-tertiary-container": "#009576",
+            "primary-container": "#041c36",
+            "secondary-fixed-dim": "#44d6ff",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "tertiary-fixed": "#47fdce",
+            "background": "#f7fafd",
+            "inverse-primary": "#b3c8ea",
+            "on-primary-fixed-variant": "#334864",
+            "tertiary-container": "#002118",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eef1f4",
+            "on-tertiary-fixed-variant": "#00513f",
+            "surface-bright": "#f7fafd",
+            "on-secondary-fixed-variant": "#004e60",
+            "surface-variant": "#e0e3e6"
           },
           "borderRadius": {
             "DEFAULT": "0.25rem",
@@ -71,244 +71,230 @@
             "full": "9999px"
           },
           "spacing": {
-            "space-lg": "1.5rem",
-            "space-sm": "0.5rem",
             "space-md": "1rem",
-            "space-xs": "0.25rem",
             "margin": "2rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
             "gutter": "1.25rem",
-            "space-xl": "2.5rem"
+            "space-xs": "0.25rem"
           },
           "fontFamily": {
-            "body-md": ["Inter"],
-            "headline-md": ["Plus Jakarta Sans"],
-            "label-md": ["Inter"],
-            "body-sm": ["Inter"],
-            "headline-lg": ["Plus Jakarta Sans"],
-            "label-lg": ["Inter"],
-            "body-lg": ["Inter"],
-            "display-lg": ["Plus Jakarta Sans"],
-            "mono-lg": ["JetBrains Mono"],
-            "display-lg-mobile": ["Plus Jakarta Sans"],
-            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
             "mono-sm": ["JetBrains Mono"],
-            "mono-md": ["JetBrains Mono"],
-            "headline-sm": ["Plus Jakarta Sans"]
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "mono-lg": ["JetBrains Mono"],
+            "mono-md": ["JetBrains Mono"]
           },
           "fontSize": {
-            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
-            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
-            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
-            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
             "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
-            "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }]
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
           }
         }
       }
     }
   </script>
 <style>
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 <style>
-      html, body { overflow-x: hidden; height: auto !important; min-height: 0 !important; }
-      .min-h-screen, .h-screen { min-height: 620px !important; height: auto !important; }
-      aside.fixed { height: 100% !important; min-height: 620px !important; }
-      ::-webkit-scrollbar { width: 0px; height: 0px; }
-    </style></head>
+          html, body { overflow-x: hidden; height: auto !important; min-height: 0 !important; }
+          .min-h-screen, .h-screen { min-height: 620px !important; height: auto !important; }
+          aside.fixed { height: 100% !important; min-height: 620px !important; }
+          ::-webkit-scrollbar { width: 0px; height: 0px; }
+        </style></head>
 <body class="bg-background text-on-background antialiased">
-<div class="min-h-screen flex">
-<aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container border-r border-outline-variant/20 flex flex-col justify-between p-space-md z-40">
+<div class="min-h-[660px] flex">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container border-r border-outline-variant flex flex-col justify-between p-space-md z-40">
 <div>
-<div class="px-space-sm pt-space-sm pb-space-xl">
-<div class="font-headline-md text-headline-md text-on-primary tracking-tight">Fivenca FinCorp</div>
-<div class="font-label-md text-label-md text-on-primary-container mt-0.5">by Adventix</div>
+<!-- Brand Header -->
+<div class="px-space-sm pt-space-sm pb-space-lg">
+<span class="font-headline-md text-headline-md text-on-primary tracking-tight">Fivenca FinCorp</span>
 </div>
-<nav aria-label="Navegación principal" class="space-y-1.5">
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-r-lg border-l-2 border-secondary-container bg-on-primary/5 text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-secondary-container text-[20px]">dashboard</span>
-<span>Torre de Control</span>
+<!-- Navigation Menu -->
+<nav class="space-y-space-xs mt-space-sm">
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg border-l-2 border-secondary-container text-on-primary font-label-lg text-label-lg bg-on-primary/5 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary-container" data-icon="dashboard">dashboard</span>
+<span>Dashboards</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-on-primary/5 hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">account_balance</span>
-<span>Captación y Crédito</span>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+<span>Emisiones / Colocaciones</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-on-primary/5 hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">verified_user</span>
-<span>Calificadoras y SUNAVAL</span>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span>Notificaciones</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-on-primary/5 hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">trending_up</span>
-<span>SAOP, Salida y Colocación</span>
-</a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-on-primary/5 hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">analytics</span>
-<span>Post-Colocación y Reportes</span>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Configuración</span>
 </a>
 </nav>
 </div>
-<div class="px-space-sm py-space-sm border-t border-on-primary/10">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
-<span class="font-label-md text-label-md text-on-primary-container">Mercado Operativo</span>
+<!-- Bottom User Profile Block -->
+<div class="pt-space-md border-t border-on-primary-container/20">
+<div class="flex items-center gap-3 px-space-sm py-space-sm">
+<img class="w-10 h-10 rounded-full object-cover border border-on-primary-container/40 shrink-0" data-alt="Corporate headshot portrait of a confident male capital markets director in his forties wearing a tailored deep navy suit and crisp white shirt, photographed in a bright modern financial office with soft natural daylight, clean minimalist aesthetic, high-contrast institutional color palette of deep navy and crisp white." src="data:image/jpeg;base64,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"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-primary truncate">Carlos Mendoza</p>
+<p class="font-body-sm text-body-sm text-on-primary-container truncate">Director FinCorp</p>
+</div>
 </div>
 </div>
 </aside>
-<main class="ml-64 flex-1 min-h-screen px-margin py-space-xl max-w-[1360px]">
-<header class="mb-space-xl">
-<h1 class="font-display-lg text-display-lg text-on-surface">Torre de Control</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">
-          Panorama general del ciclo completo de emisiones y colocaciones (Fases 1 a 6)
+<!-- Main Workspace -->
+<main class="flex-1 ml-64 px-margin py-space-lg">
+<!-- Workspace Header -->
+<header class="mb-space-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Dashboards</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          Resumen ejecutivo de operaciones, volúmenes estructurados y actividad en el mercado de valores
         </p>
 </header>
-<section aria-label="Ciclo de emisiones en 6 fases" class="mb-space-xl">
-<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
-<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
-<div class="flex items-center justify-between mb-2">
-<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="material-symbols-outlined text-on-surface-variant/60 text-[18px]">arrow_forward</span>
-</div>
-<div>
-<div class="font-label-md text-label-md text-on-surface-variant">Fase 1 · Captación y Crédito</div>
-<div class="font-headline-sm text-headline-sm text-on-surface mt-1 tabular-nums">3 activos</div>
-</div>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
-<div class="flex items-center justify-between mb-2">
-<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="material-symbols-outlined text-on-surface-variant/60 text-[18px]">arrow_forward</span>
-</div>
-<div>
-<div class="font-label-md text-label-md text-on-surface-variant">Fase 2 · Calificadoras</div>
-<div class="font-headline-sm text-headline-sm text-on-surface mt-1 tabular-nums">2 activos</div>
+<!-- Top Row: 4 KPI Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-space-lg">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Volumen Activo Estructurado</span>
+<div class="mt-space-md flex items-baseline justify-between gap-2 flex-wrap">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">USD 18,4M</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/25 text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+              +14% trimestral
+            </span>
 </div>
 </div>
-<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
-<div class="flex items-center justify-between mb-2">
-<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="material-symbols-outlined text-on-surface-variant/60 text-[18px]">arrow_forward</span>
-</div>
-<div>
-<div class="font-label-md text-label-md text-on-surface-variant">Fase 3 · Carpeta SUNAVAL</div>
-<div class="font-headline-sm text-headline-sm text-on-surface mt-1 tabular-nums">3 activos</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Proyectos en Curso</span>
+<div class="mt-space-md">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">12 operaciones</span>
 </div>
 </div>
-<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
-<div class="flex items-center justify-between mb-2">
-<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="material-symbols-outlined text-on-surface-variant/60 text-[18px]">arrow_forward</span>
-</div>
-<div>
-<div class="font-label-md text-label-md text-on-surface-variant">Fase 4 · SAOP y Salida</div>
-<div class="font-headline-sm text-headline-sm text-on-surface mt-1 tabular-nums">2 activos</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">En Colocación Activa</span>
+<div class="mt-space-md">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">3 series en mercado</span>
 </div>
 </div>
-<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
-<div class="flex items-center justify-between mb-2">
-<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="material-symbols-outlined text-on-surface-variant/60 text-[18px]">arrow_forward</span>
-</div>
-<div>
-<div class="font-label-md text-label-md text-on-surface-variant">Fase 5 · Colocación</div>
-<div class="font-headline-sm text-headline-sm text-on-surface mt-1 tabular-nums">1 en mercado</div>
-</div>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
-<div class="flex items-center justify-between mb-2">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
-<span class="material-symbols-outlined text-on-tertiary-container text-[18px]">check_circle</span>
-</div>
-<div>
-<div class="font-label-md text-label-md text-on-surface-variant">Fase 6 · Post-Colocación</div>
-<div class="font-headline-sm text-headline-sm text-on-surface mt-1 tabular-nums">8 en seguimiento</div>
-</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Próximos Cupones (30d)</span>
+<div class="mt-space-md">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">4 vencimientos vigilados</span>
 </div>
 </div>
 </section>
-<section aria-label="Operaciones destacadas" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
-<article class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-lg flex flex-col justify-between min-h-[210px]">
-<div>
-<div class="flex items-center justify-between gap-2 mb-3">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
-                Papeles Comerciales
-              </span>
+<!-- Bottom Row: 2 Clean Visual Panels (60% / 40%) -->
+<section class="grid grid-cols-1 lg:grid-cols-10 gap-gutter">
+<!-- Left Panel (60% -> 6 cols of 10) -->
+<div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg">
+<div class="pb-space-md border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Distribución de Proyectos por Etapa</h2>
 </div>
-<h2 class="font-headline-md text-headline-md text-on-surface">
-              Alimentos del Centro, C.A.
-            </h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2">
-              Fase 4: Providencia aprobada y salida a bolsa
-            </p>
+<div class="mt-space-lg space-y-space-md">
+<!-- Stage 1 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<span class="col-span-4 font-body-md text-body-md text-on-surface">1. Captación</span>
+<div class="col-span-6 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 33%;"></div>
 </div>
-<div class="mt-6">
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-md text-label-md text-on-surface-variant">Progreso del ciclo</span>
-<span class="font-mono-md text-mono-md text-on-surface tabular-nums font-medium">75%</span>
+<span class="col-span-2 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">2</span>
 </div>
-<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
-<div class="h-full bg-secondary-container rounded-full" style="width: 75%;"></div>
+<!-- Stage 2 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<span class="col-span-4 font-body-md text-body-md text-on-surface">2. Calificadoras</span>
+<div class="col-span-6 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 50%;"></div>
 </div>
+<span class="col-span-2 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">3</span>
 </div>
-</article>
-<article class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-lg flex flex-col justify-between min-h-[210px]">
-<div>
-<div class="flex items-center justify-between gap-2 mb-3">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
-                Obligaciones
-              </span>
+<!-- Stage 3 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<span class="col-span-4 font-body-md text-body-md text-on-surface">3. Carpeta SUNAVAL</span>
+<div class="col-span-6 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 33%;"></div>
 </div>
-<h2 class="font-headline-md text-headline-md text-on-surface">
-              Corporación Industrial
-            </h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2">
-              Fase 3: Armado automático de Carpeta SUNAVAL
-            </p>
+<span class="col-span-2 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">2</span>
 </div>
-<div class="mt-6">
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-md text-label-md text-on-surface-variant">Progreso del ciclo</span>
-<span class="font-mono-md text-mono-md text-on-surface tabular-nums font-medium">50%</span>
+<!-- Stage 4 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<span class="col-span-4 font-body-md text-body-md text-on-surface">4. SAOP y Salida</span>
+<div class="col-span-6 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 17%;"></div>
 </div>
-<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<span class="col-span-2 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">1</span>
+</div>
+<!-- Stage 5 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<span class="col-span-4 font-body-md text-body-md text-on-surface">5. Colocación</span>
+<div class="col-span-6 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
 <div class="h-full bg-secondary-container rounded-full" style="width: 50%;"></div>
 </div>
+<span class="col-span-2 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">3</span>
 </div>
-</article>
-<article class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-space-lg flex flex-col justify-between min-h-[210px]">
+<!-- Stage 6 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<span class="col-span-4 font-body-md text-body-md text-on-surface">6. Post-Colocación</span>
+<div class="col-span-6 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 17%;"></div>
+</div>
+<span class="col-span-2 text-right font-mono-md text-mono-md text-on-surface-variant tabular-nums">1</span>
+</div>
+</div>
+</div>
+<!-- Right Panel (40% -> 4 cols of 10) -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col">
+<div class="pb-space-md border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Actividad Reciente</h2>
+</div>
+<ul class="mt-space-lg space-y-space-lg flex-1">
+<li class="flex items-start gap-3">
+<span class="mt-1.5 w-2 h-2 rounded-full bg-secondary-container shrink-0"></span>
 <div>
-<div class="flex items-center justify-between gap-2 mb-3">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed/25 text-on-tertiary-fixed font-label-md text-label-md">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
-                Colocación activa
-              </span>
+<p class="font-body-md text-body-md text-on-surface">Providencia emitida · Alimentos del Centro</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Hace 2 horas</p>
 </div>
-<h2 class="font-headline-md text-headline-md text-on-surface">
-              Agropecuaria Portuguesa
-            </h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2">
-              Fase 6: Vigilancia de cupones y garantías al día
-            </p>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1.5 w-2 h-2 rounded-full bg-tertiary-fixed-dim shrink-0"></span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Dictamen A1 recibido · Corp. Industrial</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Ayer, 16:40</p>
 </div>
-<div class="mt-6">
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-md text-label-md text-on-surface-variant">Progreso del ciclo</span>
-<span class="font-mono-md text-mono-md text-on-tertiary-container tabular-nums font-medium">100%</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1.5 w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Aviso preventivo cupón BCV enviado</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">14 oct</p>
 </div>
-<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
-<div class="h-full bg-tertiary-fixed rounded-full" style="width: 100%;"></div>
+</li>
+</ul>
 </div>
-</div>
-</article>
 </section>
 </main>
 </div>

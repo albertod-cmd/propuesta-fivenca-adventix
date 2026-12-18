@@ -3,10 +3,10 @@
 <html lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Fivenca FinCorp — Calificadoras y SUNAVAL</title>
+<title>Fivenca FinCorp · Emisiones / Colocaciones</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -16,53 +16,53 @@
       theme: {
         extend: {
           "colors": {
-            "tertiary-fixed": "#47fdce",
-            "tertiary": "#000000",
-            "on-secondary": "#ffffff",
-            "outline": "#74777e",
-            "error": "#ba1a1a",
-            "tertiary-fixed-dim": "#00e0b3",
-            "on-tertiary": "#ffffff",
-            "outline-variant": "#c4c6ce",
             "on-primary": "#ffffff",
-            "tertiary-container": "#002118",
-            "surface": "#f7fafd",
-            "on-background": "#181c1e",
-            "on-primary-container": "#7085a4",
-            "on-tertiary-container": "#009576",
-            "inverse-surface": "#2d3133",
-            "surface-container-lowest": "#ffffff",
-            "inverse-on-surface": "#eef1f4",
-            "on-secondary-fixed-variant": "#004e60",
-            "on-primary-fixed-variant": "#334864",
-            "surface-container-highest": "#e0e3e6",
-            "secondary-fixed-dim": "#44d6ff",
-            "surface-tint": "#4b607d",
-            "on-error": "#ffffff",
+            "surface-bright": "#f7fafd",
+            "secondary": "#00677e",
+            "outline-variant": "#c4c6ce",
+            "on-secondary-fixed": "#001f28",
+            "on-surface-variant": "#44474d",
             "on-surface": "#181c1e",
+            "on-primary-container": "#7085a4",
+            "background": "#f7fafd",
+            "surface": "#f7fafd",
+            "tertiary": "#000000",
+            "outline": "#74777e",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#00e0b3",
+            "on-primary-fixed-variant": "#334864",
+            "on-tertiary-fixed": "#002118",
+            "on-secondary-container": "#00566a",
+            "on-background": "#181c1e",
+            "surface-tint": "#4b607d",
+            "error-container": "#ffdad6",
+            "surface-dim": "#d7dadd",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#eef1f4",
+            "surface-container-low": "#f1f4f7",
+            "surface-variant": "#e0e3e6",
+            "tertiary-fixed": "#47fdce",
+            "on-primary-fixed": "#041c36",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#00513f",
+            "primary": "#000000",
+            "secondary-fixed": "#b5ebff",
+            "secondary-container": "#06d2fe",
+            "primary-fixed-dim": "#b3c8ea",
+            "primary-container": "#041c36",
+            "surface-container-high": "#e5e8eb",
+            "on-tertiary-container": "#009576",
             "surface-container": "#ebeef1",
             "primary-fixed": "#d3e3ff",
-            "on-error-container": "#93000a",
-            "secondary-fixed": "#b5ebff",
-            "on-surface-variant": "#44474d",
-            "on-primary-fixed": "#041c36",
-            "surface-container-low": "#f1f4f7",
-            "on-tertiary-fixed-variant": "#00513f",
-            "surface-variant": "#e0e3e6",
-            "secondary": "#00677e",
-            "on-secondary-container": "#00566a",
-            "primary-fixed-dim": "#b3c8ea",
+            "surface-container-highest": "#e0e3e6",
+            "tertiary-container": "#002118",
+            "secondary-fixed-dim": "#44d6ff",
             "inverse-primary": "#b3c8ea",
-            "on-secondary-fixed": "#001f28",
-            "background": "#f7fafd",
-            "surface-container-high": "#e5e8eb",
-            "surface-bright": "#f7fafd",
-            "on-tertiary-fixed": "#002118",
-            "error-container": "#ffdad6",
-            "secondary-container": "#06d2fe",
-            "primary": "#000000",
-            "surface-dim": "#d7dadd",
-            "primary-container": "#041c36"
+            "inverse-surface": "#2d3133",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff"
           },
           "borderRadius": {
             "DEFAULT": "0.25rem",
@@ -71,208 +71,272 @@
             "full": "9999px"
           },
           "spacing": {
-            "space-xl": "2.5rem",
-            "space-xs": "0.25rem",
-            "space-lg": "1.5rem",
             "gutter": "1.25rem",
-            "space-md": "1rem",
             "margin": "2rem",
-            "space-sm": "0.5rem"
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
           },
           "fontFamily": {
             "mono-md": ["JetBrains Mono"],
-            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
             "headline-md": ["Plus Jakarta Sans"],
             "body-sm": ["Inter"],
-            "mono-sm": ["JetBrains Mono"],
             "display-lg-mobile": ["Plus Jakarta Sans"],
-            "headline-lg": ["Plus Jakarta Sans"],
-            "body-lg": ["Inter"],
-            "mono-lg": ["JetBrains Mono"],
-            "headline-sm": ["Plus Jakarta Sans"],
             "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "mono-lg": ["JetBrains Mono"],
             "label-lg": ["Inter"],
-            "body-md": ["Inter"],
-            "label-md": ["Inter"]
+            "mono-sm": ["JetBrains Mono"]
           },
           "fontSize": {
             "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
             "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
             "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
-            "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
             "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
-            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
             "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
             "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+            "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
           }
         }
       }
     }
   </script>
 <style>
-      html, body { overflow-x: hidden; height: auto !important; min-height: 0 !important; }
-      .min-h-screen, .h-screen { min-height: 620px !important; height: auto !important; }
-      aside.fixed { height: 100% !important; min-height: 620px !important; }
-      ::-webkit-scrollbar { width: 0px; height: 0px; }
-    </style></head>
+          html, body { overflow-x: hidden; height: auto !important; min-height: 0 !important; }
+          .min-h-screen, .h-screen { min-height: 620px !important; height: auto !important; }
+          aside.fixed { height: 100% !important; min-height: 620px !important; }
+          ::-webkit-scrollbar { width: 0px; height: 0px; }
+        </style></head>
 <body class="bg-background text-on-background antialiased">
-<div class="flex min-h-[680px]">
-<!-- Barra Lateral Izquierda -->
+<div class="min-h-screen flex">
+<!-- Left Sidebar -->
 <aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container border-r border-outline-variant flex flex-col justify-between p-space-md z-40">
 <div>
-<!-- Logo -->
-<div class="px-space-sm py-space-md mb-space-lg">
-<div class="font-headline-md text-headline-md text-on-primary">Fivenca FinCorp</div>
-<div class="font-body-sm text-body-sm text-on-primary-container">by Adventix</div>
+<!-- Brand Header -->
+<div class="px-space-sm pt-space-sm pb-space-lg">
+<div class="font-headline-md text-headline-md text-on-primary tracking-tight">Fivenca FinCorp</div>
 </div>
-<!-- Navegación -->
-<nav class="space-y-space-xs">
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<!-- Navigation Items -->
+<nav aria-label="Navegación principal" class="flex flex-col gap-space-xs mt-space-sm">
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
 <span class="material-symbols-outlined text-[20px]">dashboard</span>
-<span>Torre de Control</span>
+<span>Dashboards</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
-<span class="material-symbols-outlined text-[20px]">account_balance</span>
-<span>Captación y Crédito</span>
+<a class="flex items-center gap-3 px-space-sm py-2.5 border-l-2 border-secondary-container text-on-primary bg-on-primary/5 font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary-container">account_balance</span>
+<span>Emisiones / Colocaciones</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-r-lg border-l-2 border-secondary-container bg-primary/40 text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px] text-secondary-container">verified_user</span>
-<span>Calificadoras y SUNAVAL</span>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span>Notificaciones</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
-<span class="material-symbols-outlined text-[20px]">trending_up</span>
-<span>SAOP, Salida y Colocación</span>
-</a>
-<a class="flex items-center gap-3 px-space-sm py-3 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
-<span class="material-symbols-outlined text-[20px]">assessment</span>
-<span>Post-Colocación y Reportes</span>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Configuración</span>
 </a>
 </nav>
 </div>
+<!-- Pinned User Profile -->
+<div class="pt-space-md border-t border-on-primary-container/20">
+<div class="flex items-center gap-3 px-space-xs py-space-xs">
+<img class="w-10 h-10 rounded-full object-cover border border-on-primary-container/40 shrink-0" data-alt="A clean, modern corporate portrait of Carlos Mendoza, a seasoned Latin American male finance director in his early forties wearing a tailored navy suit and crisp white shirt. Photographed in a bright, minimalist architectural office with soft natural daylight, neutral slate background, high-contrast institutional aesthetic matching Fivenca FinCorp." src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAAEsAAAAAQAAASwAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAGCgAwAEAAAAAQAAAGAAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAGAAYAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAICAgICAgMCAgMEAwMDBAUEBAQEBQYFBQUFBQYIBgYGBgYGCAgICAgICAgJCQkJCQkLCwsLCwwMDAwMDAwMDAz/2wBDAQICAgMDAwUDAwUMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/3QAEAAb/2gAMAwEAAhEDEQA/APtuJOOlaMSGoY1rQiXtXOWiSNatotIiVZC4FJjGYA5rE1jxJ4e8Px+brup2enJ0Bup44f8A0MivhX9sT9pzV/h9eQfC/wCHl1HBr95CsmoXZVi9pDL/AKuOJgVCyuoLFs5VcYGTkfmHfP451zGpiz1DV2ljz5z+c6GUn5/nfLMrehODWE60IfE0jelh6lT4It+iP6KtH17Q/ENubrQdRtdRhU4L2syTKp9yhOPxrYC1/NEur/FjwJdjUEtb/RZYyskd1ZGS3lTZypDIQDj0IwRwa/XX9kH9rK0+Mdgngrxrdwx+MbVDsIUxi/ijHMgGAolA5ZR7nAp0qsJ6xdxVqE6btNNeqsfczJVd1rQK5FVpFrVoxM51FUZF4rTde1U3XrTQH//Q+7Y1rQjTiqcQya0I65iyyi9KsFeKZGKsHCqWPRQSfwobSVxxTbsj8h/h54I8OfE/9pLx/wCKvFdv/aLWmszpaxT8xoocojMvRgqKFGa/UO28L+HLTRYUSyhBCBVAjUIPQKABj6V8D+ANG1Lwbq/xG8X2FuftN34jnnt5JInlY6fP/pEIWEcknzOmOvXpXrHwz+LnxV8beL5/DOrW5SwgkA3z2P2JoQvcqHcspJABPXnHFfnWYr22Iq13K6WiP1jKIOhhqOH5bPVv/gjvi14dtJLO4iks12u5wXQYA7da/Me2ht/hz+0h4O1bSiYY59dsXlWEbeHnWKQLjjDKSCPf3r63+J3xc+J2q65q0Vspg0vTbtrKUQ2a3TySKSu7LMu1ODk9uPUZ+Yb8i78VeCvGOowmX7DrlvcXLRxlG+xwOLiQmNujAIePXiu/I6Tw0+aUtGefxNU+t0+SEHzRf9WP3tA6g1G4HNFpPFeWsN5AcxXEaSoTwSsihlP5GiQ4r7Xofm5Rcc1SkHWrrnrVN6EK5//R+84z2rQjxWdHV5TgVzMsvocVbXBGDyDwazkY1dR+KGr6DWjujx2zt9J0DxhexagF8u6SN3yflATMa8dvlUYpZfFngvQs6ktt9h05rponvIrYt5zIMkuY1OFGCN7YXPFS/F2OOy0628RNGGjgcW857hZCPLYn0DcH03ZrxGfR9Sg0G41Kz1K8vLO4WRpbFbSG42Bv+Wce4fdA69/evzrGYNUMTKlPbdH69lOYfW8NGql73XyPIPBvjP4far4u8QWchTULGW8lmhkkiOxW3HILMOd2eMVweuaBD8RviJpvh3w4gSOTUYUBhX5VhyVmBUcBdhOSegzXKappJsdbfXb9rm2s4mMogFtFayTHoA3l8AD0619j/sfeHpDpGt+PLhAv9pT/AGO3x/chbfKfpuKqP9016OXYKM8R7r0PLzvM5UcO4tK99D7ISKK1gjtoFCxxIsaL6Kg2qPwAqpKeasyvis6R+tfZXPzUhkb0qnIwFPkk5qm74GTVaAf/0vu6NsVeQ1lI1eO/Fz9oDwF8GIYYvE0s9xqV3EZbXT7RN80qg7dxZiERc55Y9jgVjGDk7JFtpas99DVz3ifxx4U8FWP9peLNXtNJt+zXUyxl/ZFJ3MfZQa/LTxr+3R8RdfglsvBmnWvhyGTIFyx+13YU+jOBGp9whx618e6z4i1zxNqz6r4jvrrVL2U5a5upWlbPplycDsMcCuungZP42Zuquh+yngD4mwftJa/410jw3HKfDfhnR1ljidcPqU8k43TFDyqJFG4jT7xLZPOAPF/En/Cy/h7bzW/hC6W90ucGSKOUnckbD7qP0I7jP51hf8E6PGmmeCPEfj3XNUO6K10SGVbdcb7hxdLGkaA9WZnCj619ceL9DMvh8+JrOyCaXqb+b9hYNu0/7QxKx7zjdGT93gbc46YNfKcTYKcKixFFXSWq/U+x4XxdOUHhazs27xfn1R+WHi/WfFmt3Ml/4hmaOPJdolztGO/19cV7RpXxr1/9lxPAkniW3uLjRvFFletqOkbtsloFmjktruJW4E3lyN5iHG4YUkFQa99svhjoWlXUfi/xRZLeW9rItxb6b91blo2yFkY5Kxg4J4O4/L0zXxR+3zrCeI/Hfhq4RDBnSnuDC33oTPMfkIHcBMH6VrkNB1P3sla60Xkc/EdWMJewg72er8z9W/AXxr+GXxStlm8D+IbLUpGXLWwkEd2nGSHt5Nsgx3+XFegySV/MDpI1DTtQS7spZbWWE7kuInMbqw6bGUhgfxr7V+Hv7aHxh8E28ena9JD4psY8Kv8AaAYXSqOwuEwzHHeQNX0csHLeJ8sqqP2bkkAqjJITnmvm34PftQeA/jFdR6JaJPpWvNE8psLkBlZYwC5hmX5XwDnBCtjtX0M8gxXHOLi7SRqtdj//0/t6M9hX41/tV+KLTxR8btWe1laaDSxDpY3dA9upWUL7CRmGe5H0r9d9b1iLQND1HXJziPT7Se6YnpiGMvz+Vfz46zq9zqNze61esXnu5nuZHJyd7P5jZ/Wt8DHVyIrPZGuY0zhegpUjIwPTNRxSB4lcHIIHTvVjOCK9IxTPsn9gWfTk/aE0+x1KNZo7u0vERHGV82MLKjEHg4K5Hoea/ebX/DXhnXfD+oaPrY8ixaEyO8Z2GPyzvVhjupGQK/nV/ZM1ddB/aH8HXTttWa+ktiSf+e8LKB+YFf0YTldTun0oj92EUy553DIJX6EcV5uLgpNxa3R1Uako2nF2aPmWx8K3uuajaCSzdNC0G2aQzT8NeXJ584p/CuMbV5x9a/Hb9vaS3Hxst9GgUKbDSbFJCOrSTKZ2z75ev6IPEmItMu7e3VUiIjiVUGAFIUYA+lfzO/taa+nin9o/xlfRMGig1J7RMHI22arajHtmMmjB0Y01yxWiHia06j5pu7Z86zpsEMYPMkoxjrgcn+VWbiZEQ+oqvO6m/B7RLtH+83J/SsS/vAr3DZ4RSa727HIz1b4LeMLTwh8ZfB+t3twba1i1CMXEo5CxT5gbcP7uG59q/elpSOCa/mjupmW6TZw0aR89w4UE/ka/oK+Fviz/AITL4b+G/E27L3+mW8kmO0qoEkH4OpFeVjVrzHRR2sf/1PTv2ofEjeHPgd4jmiOJb+OPTlPp9qcI/wD5D31+H2pTbbSVFOCVPynoff2Nfqz+3Prf2X4b6LoinB1HVxI4/wBi2iZv5sK/JXUp43hdZZNiKOQF3MfpyMV24RWpXOeo/eN3w5qwm0yFXPzKgU59RxXTrPn568e8L3+I5V/hWVgB3A6j+dd/DfgrsbrXVCV0mKx6V4P8RN4Y8X6H4khbDaZqVndenEcylufdciv6dfDesw3U0uqsSIprFJ8gZ+9ggD3wa/lFa4M1tJECQQCAe/sRX9F37IHjlPG3wy8M+ItRfzJjokUEnOQJLdhE/HqSnNc2Jjqma0+x9H+P/Elv4f8ADesa7LE3kadZTXuHGN/kW/mgfjtAr+UfV9bfWdd1PxBfMWlu55biRm67pGLn9TX9An7cXxLi8J/B3xXFZMyz6lBHpoYk4Vr0BWUf7RiEjV/ODJdeY3kf3j5knsoPA/E0UVZXCoyae/khbzGXLtliM9z/AIDiuRv71ysgPWQjP4nGKu3t3vkIBzXMXcu6aNOu5x+lTOeuhKXU6OcnzCWILNycdBmv2P8A2LvFEms/BK206Y/Pol9c2QP/AEzci4T9ZGFfjftjJypLtjnIwBX6SfsG69/xJ/FnhtjzFcWt6o9RIjRN+WwfnXPi17lzSi/eP//Z"/>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-primary truncate">Carlos Mendoza</div>
+<div class="font-body-sm text-body-sm text-on-primary-container truncate">Director FinCorp</div>
+</div>
+</div>
+</div>
 </aside>
-<!-- Lienzo Principal -->
-<main class="ml-64 flex-1 px-margin py-space-lg flex flex-col justify-between max-w-[1440px]">
-<!-- Encabezado Principal -->
-<header class="mb-space-lg">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm mb-space-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
-<span>FASES 2 Y 3 DEL PROCESO</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">
-          Calificadoras de Riesgo y Armado de Carpeta SUNAVAL
-        </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">
-          Gestión paralela de dictámenes de solvencia y generación automática del expediente regulatorio desde una sola carga de datos
-        </p>
+<!-- Main Workspace -->
+<main class="ml-64 flex-1 min-h-screen bg-background px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Top Breadcrumb -->
+<header class="flex items-center">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+<span>Emisiones / Colocaciones</span>
+<span class="text-outline">›</span>
+<span class="text-on-surface font-label-lg text-label-lg">Alimentos del Centro, C.A. (Papeles Comerciales · USD 1.500.000)</span>
+</nav>
 </header>
-<!-- Contenido Principal: 2 Paneles Amplios Lado a Lado -->
-<section class="flex flex-col lg:flex-row gap-gutter flex-1">
-<!-- Panel Izquierdo (40%) -->
-<div class="w-full lg:w-[40%] bg-surface-container-lowest border border-surface-container-high rounded-xl p-space-lg flex flex-col justify-between">
+<!-- Horizontal 6-Stage Process Stepper Bar -->
+<section aria-label="Progreso de emisión" class="bg-surface-container-lowest border border-outline-variant rounded-xl px-space-lg py-space-md">
+<div class="grid grid-cols-6 gap-3 items-center">
+<!-- Stage 1: Active -->
+<div class="flex items-center gap-2.5 pr-2">
+<div class="w-7 h-7 rounded-full bg-primary-container border-2 border-secondary-container text-on-primary flex items-center justify-center font-mono-sm text-mono-sm shrink-0">
+              1
+            </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-semibold truncate">Captación y Crédito</div>
+<div class="h-0.5 w-full bg-secondary-container rounded-full mt-1"></div>
+</div>
+</div>
+<!-- Stage 2: Upcoming -->
+<div class="flex items-center gap-2.5 pr-2 opacity-65">
+<div class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">
+              2
+            </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface-variant truncate">Calificadoras</div>
+</div>
+</div>
+<!-- Stage 3: Upcoming -->
+<div class="flex items-center gap-2.5 pr-2 opacity-65">
+<div class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">
+              3
+            </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface-variant truncate">Carpeta SUNAVAL</div>
+</div>
+</div>
+<!-- Stage 4: Upcoming -->
+<div class="flex items-center gap-2.5 pr-2 opacity-65">
+<div class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">
+              4
+            </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface-variant truncate">SAOP y Salida</div>
+</div>
+</div>
+<!-- Stage 5: Upcoming -->
+<div class="flex items-center gap-2.5 pr-2 opacity-65">
+<div class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">
+              5
+            </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface-variant truncate">Colocación y Cierre</div>
+</div>
+</div>
+<!-- Stage 6: Upcoming -->
+<div class="flex items-center gap-2.5 opacity-65">
+<div class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">
+              6
+            </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface-variant truncate">Post-Colocación</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stage Workspace Title -->
 <div>
-<div class="pb-space-md border-b border-surface-container-high mb-space-md">
-<h2 class="font-headline-md text-headline-md text-on-surface mb-2">
-                Fase 2 · Calificadoras de Riesgo
-              </h2>
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/25 text-on-tertiary-fixed font-label-md text-label-md">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
-<span>Anticipo verificado · 2 firmas asignadas</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+          Etapa 1 · Captación, Evaluación de Crédito y Contrato
+        </h1>
 </div>
-</div>
-<div class="space-y-space-md">
-<!-- Tarjeta 1 -->
-<div class="p-space-lg rounded-xl bg-surface border border-surface-container-high flex items-center justify-between gap-4">
+<!-- 3 Clean, Spacious Cards -->
+<section class="grid grid-cols-3 gap-gutter flex-1 items-stretch">
+<!-- Card 1: Recaudos del Cliente -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
 <div>
-<div class="font-headline-sm text-headline-sm text-on-surface">
-                    Calificadora Primaria · Dictamen A1 Revisado ✓
-                  </div>
+<div class="pb-space-md border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recaudos del Cliente</h2>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">folder_check</span>
 </div>
-<span class="material-symbols-outlined text-on-tertiary-container text-[24px] shrink-0">check_circle</span>
+<div class="mt-space-lg mb-space-lg">
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-mono-lg tabular-nums">
+                44 / 44
+              </div>
+<div class="font-label-lg text-label-lg text-on-surface-variant mt-1">
+                Requisitos Completos
+              </div>
 </div>
-<!-- Tarjeta 2 -->
-<div class="p-space-lg rounded-xl bg-surface border border-surface-container-high flex items-center justify-between gap-4">
+</div>
+<ul class="flex flex-col gap-3 pt-space-md border-t border-outline-variant">
+<li class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">check_circle</span>
+<span>Documentos legales y accionarios</span>
+</li>
+<li class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">check_circle</span>
+<span>Estados financieros auditados</span>
+</li>
+<li class="flex items-center gap-2.5 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">check_circle</span>
+<span>Cumplimiento validado</span>
+</li>
+</ul>
+</article>
+<!-- Card 2: Evaluación Financiera con IA -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
 <div>
-<div class="font-headline-sm text-headline-sm text-on-surface">
-                    Calificadora Secundaria · Dictamen A1 Revisado ✓
-                  </div>
+<div class="pb-space-md border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Evaluación Financiera con IA</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed"></span>
+                Crédito Aprobado
+              </span>
 </div>
-<span class="material-symbols-outlined text-on-tertiary-container text-[24px] shrink-0">check_circle</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Panel Derecho (60%) -->
-<div class="w-full lg:w-[60%] bg-surface-container-lowest border border-surface-container-high rounded-xl p-space-lg flex flex-col justify-between">
+<div class="mt-space-lg flex flex-col gap-space-lg">
+<!-- Gauge 1 -->
 <div>
-<div class="pb-space-md border-b border-surface-container-high mb-space-md">
-<h2 class="font-headline-md text-headline-md text-on-surface mb-3">
-                Fase 3 · Carpeta Regulatoria SUNAVAL
-              </h2>
-<!-- Banner destacado -->
-<div class="flex items-center gap-3 px-space-md py-3 rounded-lg bg-secondary-fixed/40 border border-secondary-container/40 text-on-secondary-fixed font-label-lg text-label-lg">
-<span class="material-symbols-outlined text-secondary text-[20px]">sync</span>
-<span>Datos del expediente sincronizados automáticamente (sin copiado manual)</span>
+<div class="flex items-baseline justify-between mb-2">
+<span class="font-body-md text-body-md text-on-surface">Absorción Flujo de Caja</span>
+<span class="font-mono-md text-mono-md text-on-surface font-medium tabular-nums">31% ≤ 40%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 31%;"></div>
 </div>
 </div>
-<!-- 4 Bloques Grandes y Limpios -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<!-- Bloque 1 -->
-<div class="p-space-lg rounded-xl bg-surface border border-surface-container-high flex flex-col justify-between gap-4">
-<div class="font-headline-sm text-headline-sm text-on-surface">
-                  Prospecto de Oferta Pública
-                </div>
+<!-- Gauge 2 -->
 <div>
-<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-md text-label-md">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
-<span>Generado con IA · Listo</span>
-</span>
+<div class="flex items-baseline justify-between mb-2">
+<span class="font-body-md text-body-md text-on-surface">Deuda / Ingresos</span>
+<span class="font-mono-md text-mono-md text-on-surface font-medium tabular-nums">18% &lt; 25%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 18%;"></div>
 </div>
 </div>
-<!-- Bloque 2 -->
-<div class="p-space-lg rounded-xl bg-surface border border-surface-container-high flex flex-col justify-between gap-4">
-<div class="font-headline-sm text-headline-sm text-on-surface">
-                  Actas de Asamblea y Junta Directiva
-                </div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Cobertura y apalancamiento dentro de umbral</span>
+<span class="font-mono-sm text-mono-sm text-on-tertiary-container">OK</span>
+</div>
+</article>
+<!-- Card 3: Formalización Inicial -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between">
 <div>
-<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-md text-label-md">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
-<span>Sincronizadas · Listo</span>
-</span>
+<div class="pb-space-md border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Formalización Inicial</h2>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">description</span>
 </div>
-</div>
-<!-- Bloque 3 -->
-<div class="p-space-lg rounded-xl bg-surface border border-surface-container-high flex flex-col justify-between gap-4">
-<div class="font-headline-sm text-headline-sm text-on-surface">
-                  Hoja de Términos y Macrotítulo Preliminar
-                </div>
+<div class="mt-space-lg flex flex-col gap-space-md">
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container mt-0.5">verified</span>
 <div>
-<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-md text-label-md">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
-<span>Sincronizados · Listo</span>
-</span>
+<div class="font-label-lg text-label-lg text-on-surface">Propuesta Comercial aprobada</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Condiciones de emisión validadas</div>
 </div>
 </div>
-<!-- Bloque 4 -->
-<div class="p-space-lg rounded-xl bg-surface border border-surface-container-high flex flex-col justify-between gap-4">
-<div class="font-headline-sm text-headline-sm text-on-surface">
-                  Contratos y Declaración de Beneficiarios
-                </div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">auto_awesome</span>
 <div>
-<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-md text-label-md">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
-<span>Completados · Listo</span>
-</span>
+<div class="font-label-lg text-label-lg text-on-surface">Contrato de Estructuración generado automáticamente</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Listo para firma de partes</div>
 </div>
 </div>
 </div>
 </div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Estado documental</span>
+<span class="font-label-md text-label-md text-on-surface">Completo</span>
 </div>
+</article>
 </section>
 </main>
 </div>

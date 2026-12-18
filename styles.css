@@ -273,13 +273,13 @@ main > .hero.hero--spline {
 }
 
 .hero-editorial h1 {
-  font-size: clamp(34px, 3.85vw, 54px);
-  line-height: 1.08;
-  letter-spacing: -0.038em;
+  font-size: clamp(30px, 3.25vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.034em;
   font-weight: 500;
   color: #001832;
-  text-wrap: normal;
-  max-width: none;
+  text-wrap: balance;
+  max-width: 19ch;
 }
 
 .hero-editorial .t-lead {
@@ -467,6 +467,20 @@ main > section.recorrido-band {
 .diagram-open .dg {
   width: 100%;
   height: 420px;
+}
+
+/* Force all right-hand entity boxes in Introducción's diagram to have identical width & height */
+@media (min-width: 900px) {
+  .diagram-open .dg[data-layout="lanes"] .dg-node[data-role="lane"] {
+    width: 224px !important;
+    min-height: 56px !important;
+  }
+}
+@media (min-width: 480px) and (max-width: 899px) {
+  .diagram-open .dg[data-layout="lanes"] .dg-node[data-role="lane"] {
+    width: 184px !important;
+    min-height: 40px !important;
+  }
 }
 
 /* ==========================================================================
@@ -705,7 +719,38 @@ main > section.recorrido-band {
 .proto-stream {
   display: flex;
   flex-direction: column;
-  gap: clamp(84px, 9vw, 128px);
+  gap: clamp(80px, 8.5vw, 120px);
+}
+
+.proto-group-divider {
+  padding-top: clamp(36px, 4.5vw, 56px);
+  border-top: 1px solid rgba(0, 24, 50, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 820px;
+}
+
+.proto-group-divider span {
+  font: 500 12.5px/1.4 var(--font-mono);
+  color: #007A96;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.proto-group-divider h4 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.proto-group-divider p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
 .proto-entry {

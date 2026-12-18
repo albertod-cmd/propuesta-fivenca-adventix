@@ -147,13 +147,16 @@
     });
   }
 
-  /* 7. Responsive 1440px Desktop Viewport Scaler for All 5 Prototype Views */
+  /* 7. Responsive 1440px Desktop Viewport Scaler for All 8 Prototype Views */
   const rawHeights = {
-    'vista-1': 720,
-    'vista-2': 700,
-    'vista-3': 720,
-    'vista-4': 700,
+    'vista-1': 700,
+    'vista-2': 720,
+    'vista-3': 700,
+    'vista-4': 680,
     'vista-5': 720,
+    'vista-6': 700,
+    'vista-7': 700,
+    'vista-8': 720,
   };
 
   function layoutStitchViewports() {

@@ -353,6 +353,7 @@ function makeNode(n, kind, ctx, layer, reg) {
   const { tier, L } = ctx;
   const el = h('div', `dg-node dg-node--${kind}`, layer);
   el.dataset.id = n.id;
+  if (n.role) el.dataset.role = n.role;
   // the core is the product: an ink tile by default ("tone": "accent" puts it on the accent, "plain" on the node fill)
   const isCore = kind === 'core' || kind === 'core-pill';
   const tone = n.tone || (isCore ? ctx.coreTone || 'ink' : null);

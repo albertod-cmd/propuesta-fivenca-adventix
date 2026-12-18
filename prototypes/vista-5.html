@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html class="light" lang="es"><head>
+<html lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Fivenca FinCorp — Seguimiento Post-Colocación, Cupones y Reportes</title>
+<title>Fivenca FinCorp — Etapa 3 · Carpeta SUNAVAL</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -16,53 +16,53 @@
       theme: {
         extend: {
           "colors": {
-            "on-secondary-fixed-variant": "#004e60",
-            "secondary-fixed": "#b5ebff",
-            "outline-variant": "#c4c6ce",
-            "inverse-on-surface": "#eef1f4",
+            "background": "#f7fafd",
             "primary-fixed": "#d3e3ff",
-            "primary": "#000000",
-            "surface-container": "#ebeef1",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#e0e3e6",
+            "on-secondary-container": "#00566a",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "on-primary-fixed-variant": "#334864",
             "on-background": "#181c1e",
+            "tertiary-fixed": "#47fdce",
+            "secondary-fixed": "#b5ebff",
+            "surface-variant": "#e0e3e6",
+            "secondary-fixed-dim": "#44d6ff",
+            "inverse-primary": "#b3c8ea",
+            "secondary": "#00677e",
             "surface": "#f7fafd",
             "tertiary": "#000000",
-            "on-primary": "#ffffff",
-            "on-surface": "#181c1e",
-            "on-primary-fixed-variant": "#334864",
-            "surface-container-low": "#f1f4f7",
-            "secondary-fixed-dim": "#44d6ff",
-            "secondary-container": "#06d2fe",
-            "on-tertiary-container": "#009576",
-            "on-secondary-fixed": "#001f28",
-            "outline": "#74777e",
-            "on-primary-container": "#7085a4",
-            "primary-container": "#041c36",
-            "surface-container-lowest": "#ffffff",
-            "error-container": "#ffdad6",
-            "on-tertiary-fixed": "#002118",
-            "on-tertiary": "#ffffff",
-            "inverse-surface": "#2d3133",
-            "on-error": "#ffffff",
-            "tertiary-fixed-dim": "#00e0b3",
-            "inverse-primary": "#b3c8ea",
-            "error": "#ba1a1a",
-            "on-surface-variant": "#44474d",
-            "on-error-container": "#93000a",
-            "background": "#f7fafd",
-            "on-secondary-container": "#00566a",
-            "on-primary-fixed": "#041c36",
-            "secondary": "#00677e",
-            "surface-container-high": "#e5e8eb",
             "surface-tint": "#4b607d",
-            "surface-dim": "#d7dadd",
-            "primary-fixed-dim": "#b3c8ea",
-            "surface-container-highest": "#e0e3e6",
-            "surface-bright": "#f7fafd",
-            "on-secondary": "#ffffff",
+            "primary": "#000000",
+            "on-tertiary-container": "#009576",
+            "outline-variant": "#c4c6ce",
+            "surface-container": "#ebeef1",
+            "on-error": "#ffffff",
             "on-tertiary-fixed-variant": "#00513f",
-            "surface-variant": "#e0e3e6",
-            "tertiary-fixed": "#47fdce",
-            "tertiary-container": "#002118"
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#7085a4",
+            "on-surface-variant": "#44474d",
+            "outline": "#74777e",
+            "surface-dim": "#d7dadd",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#06d2fe",
+            "surface-container-low": "#f1f4f7",
+            "surface-container-high": "#e5e8eb",
+            "error-container": "#ffdad6",
+            "on-surface": "#181c1e",
+            "primary-fixed-dim": "#b3c8ea",
+            "on-tertiary-fixed": "#002118",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eef1f4",
+            "tertiary-fixed-dim": "#00e0b3",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f7fafd",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-primary-fixed": "#041c36",
+            "tertiary-container": "#002118",
+            "primary-container": "#041c36"
           },
           "borderRadius": {
             "DEFAULT": "0.25rem",
@@ -71,220 +71,360 @@
             "full": "9999px"
           },
           "spacing": {
+            "space-lg": "1.5rem",
             "space-xs": "0.25rem",
-            "space-xl": "2.5rem",
-            "gutter": "1.25rem",
-            "space-md": "1rem",
-            "space-sm": "0.5rem",
             "margin": "2rem",
-            "space-lg": "1.5rem"
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem"
           },
           "fontFamily": {
-            "label-lg": ["Inter"],
-            "headline-lg": ["Plus Jakarta Sans"],
-            "body-lg": ["Inter"],
-            "display-lg-mobile": ["Plus Jakarta Sans"],
-            "label-sm": ["Inter"],
-            "label-md": ["Inter"],
-            "display-lg": ["Plus Jakarta Sans"],
-            "mono-sm": ["JetBrains Mono"],
-            "body-sm": ["Inter"],
-            "headline-sm": ["Plus Jakarta Sans"],
-            "body-md": ["Inter"],
-            "headline-md": ["Plus Jakarta Sans"],
-            "mono-md": ["JetBrains Mono"],
-            "mono-lg": ["JetBrains Mono"]
+            "label-md": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "mono-lg": [
+              "JetBrains Mono"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "mono-md": [
+              "JetBrains Mono"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "mono-sm": [
+              "JetBrains Mono"
+            ]
           },
           "fontSize": {
-            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
-            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
-            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
-            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
-            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "mono-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }]
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ]
           }
-        }
-      }
+        },
+      },
     }
   </script>
 <style>
-      html, body { overflow-x: hidden; height: auto !important; min-height: 0 !important; }
-      .min-h-screen, .h-screen { min-height: 620px !important; height: auto !important; }
-      aside.fixed { height: 100% !important; min-height: 620px !important; }
-      ::-webkit-scrollbar { width: 0px; height: 0px; }
-    </style></head>
-<body class="bg-background text-on-background antialiased min-h-screen flex">
+          html, body { overflow-x: hidden; height: auto !important; min-height: 0 !important; }
+          .min-h-screen, .h-screen { min-height: 620px !important; height: auto !important; }
+          aside.fixed { height: 100% !important; min-height: 620px !important; }
+          ::-webkit-scrollbar { width: 0px; height: 0px; }
+        </style></head>
+<body class="bg-background text-on-background antialiased">
+<div class="min-h-screen flex">
 <!-- Left Navigation Rail -->
-<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-space-md z-40 bg-primary-container border-r border-outline-variant">
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container border-r border-outline-variant/20 flex flex-col justify-between p-space-md z-40">
 <div>
-<!-- Brand Header -->
+<!-- Brand Title -->
 <div class="px-space-sm pt-space-sm pb-space-lg">
 <div class="font-headline-md text-headline-md text-on-primary tracking-tight">Fivenca FinCorp</div>
-<div class="font-label-md text-label-md text-on-primary-container mt-0.5">by Adventix</div>
+<div class="font-label-sm text-label-sm text-on-primary-container mt-0.5">by Adventix</div>
 </div>
-<!-- Navigation Items (Exact 5 items) -->
-<nav aria-label="Navegación principal" class="flex flex-col gap-1.5 mt-space-sm">
-<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
-<span>Torre de Control</span>
+<!-- Navigation Menu -->
+<nav aria-label="Navegación principal" class="space-y-1 mt-space-sm">
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/40 hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboards</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
-<span>Captación y Crédito</span>
+<a aria-current="page" class="flex items-center gap-3 px-space-sm py-2.5 rounded-r-lg border-l-2 border-secondary-container bg-primary/30 text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary-container">account_balance</span>
+<span>Emisiones / Colocaciones</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
-<span>Calificadoras y SUNAVAL</span>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/40 hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span>Notificaciones</span>
 </a>
-<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container font-label-lg text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
-<span>SAOP, Salida y Colocación</span>
-</a>
-<a aria-current="page" class="flex items-center gap-3 px-space-sm py-2.5 rounded-r-lg border-l-2 border-secondary-container bg-primary/40 text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px] text-secondary-container" data-icon="event_repeat">event_repeat</span>
-<span>Post-Colocación y Reportes</span>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/40 hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Configuración</span>
 </a>
 </nav>
 </div>
-<!-- Subtle Footer Status -->
-<div class="px-space-sm py-space-sm border-t border-on-primary-container/20">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
-<span class="font-label-md text-label-md text-on-primary-container">Sistema Operativo</span>
+<!-- Bottom Pinned User Profile -->
+<div class="pt-space-md border-t border-on-primary-container/20">
+<div class="flex items-center gap-3 px-space-xs py-space-xs">
+<img class="w-10 h-10 rounded-full object-cover border border-on-primary-container/30 shrink-0" data-alt="Retrato profesional de estudio de un director financiero latinoamericano de unos cuarenta años, vestido con traje azul marino oscuro y camisa blanca impecable. Iluminación suave y limpia sobre fondo neutro gris claro, expresión serena y segura acorde a una estética corporativa moderna y minimalista de banca institucional." src="data:image/jpeg;base64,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"/>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-primary truncate">Carlos Mendoza</div>
+<div class="font-body-sm text-body-sm text-on-primary-container truncate">Director FinCorp</div>
+</div>
 </div>
 </div>
 </aside>
-<!-- Main Content Area -->
-<main class="ml-64 flex-1 min-h-screen bg-background px-margin py-space-lg flex flex-col justify-center">
-<div class="max-w-5xl w-full mx-auto flex flex-col gap-space-lg">
-<!-- Main Screen Header -->
-<header class="flex flex-col gap-2">
-<div>
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm border border-secondary-container/40">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
-            FASE 6 DEL PROCESO
-          </span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface mt-1">
-          Seguimiento Post-Colocación, Cupones y Reportes
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
-          Vigilancia automatizada de compromisos de pago, prórrogas de serie, garantías e informes ejecutivos semanales
-        </p>
+<!-- Main Workspace -->
+<main class="ml-64 flex-1 min-w-0 px-margin py-space-lg flex flex-col justify-between max-w-6xl">
+<div class="space-y-space-lg">
+<!-- Top Breadcrumb -->
+<header class="flex items-center justify-between">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+<span class="hover:text-on-surface cursor-pointer transition-colors">Emisiones / Colocaciones</span>
+<span class="text-outline">›</span>
+<span class="text-on-surface font-label-lg text-label-lg">Alimentos del Centro, C.A.</span>
+<span class="text-on-surface-variant font-mono-sm text-mono-sm bg-surface-container-low px-2.5 py-0.5 rounded-full border border-outline-variant/60">
+              Papeles Comerciales · USD 1.500.000
+            </span>
+</nav>
 </header>
-<!-- Row 1: Top Wide Visual Card -->
-<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg shadow-sm">
-<div class="flex items-center justify-between pb-space-md border-b border-outline-variant/40">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">
-            Cronograma Preventivo de Cupones y Vencimientos
-          </h2>
-<span class="font-label-md text-label-md text-on-surface-variant">Próximo compromiso</span>
+<!-- 6-Stage Horizontal Process Bar -->
+<section aria-label="Progreso de la emisión" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-space-lg py-space-md">
+<div class="grid grid-cols-6 gap-2 items-center">
+<!-- Stage 1: Completed -->
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-6 h-6 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface truncate">1. Captación y Crédito</span>
 </div>
-<!-- 4-Node Horizontal Timeline -->
-<div class="pt-space-lg pb-space-xs">
-<div class="relative grid grid-cols-1 md:grid-cols-4 gap-space-md">
-<!-- Connector Line (Desktop) -->
-<div class="hidden md:block absolute top-4 left-[12%] right-[12%] h-0.5 bg-outline-variant/40 z-0"></div>
-<div class="hidden md:block absolute top-4 left-[12%] w-[26%] h-0.5 bg-tertiary-fixed-dim z-0"></div>
-<!-- Node 1: Completed (Mint) -->
-<div class="relative z-10 flex flex-col items-start md:items-center text-left md:text-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center border-2 border-surface-container-lowest shadow-sm">
-<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed" data-icon="check">check</span>
+<!-- Stage 2: Completed -->
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-6 h-6 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface truncate">2. Calificadoras</span>
 </div>
-<div class="bg-tertiary-fixed/25 border border-tertiary-fixed-dim/50 rounded-lg px-3 py-2 w-full">
-<p class="font-label-lg text-label-lg text-on-tertiary-fixed">Aviso 4 semanas ✓</p>
+<!-- Stage 3: Active -->
+<div class="flex items-center gap-2 min-w-0 bg-secondary-fixed/30 border border-secondary-container px-2.5 py-1.5 rounded-lg">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+<span class="font-label-md text-label-md text-on-secondary-fixed truncate">3. Carpeta SUNAVAL</span>
 </div>
+<!-- Stage 4: Upcoming -->
+<div class="flex items-center gap-2 min-w-0 opacity-60">
+<span class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">4</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">4. SAOP y Salida</span>
 </div>
-<!-- Node 2: Active (Cyan) -->
-<div class="relative z-10 flex flex-col items-start md:items-center text-left md:text-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center border-2 border-surface-container-lowest ring-4 ring-secondary-container/20">
-<span class="w-2.5 h-2.5 rounded-full bg-on-primary"></span>
+<!-- Stage 5: Upcoming -->
+<div class="flex items-center gap-2 min-w-0 opacity-60">
+<span class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">5</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">5. Colocación y Cierre</span>
 </div>
-<div class="bg-secondary-fixed/40 border border-secondary-container rounded-lg px-3 py-2 w-full">
-<p class="font-label-lg text-label-lg text-on-secondary-fixed">Aviso 2 semanas</p>
-<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant mt-0.5">Activo · Con estimación cambiaria BCV</p>
-</div>
-</div>
-<!-- Node 3: Upcoming (Neutral) -->
-<div class="relative z-10 flex flex-col items-start md:items-center text-left md:text-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-surface-container-lowest">
-<span class="w-2 h-2 rounded-full bg-outline"></span>
-</div>
-<div class="bg-surface-container-low border border-outline-variant/50 rounded-lg px-3 py-2 w-full">
-<p class="font-label-lg text-label-lg text-on-surface-variant">Aviso 1 semana</p>
-</div>
-</div>
-<!-- Node 4: Upcoming (Neutral) -->
-<div class="relative z-10 flex flex-col items-start md:items-center text-left md:text-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-surface-container-lowest">
-<span class="w-2 h-2 rounded-full bg-outline"></span>
-</div>
-<div class="bg-surface-container-low border border-outline-variant/50 rounded-lg px-3 py-2 w-full">
-<p class="font-label-lg text-label-lg text-on-surface-variant">Fondeo en CVV 48h antes</p>
-</div>
-</div>
+<!-- Stage 6: Upcoming -->
+<div class="flex items-center gap-2 min-w-0 opacity-60">
+<span class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono-sm text-mono-sm shrink-0">6</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">6. Post-Colocación</span>
 </div>
 </div>
 </section>
-<!-- Row 2: Bottom 2 Clean Equal Cards -->
-<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-<!-- Left Card: Vigencia de Series y Coberturas -->
-<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
-<div class="pb-space-sm border-b border-outline-variant/40">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">
-              Vigencia de Series y Coberturas
-            </h2>
+<!-- Stage Title -->
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+            Etapa 3 · Armado Automático de Carpeta SUNAVAL
+          </h1>
 </div>
-<div class="flex flex-col gap-3">
-<!-- Indicator 1 -->
-<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/40">
-<span class="material-symbols-outlined text-[20px] text-secondary" data-icon="schedule">schedule</span>
-<span class="font-body-md text-body-md text-on-surface">Control de plazo de 30 días (Prórroga o Recogida)</span>
+<!-- Clean Top Sync Banner -->
+<div class="flex items-center gap-3 bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-space-lg py-3.5">
+<span class="material-symbols-outlined text-[20px] text-secondary">sync</span>
+<p class="font-body-md text-body-md text-on-surface">
+            Datos del proyecto sincronizados automáticamente desde una única fuente (sin copiado manual)
+          </p>
 </div>
-<!-- Indicator 2 -->
-<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/40">
-<span class="material-symbols-outlined text-[20px] text-on-tertiary-container" data-icon="shield">shield</span>
-<span class="font-body-md text-body-md text-on-surface">Monitoreo quincenal de garantías y pólizas al día</span>
+<!-- 2x2 Document Cards Grid -->
+<section aria-label="Documentos de la Carpeta SUNAVAL" class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:border-secondary-container transition-colors duration-150">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">description</span>
 </div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Prospecto de Emisión</h2>
 </div>
-</div>
-<!-- Right Card: Reportes Ejecutivos Automatizados -->
-<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
-<div class="pb-space-sm border-b border-outline-variant/40">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">
-              Reportes Ejecutivos Automatizados
-            </h2>
-</div>
-<div class="flex flex-col gap-3">
-<!-- Ready Status 1 -->
-<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/40">
-<span class="font-body-md text-body-md text-on-surface">Insumos Comité Comercial (Lunes)</span>
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
 <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
                 Listo
               </span>
 </div>
-<!-- Ready Status 2 -->
-<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low/70 border border-outline-variant/40">
-<span class="font-body-md text-body-md text-on-surface">Síntesis Panel Macroeconómico (Martes)</span>
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Redacción asistida por IA con cifras financieras integradas.
+            </p>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:border-secondary-container transition-colors duration-150">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Actas Corporativas</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
 <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
                 Listo
               </span>
 </div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Asamblea de Accionistas y Junta Directiva sincronizadas.
+            </p>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:border-secondary-container transition-colors duration-150">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">article</span>
 </div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Papelería Preliminar</h2>
 </div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                Listo
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Hoja de Términos, Macrotítulo y Aviso de Prensa alineados.
+            </p>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-space-lg flex flex-col justify-between gap-space-md hover:border-secondary-container transition-colors duration-150">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Contratos Regulatorios</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                Listo
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Colocación, Representante Común y Beneficiarios Finales.
+            </p>
+</article>
 </section>
 </div>
 </main>
+</div>
 <script>
 (function() {
   function sendHeight() {
