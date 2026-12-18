@@ -273,13 +273,15 @@ main > .hero.hero--spline {
 }
 
 .hero-editorial h1 {
-  font-size: clamp(30px, 3.25vw, 46px);
-  line-height: 1.12;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.1;
   letter-spacing: -0.034em;
   font-weight: 500;
   color: #001832;
   text-wrap: balance;
-  max-width: 19ch;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  max-width: 19.5ch;
 }
 
 .hero-editorial .t-lead {
